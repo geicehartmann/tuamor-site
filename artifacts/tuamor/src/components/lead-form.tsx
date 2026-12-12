@@ -1,0 +1,130 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useCreateLead, getGetLeadStatsQueryKey, getListLeadsQueryKey } from "@workspace/api-client-react";
+import type { LeadCreateResult } from "@workspace/api-client-react";
+import { STAGES, PILLARS } from "@/lib/brand";
+
+export function LeadForm({ source, dark = false }: { source: string; dark?: boolean }) {
+  const qc = useQueryClient();
+  const create = useCreateLead();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [stage, setStage] = useState("");
+  const [pay, setPay] = useState(true);
+  const [err, setErr] = useState("");
+  const [result, setResult] = useState<LeadCreateResult | null>(null);
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    if (name.trim().length < 2) return setErr("Como podemos te chamar?");
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setErr("Esse e-mail parece incompleto.");
+    create.mutate(
+      {
+        data: {
+          name: name.trim(),
+          email: email.trim(),
+          whatsapp: whatsapp.trim() || undefined,
+          relationshipStage: stage || undefined,
+          willingToPay: pay,
+          source,
+        },
+      },
+      {
+        onSuccess: (r) => {
+          setResult(r);
+          qc.invalidateQueries({ queryKey: getGetLeadStatsQueryKey() });
+          qc.invalidateQueries({ queryKey: getListLeadsQueryKey() });
+        },
+        onError: () => setErr("Algo falhou do nosso lado. Tente de novo."),
+      },
+    );
+  };
+
+  const field = dark
+    ? "bg-white/5 border-white/15 text-[#FAF7F2] placeholder:text-white/35 focus:border-[#FF6B6B]"
+    : "bg-card border-border text-foreground placeholder:text-muted-foreground/60 focus:border-foreground";
+  const base = `w-full h-12 rounded-xl border px-4 text-[15px] outline-none transition-colors ${field}`;
+
+  return (
+    <div className="relative">
+      <AnimatePresence mode="wait">
+        {result ? (
+          <motion.div
+            key="ok"
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className={`rounded-2xl p-6 ${dark ? "bg-white/5 border border-white/10" : "bg-card border border-border"}`}
+            data-testid="status-lead-success"
+          >
+            <div className="flex gap-1.5 mb-5">
+              {PILLARS.map((p, i) => (
+                <motion.span
+                  key={p.l}
+                  initial={{ opacity: 0.15, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm text-[#1F1D2B]"
+                  style={{ background: p.color }}
+                >
+                  {p.l}
+                </motion.span>
+              ))}
+            </div>
+            <p className={`mono text-xs uppercase tracking-widest ${dark ? "text-white/50" : "text-muted-foreground"}`}>
+              {result.alreadyRegistered ? "Você já estava na lista" : "Lugar garantido"}
+            </p>
+            <p className="mt-2 text-3xl font-bold tracking-tight">
+              Você é o nº <span data-testid="text-position">{result.position.toLocaleString("pt-BR")}</span>
+            </p>
+            <p className={`mt-2 text-[15px] ${dark ? "text-white/65" : "text-muted-foreground"}`}>
+              {result.lead.name.split(" ")[0]}, avisamos em {result.lead.email} quando o seu Raio-X abrir.
+            </p>
+          </motion.div>
+        ) : (
+          <motion.form key="f" onSubmit={submit} exit={{ opacity: 0, y: -8 }} className="space-y-3" data-testid={`form-lead-${source}`}>
+            <div className="grid sm:grid-cols-2 gap-3">
+              <input className={base} placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} data-testid="input-name" />
+              <input className={base} type="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} data-testid="input-email" />
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              <input className={base} placeholder="WhatsApp (opcional)" value={whatsapp} maxLength={32} onChange={(e) => setWhatsapp(e.target.value)} data-testid="input-whatsapp" />
+              <select className={`${base} appearance-none ${stage ? "" : dark ? "text-white/35" : "text-muted-foreground/60"}`} value={stage} onChange={(e) => setStage(e.target.value)} data-testid="select-stage">
+                <option value="">Tempo de relação (opcional)</option>
+                {STAGES.map((s) => (
+                  <option key={s} value={s} className="text-[#1F1D2B]">{s}</option>
+                ))}
+              </select>
+            </div>
+            <button
+              type="button"
+              onClick={() => setPay(!pay)}
+              className="flex items-start gap-3 text-left w-full py-1 group"
+              data-testid="toggle-willing-to-pay"
+            >
+              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border grid place-items-center transition-all ${pay ? "bg-[#FF6B6B] border-[#FF6B6B]" : dark ? "border-white/30" : "border-input"}`}>
+                {pay && <Check className="w-3.5 h-3.5 text-[#1F1D2B]" strokeWidth={3} />}
+              </span>
+              <span className={`text-sm ${dark ? "text-white/70" : "text-muted-foreground"}`}>
+                Pagaria R$ 9,90/mês se o Tuamor fizer diferença de verdade na minha relação.
+              </span>
+            </button>
+            <button
+              type="submit"
+              disabled={create.isPending}
+              className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-transform active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#FF6B6B] text-[#1F1D2B]" : "bg-[#1F1D2B] text-[#FAF7F2]"}`}
+              data-testid="button-submit-lead"
+            >
+              {create.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Entrar na lista <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>}
+            </button>
+            {err && <p className="text-sm text-[#F0524F]" data-testid="text-form-error">{err}</p>}
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

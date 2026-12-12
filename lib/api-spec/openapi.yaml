@@ -1,0 +1,194 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification for Tuamor lead capture and demand measurement
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: leads
+    description: Lead capture and demand measurement operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List captured leads
+      description: Returns captured leads ordered by most recent first for demand review
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Register a new lead on the Tuamor waitlist
+      description: Captures a lead with optional WhatsApp, relationship stage, and willingness to pay R$ 9,90/month if they see value
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Lead captured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadCreateResult"
+        "400":
+          description: Invalid lead input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /leads/stats:
+    get:
+      operationId: getLeadStats
+      tags: [leads]
+      summary: Get demand metrics
+      description: Returns aggregate demand metrics including total leads, willingness-to-pay rate, 7-day momentum, and relationship stage breakdown
+      responses:
+        "200":
+          description: Demand statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeadStats"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        whatsapp:
+          type: ["string", "null"]
+        relationshipStage:
+          type: ["string", "null"]
+        willingToPay:
+          type: boolean
+        source:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - whatsapp
+        - relationshipStage
+        - willingToPay
+        - source
+        - createdAt
+    LeadInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 120
+        email:
+          type: string
+          format: email
+        whatsapp:
+          type: string
+          maxLength: 32
+        relationshipStage:
+          type: string
+          maxLength: 60
+        willingToPay:
+          type: boolean
+        source:
+          type: string
+          maxLength: 60
+      required:
+        - name
+        - email
+    LeadCreateResult:
+      type: object
+      properties:
+        lead:
+          $ref: "#/components/schemas/Lead"
+        alreadyRegistered:
+          type: boolean
+        position:
+          type: integer
+      required:
+        - lead
+        - alreadyRegistered
+        - position
+    StageCount:
+      type: object
+      properties:
+        stage:
+          type: string
+        count:
+          type: integer
+      required:
+        - stage
+        - count
+    LeadStats:
+      type: object
+      properties:
+        totalLeads:
+          type: integer
+        willingToPayCount:
+          type: integer
+        willingToPayRate:
+          type: number
+        last7DaysCount:
+          type: integer
+        byStage:
+          type: array
+          items:
+            $ref: "#/components/schemas/StageCount"
+      required:
+        - totalLeads
+        - willingToPayCount
+        - willingToPayRate
+        - last7DaysCount
+        - byStage
