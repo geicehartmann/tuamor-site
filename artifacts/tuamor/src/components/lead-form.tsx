@@ -68,8 +68,8 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
                   initial={{ opacity: 0.15, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.08 }}
-                  className="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm text-[#FBF8F3]"
-                  style={{ background: p.color }}
+                  className="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm"
+                  style={{ background: p.color, color: p.ink }}
                 >
                   {p.l}
                 </motion.span>
@@ -106,7 +106,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
               className="flex items-start gap-3 text-left w-full py-1 group"
               data-testid="toggle-willing-to-pay"
             >
-              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border grid place-items-center transition-all ${pay ? "bg-[#C84B31] border-[#C84B31]" : dark ? "border-white/30" : "border-input"}`}>
+              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border grid place-items-center transition-all ${pay ? "bg-[#D6101E] border-[#D6101E]" : dark ? "border-white/30" : "border-input"}`}>
                 {pay && <Check className="w-3.5 h-3.5 text-[#FBF8F3]" strokeWidth={3} />}
               </span>
               <span className={`text-sm ${dark ? "text-white/70" : "text-muted-foreground"}`}>
@@ -116,12 +116,12 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             <button
               type="submit"
               disabled={create.isPending}
-              className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#C84B31] hover:bg-[#b74229] text-[#FBF8F3]" : "bg-[#191512] hover:bg-[#2a241f] text-[#FBF8F3]"}`}
+              className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#D6101E] hover:bg-[#be0e1b] text-[#FBF8F3] shadow-[0_8px_24px_-6px_rgba(214,16,30,0.55)]" : "bg-[#191512] hover:bg-[#2a241f] text-[#FBF8F3]"}`}
               data-testid="button-submit-lead"
             >
               {create.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Entrar na lista <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>}
             </button>
-            {err && <p className="text-sm text-[#C84B31]" data-testid="text-form-error">{err}</p>}
+            {err && <p className="text-sm text-[#D6101E]" data-testid="text-form-error">{err}</p>}
           </motion.form>
         )}
       </AnimatePresence>

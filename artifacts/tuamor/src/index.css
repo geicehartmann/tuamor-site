@@ -124,21 +124,21 @@
 
   --muted-foreground: 24 10% 42%;
 
-  --accent: 11 61% 49%;
+  --accent: 356 86% 45%;
 
   --accent-foreground: 38 44% 97%;
 
-  --destructive: 356 64% 46%;
+  --destructive: 356 76% 44%;
 
   --destructive-foreground: 38 44% 97%;
 
   --input: 32 16% 81%;
-  --ring: 11 61% 49%;
-  --chart-1: 11 61% 49%;
-  --chart-2: 31 64% 53%;
-  --chart-3: 164 37% 36%;
-  --chart-4: 215 37% 39%;
-  --chart-5: 275 22% 46%;
+  --ring: 356 86% 45%;
+  --chart-1: 44 79% 64%;
+  --chart-2: 30 81% 59%;
+  --chart-3: 21 79% 54%;
+  --chart-4: 11 72% 51%;
+  --chart-5: 356 86% 45%;
 
   --app-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --app-font-serif: 'Instrument Serif', Georgia, serif;

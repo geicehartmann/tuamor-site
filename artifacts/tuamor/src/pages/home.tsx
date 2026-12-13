@@ -34,7 +34,10 @@ function PhoneCard() {
 
   return (
     <div className="relative mx-auto w-full max-w-[360px]">
-      <div className="absolute -inset-8 rounded-[3rem] blur-3xl opacity-25 transition-colors duration-700" style={{ background: p.color }} />
+      <div
+        className="absolute -inset-8 rounded-[3rem] blur-3xl transition-all duration-700"
+        style={{ background: p.color, opacity: 0.18 + day * 0.045 }}
+      />
       <div className="relative rounded-[2.2rem] bg-[#191512] p-3 shadow-[0_40px_80px_-30px_rgba(25,21,18,.55)] ring-1 ring-white/10">
         <div className="rounded-[1.7rem] bg-[#FBF8F3] p-5 min-h-[520px] flex flex-col">
           <div className="flex items-center justify-between">
@@ -49,8 +52,9 @@ function PhoneCard() {
                 data-testid={`button-pillar-${x.l}`}
                 className="flex-1 h-10 rounded-lg font-bold text-sm transition-all duration-300 hover:-translate-y-0.5"
                 style={{
-                  background: i === day ? x.color : i < day ? `${x.color}22` : "hsl(34 24% 92%)",
-                  color: i === day ? "#FBF8F3" : i < day ? x.color : "#19151255",
+                  background: i === day ? x.color : i < day ? `${x.color}28` : "hsl(34 24% 92%)",
+                  color: i === day ? x.ink : i < day ? (i <= 1 ? "#8A6512" : x.color) : "#19151255",
+                  boxShadow: i === day && i === 5 ? "0 6px 20px -4px rgba(214, 16, 30, 0.55)" : undefined,
                 }}
               >
                 {x.l}
@@ -58,7 +62,7 @@ function PhoneCard() {
             ))}
           </div>
           <motion.div key={day} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, ease }} className="mt-7 flex-1">
-            <p className="mono text-[11px] uppercase tracking-widest font-medium" style={{ color: p.color }}>
+            <p className="mono text-[11px] uppercase tracking-widest font-medium" style={{ color: day === 0 ? "#A87B16" : p.color }}>
               Micro-ação de hoje · {p.name}
             </p>
             <p className="mt-3 text-[22px] leading-[1.2] font-semibold tracking-tight text-[#191512]">{p.action}</p>
@@ -84,7 +88,7 @@ function PhoneCard() {
                     onClick={() => setReaction(r)}
                     data-testid={`button-reaction-${r}`}
                     className="h-11 rounded-xl text-sm border transition-all"
-                    style={reaction === r ? { background: p.color, borderColor: p.color, color: "#FBF8F3", fontWeight: 600 } : { borderColor: "hsl(34 18% 86%)" }}
+                    style={reaction === r ? { background: p.color, borderColor: p.color, color: p.ink, fontWeight: 600 } : { borderColor: "hsl(34 18% 86%)" }}
                   >
                     {r}
                   </button>
@@ -107,8 +111,8 @@ function Thermometer() {
       {after.map((a, i) => (
         <div key={i} className="flex flex-col items-center gap-2 h-full justify-end">
           <div className="w-full flex gap-1 items-end h-full">
-            <motion.div className="flex-1 rounded-md bg-[#191512]/10 origin-bottom" style={{ height: `${before[i] * 10}%` }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.08, duration: 0.6, ease }} />
-            <motion.div className="flex-1 rounded-md origin-bottom" style={{ height: `${a * 10}%`, background: PILLARS[i].color }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.3 + i * 0.08, duration: 0.7, ease }} />
+            <motion.div className="flex-1 rounded-md bg-[#191512]/10 origin-bottom" style={{ height: `${before[i] * 10}%` }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: i * 0.04, duration: 0.4, ease }} />
+            <motion.div className="flex-1 rounded-md origin-bottom" style={{ height: `${a * 10}%`, background: PILLARS[i + 1].color }} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.08 + i * 0.04, duration: 0.45, ease }} />
           </div>
           <span className="mono text-[10px] text-muted-foreground">DOM {i + 1}</span>
         </div>
@@ -143,12 +147,12 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-[1.1fr_1fr] gap-16 items-center">
           <div>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="mono text-xs uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#3A7D6B] animate-pulse" /> Lista de espera aberta · Brasil
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D6101E] animate-pulse" /> Lista de espera aberta · Brasil
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.1 }} className="mt-6 text-[44px] sm:text-6xl lg:text-[76px] leading-[0.95] font-bold tracking-[-0.045em]">
               Um gesto por dia.
               <br />
-              <span className="serif italic font-normal tracking-[-0.02em] text-[#C84B31]">Vocês vão perceber.</span>
+              <span className="serif italic font-normal tracking-[-0.02em] text-[#D6101E]">Vocês vão perceber.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md">
               Tuamor entrega uma micro-ação prática por dia para o seu relacionamento. Dois minutos. Direto ao ponto.
@@ -172,7 +176,7 @@ export default function Home() {
         <div className="marquee flex gap-12 whitespace-nowrap w-max">
           {[...PILLARS, ...PILLARS, ...PILLARS, ...PILLARS].map((p, i) => (
             <span key={i} className="flex items-center gap-3 text-2xl font-semibold tracking-tight">
-              <span className="w-8 h-8 rounded-lg grid place-items-center text-sm font-bold text-[#FBF8F3]" style={{ background: p.color }}>{p.l}</span>
+              <span className="w-8 h-8 rounded-lg grid place-items-center text-sm font-bold" style={{ background: p.color, color: p.ink }}>{p.l}</span>
               {p.name}
             </span>
           ))}
@@ -191,7 +195,7 @@ export default function Home() {
           <div className="mt-16 grid md:grid-cols-4 border-t border-border">
             {STEPS.map((s, i) => (
               <Reveal key={s.n} delay={i * 0.08} className="pt-6 pr-6 pb-8 md:border-r border-border last:border-r-0 border-b md:border-b-0">
-                <span className="mono text-xs" style={{ color: PILLARS[i].color }}>{s.n}</span>
+                <span className="mono text-xs font-medium" style={{ color: PILLARS[i + 2].color }}>{s.n}</span>
                 <h3 className="mt-3 text-xl font-semibold tracking-tight">{s.t}</h3>
                 <p className="mt-2 text-[15px] text-muted-foreground">{s.d}</p>
               </Reveal>
@@ -234,7 +238,7 @@ export default function Home() {
           <Reveal>
             <p className="mono text-xs uppercase tracking-[0.2em] text-white/50">Preço</p>
             <h2 className="mt-4 text-4xl md:text-[56px] leading-[1] font-bold tracking-[-0.04em]">
-              Só pague se realmente <span className="serif italic font-normal text-[#D4883A]">ver valor</span> no seu relacionamento.
+              Só pague se realmente <span className="serif italic font-normal text-[#FF3B44]">ver valor</span> no seu relacionamento.
             </h2>
             <div className="mt-10 flex items-end gap-3">
               <span className="text-7xl font-bold tracking-[-0.05em]" data-testid="text-price">R$ 9,90</span>
@@ -242,7 +246,7 @@ export default function Home() {
             </div>
             <ul className="mt-8 space-y-3 text-[15px] text-white/80">
               {["Comece grátis — o Raio-X e a primeira semana são seus", "Pix ou cartão", "Cancele quando quiser, em dois toques", "Menos que um café por semana"].map((t) => (
-                <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-[#52A68E] shrink-0" />{t}</li>
+                <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-[#EB9640] shrink-0" />{t}</li>
               ))}
             </ul>
           </Reveal>
