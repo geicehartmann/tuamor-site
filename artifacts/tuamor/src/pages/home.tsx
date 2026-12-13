@@ -155,7 +155,7 @@ export default function Home() {
               <span className="serif italic font-normal tracking-[-0.02em] text-[#D6101E]">Vocês vão perceber.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed">
-              Relacionamento dá trabalho — mas se constrói no dia a dia. Uma micro-ação prática e intencional por dia, pensada para caber na rotina real.
+              Cuidar de uma relação exige constância, não perfeição. Uma micro-ação objetiva por dia para manter o vínculo vivo na rotina.
             </motion.p>
             <motion.div id="lista" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.4 }} className="mt-9 max-w-lg scroll-mt-28">
               <LeadForm source="hero" />
