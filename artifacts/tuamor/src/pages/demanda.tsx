@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useGetLeadStats, getGetLeadStatsQueryKey, useListLeads, getListLeadsQueryKey } from "@workspace/api-client-react";
 import { PILLARS } from "@/lib/brand";
-import { Logo, Wordmark } from "@/components/wordmark";
+import { Logo } from "@/components/wordmark";
 
 const pct = (r: number) => `${(r <= 1 ? r * 100 : r).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
 
@@ -17,7 +17,7 @@ function Err({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-8 text-center">
       <p className="font-semibold">Não conseguimos carregar os dados.</p>
-      <button onClick={onRetry} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#191512] text-[#FBF8F3] text-sm" data-testid="button-retry">
+      <button onClick={onRetry} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#332017] text-[#FBF6EE] text-sm" data-testid="button-retry">
         <RotateCw className="w-4 h-4" /> Tentar de novo
       </button>
     </div>
@@ -108,10 +108,14 @@ export default function Demanda() {
             <div className="p-6"><Err onRetry={() => leads.refetch()} /></div>
           ) : !leads.data?.length ? (
             <div className="py-16 px-6 text-center" data-testid="status-empty">
-              <Wordmark lit={0} className="text-5xl text-muted" />
+              <img
+                src={`${import.meta.env.BASE_URL}tuamor-mascot.png`}
+                alt="Mascote João-de-Barro do Tuamor"
+                className="w-32 h-auto mx-auto object-contain"
+              />
               <p className="mt-4 font-semibold">Nenhum lead ainda.</p>
               <p className="mt-1 text-sm text-muted-foreground">Cada cadastro acende o painel.</p>
-              <Link href="/" className="mt-5 inline-flex h-10 px-4 items-center rounded-xl bg-[#191512] text-[#FBF8F3] text-sm" data-testid="link-empty-home">Abrir a landing</Link>
+              <Link href="/" className="mt-5 inline-flex h-10 px-4 items-center rounded-xl bg-[#332017] text-[#FBF6EE] text-sm" data-testid="link-empty-home">Abrir a landing</Link>
             </div>
           ) : (
             <div className="overflow-x-auto">
