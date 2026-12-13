@@ -78,72 +78,72 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 37 56% 96%;
+  --background: 35 55% 94%;
 
-  --foreground: 19 38% 14%;
+  --foreground: 19 27% 18%;
 
-  --border: 33 38% 85%;
+  --border: 34 38% 84%;
 
-  --card: 39 100% 98%;
+  --card: 36 60% 97%;
 
-  --card-foreground: 19 38% 14%;
+  --card-foreground: 19 27% 18%;
 
-  --card-border: 33 38% 85%;
+  --card-border: 34 38% 84%;
 
-  --sidebar: 36 45% 94%;
+  --sidebar: 34 45% 88%;
 
-  --sidebar-foreground: 19 38% 14%;
+  --sidebar-foreground: 19 27% 18%;
 
-  --sidebar-border: 33 38% 85%;
+  --sidebar-border: 34 38% 84%;
 
-  --sidebar-primary: 19 38% 14%;
+  --sidebar-primary: 3 62% 44%;
 
-  --sidebar-primary-foreground: 37 56% 96%;
+  --sidebar-primary-foreground: 35 55% 94%;
 
-  --sidebar-accent: 34 45% 90%;
+  --sidebar-accent: 34 45% 88%;
 
-  --sidebar-accent-foreground: 19 38% 14%;
+  --sidebar-accent-foreground: 19 27% 18%;
 
-  --sidebar-ring: 357 76% 48%;
+  --sidebar-ring: 3 62% 44%;
 
-  --popover: 39 100% 98%;
+  --popover: 36 60% 97%;
 
-  --popover-foreground: 19 38% 14%;
+  --popover-foreground: 19 27% 18%;
 
-  --popover-border: 33 38% 85%;
+  --popover-border: 34 38% 84%;
 
-  --primary: 19 38% 14%;
+  --primary: 3 62% 44%;
 
-  --primary-foreground: 37 56% 96%;
+  --primary-foreground: 35 55% 94%;
 
-  --secondary: 34 45% 90%;
+  --secondary: 34 45% 88%;
 
-  --secondary-foreground: 19 38% 14%;
+  --secondary-foreground: 19 27% 18%;
 
-  --muted: 35 42% 91%;
+  --muted: 34 45% 88%;
 
-  --muted-foreground: 21 23% 39%;
+  --muted-foreground: 20 19% 39%;
 
-  --accent: 357 76% 48%;
+  --accent: 30 85% 65%;
 
-  --accent-foreground: 39 100% 98%;
+  --accent-foreground: 19 27% 18%;
 
-  --destructive: 357 76% 44%;
+  --destructive: 3 62% 44%;
 
-  --destructive-foreground: 39 100% 98%;
+  --destructive-foreground: 35 55% 94%;
 
-  --input: 31 32% 80%;
-  --ring: 357 76% 48%;
-  --chart-1: 42 85% 68%;
-  --chart-2: 30 78% 62%;
-  --chart-3: 21 68% 56%;
-  --chart-4: 12 65% 52%;
-  --chart-5: 357 76% 48%;
+  --input: 32 34% 80%;
+  --ring: 3 62% 44%;
+  --chart-1: 12 71% 85%;
+  --chart-2: 12 73% 78%;
+  --chart-3: 12 74% 66%;
+  --chart-4: 9 65% 59%;
+  --chart-5: 3 62% 44%;
 
-  --app-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
-  --app-font-serif: 'Instrument Serif', Georgia, serif;
-  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --radius: 0.5rem; /* 8px */
+  --app-font-sans: 'Nunito', system-ui, sans-serif;
+  --app-font-serif: 'Fredoka', system-ui, sans-serif;
+  --app-font-mono: 'Nunito', system-ui, sans-serif;
+  --radius: 1.5rem; /* 24px */
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
   --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
   --shadow-sm:
@@ -432,9 +432,14 @@
   }
 }
 
-.grain::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.serif{font-family:var(--app-font-serif);font-weight:400}
-.mono{font-family:var(--app-font-mono)}
-.brand-type{font-family:'Nunito',var(--app-font-sans);font-weight:900}
+.grain::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.heading-font{font-family:'Fredoka',system-ui,sans-serif}
+.brand-type{font-family:'Fredoka',system-ui,sans-serif;font-weight:700}
+.warm-shadow{box-shadow:0 20px 44px -18px rgba(59,42,34,0.14),0 6px 16px -8px rgba(184,103,63,0.10)}
+.warm-shadow-lg{box-shadow:0 32px 64px -24px rgba(59,42,34,0.22),0 10px 24px -10px rgba(184,103,63,0.14)}
 @keyframes marquee{to{transform:translateX(-50%)}}
-.marquee{animation:marquee 40s linear infinite}
+.marquee{animation:marquee 42s linear infinite}
+@keyframes mascotSway{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-4px) rotate(1.4deg)}}
+.mascot-sway{animation:mascotSway 4.2s ease-in-out infinite}
+@keyframes flamePulse{0%,100%{opacity:0.42;transform:scale(1)}50%{opacity:0.62;transform:scale(1.06)}}
+.flame-pulse{animation:flamePulse 3.6s ease-in-out infinite}
