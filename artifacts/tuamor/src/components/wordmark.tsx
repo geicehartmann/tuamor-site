@@ -22,23 +22,23 @@ export function Logo({
           ? "text-[26px]"
           : "text-[21px]";
 
-  const birdSize =
+  const mascotSize =
     size === "xs"
-      ? "h-5"
+      ? "h-6"
       : size === "sm"
-        ? "h-7"
+        ? "h-8"
         : size === "lg"
-          ? "h-10"
-          : "h-8";
+          ? "h-12"
+          : "h-10";
 
   return (
-    <span className={`inline-flex items-center gap-2 select-none ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       {showMascot && (
         <img
-          src={assetUrl("tuamor-bird.png")}
+          src={assetUrl("tuamor-mascot.png")}
           alt=""
           aria-hidden="true"
-          className={`${birdSize} w-auto object-contain shrink-0`}
+          className={`${mascotSize} w-auto object-contain shrink-0`}
         />
       )}
       <span className={`brand-type ${textSize} tracking-[0.01em] leading-none inline-flex items-baseline`}>
