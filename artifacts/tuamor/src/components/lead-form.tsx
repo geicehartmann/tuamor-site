@@ -45,8 +45,8 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
   };
 
   const field = dark
-    ? "bg-white/5 border-white/15 text-[#FAF7F2] placeholder:text-white/35 focus:border-[#FF6B6B]"
-    : "bg-card border-border text-foreground placeholder:text-muted-foreground/60 focus:border-foreground";
+    ? "bg-white/[0.05] border-white/15 text-[#FBF8F3] placeholder:text-white/35 focus:border-[#D4883A]"
+    : "bg-card border-border text-foreground placeholder:text-muted-foreground/60 focus:border-[#191512]";
   const base = `w-full h-12 rounded-xl border px-4 text-[15px] outline-none transition-colors ${field}`;
 
   return (
@@ -68,7 +68,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
                   initial={{ opacity: 0.15, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.08 }}
-                  className="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm text-[#1F1D2B]"
+                  className="w-8 h-8 rounded-lg grid place-items-center font-bold text-sm text-[#FBF8F3]"
                   style={{ background: p.color }}
                 >
                   {p.l}
@@ -96,7 +96,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
               <select className={`${base} appearance-none ${stage ? "" : dark ? "text-white/35" : "text-muted-foreground/60"}`} value={stage} onChange={(e) => setStage(e.target.value)} data-testid="select-stage">
                 <option value="">Tempo de relação (opcional)</option>
                 {STAGES.map((s) => (
-                  <option key={s} value={s} className="text-[#1F1D2B]">{s}</option>
+                  <option key={s} value={s} className="text-[#191512]">{s}</option>
                 ))}
               </select>
             </div>
@@ -106,8 +106,8 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
               className="flex items-start gap-3 text-left w-full py-1 group"
               data-testid="toggle-willing-to-pay"
             >
-              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border grid place-items-center transition-all ${pay ? "bg-[#FF6B6B] border-[#FF6B6B]" : dark ? "border-white/30" : "border-input"}`}>
-                {pay && <Check className="w-3.5 h-3.5 text-[#1F1D2B]" strokeWidth={3} />}
+              <span className={`mt-0.5 w-5 h-5 shrink-0 rounded-md border grid place-items-center transition-all ${pay ? "bg-[#C84B31] border-[#C84B31]" : dark ? "border-white/30" : "border-input"}`}>
+                {pay && <Check className="w-3.5 h-3.5 text-[#FBF8F3]" strokeWidth={3} />}
               </span>
               <span className={`text-sm ${dark ? "text-white/70" : "text-muted-foreground"}`}>
                 Pagaria R$ 9,90/mês se o Tuamor fizer diferença de verdade na minha relação.
@@ -116,12 +116,12 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             <button
               type="submit"
               disabled={create.isPending}
-              className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-transform active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#FF6B6B] text-[#1F1D2B]" : "bg-[#1F1D2B] text-[#FAF7F2]"}`}
+              className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#C84B31] hover:bg-[#b74229] text-[#FBF8F3]" : "bg-[#191512] hover:bg-[#2a241f] text-[#FBF8F3]"}`}
               data-testid="button-submit-lead"
             >
               {create.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Entrar na lista <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>}
             </button>
-            {err && <p className="text-sm text-[#F0524F]" data-testid="text-form-error">{err}</p>}
+            {err && <p className="text-sm text-[#C84B31]" data-testid="text-form-error">{err}</p>}
           </motion.form>
         )}
       </AnimatePresence>

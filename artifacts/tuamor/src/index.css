@@ -78,67 +78,67 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 36 45% 97%;
+  --background: 38 44% 97%;
 
-  --foreground: 246 19% 14%;
+  --foreground: 24 16% 9%;
 
-  --border: 34 22% 87%;
+  --border: 34 18% 86%;
 
-  --card: 36 60% 99%;
+  --card: 38 50% 99%;
 
-  --card-foreground: 246 19% 14%;
+  --card-foreground: 24 16% 9%;
 
-  --card-border: 34 22% 87%;
+  --card-border: 34 18% 86%;
 
-  --sidebar: 36 40% 95%;
+  --sidebar: 36 35% 95%;
 
-  --sidebar-foreground: 246 19% 14%;
+  --sidebar-foreground: 24 16% 9%;
 
-  --sidebar-border: 34 22% 87%;
+  --sidebar-border: 34 18% 86%;
 
-  --sidebar-primary: 246 19% 14%;
+  --sidebar-primary: 24 16% 9%;
 
-  --sidebar-primary-foreground: 36 45% 97%;
+  --sidebar-primary-foreground: 38 44% 97%;
 
-  --sidebar-accent: 34 35% 92%;
+  --sidebar-accent: 34 28% 92%;
 
-  --sidebar-accent-foreground: 246 19% 14%;
+  --sidebar-accent-foreground: 24 16% 9%;
 
-  --sidebar-ring: 3 85% 62%;
+  --sidebar-ring: 11 61% 49%;
 
-  --popover: 36 60% 99%;
+  --popover: 38 50% 99%;
 
-  --popover-foreground: 246 19% 14%;
+  --popover-foreground: 24 16% 9%;
 
-  --popover-border: 34 22% 87%;
+  --popover-border: 34 18% 86%;
 
-  --primary: 246 19% 14%;
+  --primary: 24 16% 9%;
 
-  --primary-foreground: 36 45% 97%;
+  --primary-foreground: 38 44% 97%;
 
-  --secondary: 34 35% 92%;
+  --secondary: 34 28% 92%;
 
-  --secondary-foreground: 246 19% 14%;
+  --secondary-foreground: 24 16% 9%;
 
-  --muted: 34 30% 93%;
+  --muted: 34 24% 92%;
 
-  --muted-foreground: 246 8% 42%;
+  --muted-foreground: 24 10% 42%;
 
-  --accent: 3 85% 62%;
+  --accent: 11 61% 49%;
 
-  --accent-foreground: 36 45% 97%;
+  --accent-foreground: 38 44% 97%;
 
-  --destructive: 356 72% 48%;
+  --destructive: 356 64% 46%;
 
-  --destructive-foreground: 36 45% 97%;
+  --destructive-foreground: 38 44% 97%;
 
-  --input: 34 18% 82%;
-  --ring: 3 85% 62%;
-  --chart-1: 0 100% 71%;
-  --chart-2: 30 100% 65%;
-  --chart-3: 162 73% 46%;
-  --chart-4: 228 89% 63%;
-  --chart-5: 258 92% 72%;
+  --input: 32 16% 81%;
+  --ring: 11 61% 49%;
+  --chart-1: 11 61% 49%;
+  --chart-2: 31 64% 53%;
+  --chart-3: 164 37% 36%;
+  --chart-4: 215 37% 39%;
+  --chart-5: 275 22% 46%;
 
   --app-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --app-font-serif: 'Instrument Serif', Georgia, serif;

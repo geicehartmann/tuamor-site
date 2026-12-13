@@ -5,7 +5,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useGetLeadStats, getGetLeadStatsQueryKey, useListLeads, getListLeadsQueryKey } from "@workspace/api-client-react";
 import { PILLARS } from "@/lib/brand";
-import { Wordmark } from "@/components/wordmark";
+import { Logo, Wordmark } from "@/components/wordmark";
 
 const pct = (r: number) => `${(r <= 1 ? r * 100 : r).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
 
@@ -17,7 +17,7 @@ function Err({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-8 text-center">
       <p className="font-semibold">Não conseguimos carregar os dados.</p>
-      <button onClick={onRetry} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#1F1D2B] text-[#FAF7F2] text-sm" data-testid="button-retry">
+      <button onClick={onRetry} className="mt-4 inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-[#191512] text-[#FBF8F3] text-sm" data-testid="button-retry">
         <RotateCw className="w-4 h-4" /> Tentar de novo
       </button>
     </div>
@@ -43,7 +43,7 @@ export default function Demanda() {
       <header className="border-b border-border">
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Wordmark className="text-lg" />
+            <Logo size="sm" />
             <span className="mono text-xs text-muted-foreground uppercase tracking-widest">/ demanda</span>
           </div>
           <Link href="/" className="text-sm inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground" data-testid="link-home">
@@ -111,7 +111,7 @@ export default function Demanda() {
               <Wordmark lit={0} className="text-5xl text-muted" />
               <p className="mt-4 font-semibold">Nenhum lead ainda.</p>
               <p className="mt-1 text-sm text-muted-foreground">Cada cadastro acende o painel.</p>
-              <Link href="/" className="mt-5 inline-flex h-10 px-4 items-center rounded-xl bg-[#1F1D2B] text-[#FAF7F2] text-sm" data-testid="link-empty-home">Abrir a landing</Link>
+              <Link href="/" className="mt-5 inline-flex h-10 px-4 items-center rounded-xl bg-[#191512] text-[#FBF8F3] text-sm" data-testid="link-empty-home">Abrir a landing</Link>
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -127,7 +127,7 @@ export default function Demanda() {
                       <td className="px-6 py-3 mono text-xs">{l.whatsapp ?? "—"}</td>
                       <td className="px-6 py-3 whitespace-nowrap">{l.relationshipStage ?? "—"}</td>
                       <td className="px-6 py-3">
-                        <span className="inline-flex px-2 py-0.5 rounded-md text-xs font-medium" style={l.willingToPay ? { background: "#20C99722", color: "#0f8a66" } : { background: "hsl(34 30% 93%)", color: "#6b6877" }}>
+                        <span className="inline-flex px-2 py-0.5 rounded-md text-xs font-medium" style={l.willingToPay ? { background: "#3A7D6B1F", color: "#2D6354" } : { background: "hsl(34 24% 92%)", color: "#6b6877" }}>
                           {l.willingToPay ? "Sim" : "Não"}
                         </span>
                       </td>
