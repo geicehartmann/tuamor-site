@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Check, ShieldCheck, Clock, Heart, ArrowDown } from "lucide-react";
 import { PILLARS } from "@/lib/brand";
 import { LeadForm } from "@/components/lead-form";
-import { Logo, Wordmark } from "@/components/wordmark";
+import { Logo } from "@/components/wordmark";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -42,7 +42,7 @@ function PhoneCard() {
         <div className="rounded-[1.7rem] bg-[#FBF8F3] p-5 min-h-[520px] flex flex-col">
           <div className="flex items-center justify-between">
             <span className="mono text-[11px] text-muted-foreground">SEMANA 3 · DIA {day + 1}</span>
-            <Wordmark lit={day + (done ? 1 : 0)} className="text-sm text-[#191512]/20" />
+            <Logo size="xs" />
           </div>
           <div className="mt-6 flex gap-1.5" role="tablist">
             {PILLARS.map((x, i) => (
@@ -67,7 +67,7 @@ function PhoneCard() {
             </p>
             <p className="mt-3 text-[22px] leading-[1.2] font-semibold tracking-tight text-[#191512]">{p.action}</p>
             <p className="mt-3 text-xs text-muted-foreground flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> 2 min · direto ao ponto
+              <Clock className="w-3.5 h-3.5" /> Cabe na rotina · feito com intenção
             </p>
           </motion.div>
           {!done ? (
@@ -154,8 +154,8 @@ export default function Home() {
               <br />
               <span className="serif italic font-normal tracking-[-0.02em] text-[#D6101E]">Vocês vão perceber.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md">
-              Tuamor entrega uma micro-ação prática por dia para o seu relacionamento. Dois minutos. Direto ao ponto.
+            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed">
+              Relacionamento dá trabalho — mas se constrói no dia a dia. Uma micro-ação prática e intencional por dia, pensada para caber na rotina real.
             </motion.p>
             <motion.div id="lista" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.4 }} className="mt-9 max-w-lg scroll-mt-28">
               <LeadForm source="hero" />

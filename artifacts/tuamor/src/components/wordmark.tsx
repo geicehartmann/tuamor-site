@@ -6,15 +6,15 @@ export function Logo({
   inverted = false,
   className = "",
 }: {
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   inverted?: boolean;
   className?: string;
 }) {
   const gradId = useId();
-  const tuSize = size === "sm" ? "text-[23px]" : size === "lg" ? "text-[34px]" : "text-[28px]";
-  const amorSize = size === "sm" ? "text-[18px]" : size === "lg" ? "text-[28px]" : "text-[23px]";
-  const sparkW = size === "sm" ? 8 : size === "lg" ? 11 : 10;
-  const sparkH = size === "sm" ? 18 : size === "lg" ? 26 : 22;
+  const tuSize = size === "xs" ? "text-[18px]" : size === "sm" ? "text-[23px]" : size === "lg" ? "text-[34px]" : "text-[28px]";
+  const amorSize = size === "xs" ? "text-[14px]" : size === "sm" ? "text-[18px]" : size === "lg" ? "text-[28px]" : "text-[23px]";
+  const sparkW = size === "xs" ? 6 : size === "sm" ? 8 : size === "lg" ? 11 : 10;
+  const sparkH = size === "xs" ? 14 : size === "sm" ? 18 : size === "lg" ? 26 : 22;
 
   return (
     <span className={`inline-flex items-baseline select-none ${className}`}>
