@@ -135,7 +135,6 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <a href="#top" data-testid="link-logo"><Logo size="md" /></a>
           <nav className="flex items-center gap-6 text-sm">
-            <Link href="/logos" className="text-[#D6101E] font-medium hover:underline" data-testid="link-logos">Ver 5 opções de logo</Link>
             <a href="#como" className="hidden sm:inline text-muted-foreground hover:text-foreground transition-colors" data-testid="link-como">Como funciona</a>
             <a href="#preco" className="hidden sm:inline text-muted-foreground hover:text-foreground transition-colors" data-testid="link-preco">Preço</a>
             <a href="#lista" className="h-9 px-4 rounded-full bg-[#191512] hover:bg-[#2a241f] text-[#FBF8F3] font-medium inline-flex items-center transition-colors" data-testid="link-cta-header">Entrar na lista</a>

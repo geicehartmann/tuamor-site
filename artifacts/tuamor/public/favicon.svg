@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <radialGradient id="tuamor-heat" cx="62%" cy="56%" r="58%">
+    <linearGradient id="tuamor-spark" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#F2CC66"/>
-      <stop offset="46%" stop-color="#E66E2E"/>
+      <stop offset="48%" stop-color="#E66E2E"/>
       <stop offset="100%" stop-color="#D6101E"/>
-    </radialGradient>
+    </linearGradient>
   </defs>
-  <path d="M35.5 11.5C22.8 10.6 11.8 20.1 11 32.8C10.2 45.5 19.7 56.4 32.4 57.2C39.2 57.6 45.5 54.9 49.8 50.2" stroke="#2B3044" stroke-width="6.5" stroke-linecap="round"/>
-  <circle cx="38.5" cy="32.5" r="14.5" fill="url(#tuamor-heat)"/>
-  <circle cx="42.5" cy="28.5" r="4" fill="#FBF8F3" fill-opacity="0.72"/>
+  <rect width="64" height="64" rx="16" fill="#191512"/>
+  <circle cx="32" cy="32" r="14" fill="url(#tuamor-spark)"/>
 </svg>
