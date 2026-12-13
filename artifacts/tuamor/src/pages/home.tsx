@@ -63,7 +63,7 @@ function PhoneCard() {
             </p>
             <p className="mt-3 text-[22px] leading-[1.2] font-semibold tracking-tight text-[#1F1D2B]">{p.action}</p>
             <p className="mt-3 text-xs text-muted-foreground flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" /> 2 min · revisado por psicóloga
+              <Clock className="w-3.5 h-3.5" /> 2 min · direto ao ponto
             </p>
           </motion.div>
           {!done ? (
@@ -119,7 +119,7 @@ function Thermometer() {
 
 const STEPS = [
   { n: "00", t: "Raio-X em 2 minutos", d: "12 perguntas diretas. No mesmo dia, sua primeira ação." },
-  { n: "01", t: "Um gesto por dia", d: "Concreto, pequeno, revisado por psicóloga. Nada de textão." },
+  { n: "01", t: "Um gesto por dia", d: "Concreto, pequeno e fácil de encaixar na rotina. Nada de textão." },
   { n: "02", t: "Seu amor percebeu?", d: "Um toque para registrar a reação. Domingo, o termômetro." },
   { n: "03", t: "30 dias depois", d: "O antes e o depois, lado a lado. Com números, não impressões." },
 ];
@@ -151,7 +151,7 @@ export default function Home() {
               <span className="serif italic font-normal tracking-[-0.02em] text-[#F06595]">Vocês vão perceber.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md">
-              Tuamor entrega uma micro-ação prática por dia para o seu relacionamento. Dois minutos. Revisado por psicóloga.
+              Tuamor entrega uma micro-ação prática por dia para o seu relacionamento. Dois minutos. Direto ao ponto.
             </motion.p>
             <motion.div id="lista" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.4 }} className="mt-9 max-w-lg scroll-mt-28">
               <LeadForm source="hero" />
@@ -185,7 +185,7 @@ export default function Home() {
           <Reveal>
             <p className="mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Como funciona</p>
             <h2 className="mt-4 text-4xl md:text-5xl font-bold tracking-[-0.04em] max-w-2xl">
-              Sem terapia longa. <span className="serif italic font-normal">Sem clichê.</span> Só o que funciona no dia a dia.
+              Sem textão. <span className="serif italic font-normal">Sem clichê.</span> Só o que funciona no dia a dia.
             </h2>
           </Reveal>
           <div className="mt-16 grid md:grid-cols-4 border-t border-border">
@@ -258,7 +258,7 @@ export default function Home() {
       <section className="py-20">
         <div className="max-w-6xl mx-auto px-5 grid sm:grid-cols-3 gap-8">
           {[
-            [ShieldCheck, "Revisado por psicóloga", "Cada micro-ação passa por revisão clínica antes de chegar até você."],
+            [ShieldCheck, "Feito para funcionar", "Cada micro-ação é específica, prática e fácil de aplicar hoje."],
             [Clock, "Dois minutos por dia", "Pensado para a vida real: trabalho, filhos, cansaço."],
             [Heart, "Seus dados são seus", "Nada é compartilhado com seu par sem você decidir."],
           ].map(([Icon, t, d]) => {
@@ -280,8 +280,8 @@ export default function Home() {
             <Wordmark className="text-base" />
             <span>tuamor.com.br</span>
           </div>
-          <p className="max-w-md text-xs">
-            Tuamor não substitui terapia. Em situação de violência, ligue <strong className="text-foreground">180</strong> — gratuito e sigiloso.
+          <p className="max-w-md text-[11px] leading-relaxed text-muted-foreground/75">
+            Tuamor não substitui terapia. Em situação de violência, ligue <strong className="text-foreground/80">180</strong> — gratuito e sigiloso.
           </p>
           <Link href="/demanda" className="text-xs opacity-50 hover:opacity-100" data-testid="link-demanda">Fundadores</Link>
         </div>
