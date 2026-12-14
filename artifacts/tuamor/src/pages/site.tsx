@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import {
-  ArrowDown, ArrowRight, Check, Clock3, Heart,
+  ArrowDown, ArrowLeft, ArrowRight, Check, Clock3, Heart,
   LockKeyhole, Menu, MessageCircle, Smartphone, Sparkles, X,
 } from "lucide-react";
 import { PILLARS } from "@/lib/brand";
@@ -116,14 +116,18 @@ export default function Home() {
     <div className="tuamor-shell grain min-h-[100dvh] overflow-x-hidden bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-[#d9cbb9]/70 bg-[#f8f1e6]/90 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-10">
-          <a href="#inicio" aria-label="Tuamor, início" data-testid="link-logo-home"><Logo size="md" /></a>
+          <Link href="/" aria-label="Voltar à página inicial" data-testid="link-logo-home"><Logo size="md" /></Link>
           <nav className="hidden items-center gap-8 text-[13px] font-medium text-[#6d5b4b] md:flex">
             <a href="#metodo" className="hover:text-[#d45534]">O método</a>
             <a href="#dimensoes" className="hover:text-[#d45534]">As seis letras</a>
             <a href="#jornada" className="hover:text-[#d45534]">30 dias</a>
             <a href="#preco" className="hover:text-[#d45534]">Preço</a>
           </nav>
-          <Link href="/" className="hidden rounded-full border border-[#d9cbb9] px-4 py-2.5 text-xs font-semibold text-[#725b47] transition hover:border-[#b56b43] hover:text-[#a94f34] lg:inline-flex" data-testid="link-site-landing">Voltar à página inicial</Link>
+          <Link href="/" className="inline-flex items-center gap-1.5 rounded-full border border-[#d9cbb9] px-3 py-2.5 text-xs font-semibold text-[#725b47] transition hover:border-[#b56b43] hover:text-[#a94f34] sm:px-4" data-testid="link-site-landing">
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span className="lg:hidden">Início</span>
+            <span className="hidden lg:inline">Voltar à página inicial</span>
+          </Link>
           <a href="#lista" data-testid="link-header-waitlist" className="hidden rounded-full bg-[#382319] px-5 py-3 text-xs font-semibold text-[#fff8ed] transition hover:bg-[#563725] sm:inline-flex">Quero conhecer</a>
           <button type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] text-[#382319] md:hidden" data-testid="button-mobile-menu">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
