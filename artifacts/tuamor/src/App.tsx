@@ -6,7 +6,6 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/home';
 import Demanda from '@/pages/demanda';
-import V1 from '@/pages/v1';
 import {
   Route,
   Switch,
@@ -22,8 +21,7 @@ function Router() {
     // survives a page crash.
     <RoutedErrorBoundary>
       <Switch>
-        <Route path="/" component={V1} />
-        <Route path="/v2" component={Home} />
+        <Route path="/" component={Home} />
         <Route path="/demanda" component={Demanda} />
         <Route component={NotFound} />
       </Switch>

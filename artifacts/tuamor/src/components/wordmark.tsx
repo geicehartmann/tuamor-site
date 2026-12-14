@@ -15,12 +15,12 @@ export function Logo({
 }) {
   const textSize =
     size === "xs"
-      ? "text-[15px]"
+      ? "text-[14px]"
       : size === "sm"
-        ? "text-[18px]"
+        ? "text-[17px]"
         : size === "lg"
-          ? "text-[28px]"
-          : "text-[22px]";
+          ? "text-[26px]"
+          : "text-[21px]";
 
   const mascotSize =
     size === "xs"
@@ -41,9 +41,9 @@ export function Logo({
           className={`${mascotSize} w-auto object-contain shrink-0`}
         />
       )}
-      <span className={`brand-type ${textSize} tracking-[0.015em] leading-none inline-flex items-baseline`}>
-        <span className={inverted ? "text-[#E7A183]" : "text-[#D98B6A]"}>TU</span>
-        <span className={inverted ? "text-[#F2645B]" : "text-[#B5332B]"}>AMOR</span>
+      <span className={`brand-type ${textSize} tracking-[0.01em] leading-none inline-flex items-baseline`}>
+        <span className={inverted ? "text-[#E69E73]" : "text-[#D18156]"}>TU</span>
+        <span className={inverted ? "text-[#FF424D]" : "text-[#D81E28]"}>AMOR</span>
       </span>
     </span>
   );
@@ -51,7 +51,7 @@ export function Logo({
 
 export function Wordmark({ lit = 6, className = "" }: { lit?: number; className?: string }) {
   return (
-    <span className={`brand-type inline-flex tracking-[0.015em] ${className}`}>
+    <span className={`brand-type inline-flex tracking-[0.01em] ${className}`}>
       {PILLARS.map((p, i) => (
         <span
           key={p.l}
