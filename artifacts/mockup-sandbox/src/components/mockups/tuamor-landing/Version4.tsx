@@ -11,24 +11,54 @@ import {
 } from "lucide-react";
 import "./_group.css";
 
-const ACTIONS = [
+const DIMENSIONS = [
   {
-    category: "PRESENÇA",
-    minutes: "5 min",
-    text: "Pergunte como foi o dia. Escute até o fim.",
-    note: "Um começo simples, sem precisar resolver nada.",
+    letter: "T",
+    category: "Tempo",
+    ideas: [
+      { minutes: "15 min", text: "Deixem o celular de lado e conversem sem pauta.", note: "Um intervalo pequeno, inteiro de vocês." },
+      { minutes: "10 min", text: "Façam uma pausa juntos e perguntem: como você está de verdade?", note: "Presença também é abrir espaço para a resposta." },
+    ],
   },
   {
-    category: "TEMPO",
-    minutes: "15 min",
-    text: "Deixe o celular de lado e conversem sem pauta.",
-    note: "Às vezes, estar junto já é o gesto.",
+    letter: "U",
+    category: "União",
+    ideas: [
+      { minutes: "10 min", text: "Escolham juntos uma coisa pequena para deixar a semana mais leve.", note: "Uma decisão compartilhada já muda o jeito de caminhar." },
+      { minutes: "5 min", text: "Decidam em dupla o que fazer hoje à noite.", note: "Não deixe a escolha toda para uma pessoa só." },
+    ],
   },
   {
-    category: "MEMÓRIA",
-    minutes: "2 min",
-    text: "Envie uma foto antiga e conte o que lembra.",
-    note: "Uma lembrança boa também abre conversa.",
+    letter: "A",
+    category: "Atenção",
+    ideas: [
+      { minutes: "5 min", text: "Pergunte como foi o dia. Escute até o fim.", note: "Um começo simples, sem precisar resolver nada." },
+      { minutes: "5 min", text: "Pergunte o que está ocupando a cabeça da pessoa hoje.", note: "Às vezes, atenção é deixar o outro escolher por onde começar." },
+    ],
+  },
+  {
+    letter: "M",
+    category: "Memória",
+    ideas: [
+      { minutes: "2 min", text: "Envie uma foto antiga e conte o que você lembra.", note: "Uma lembrança boa também pode abrir conversa." },
+      { minutes: "5 min", text: "Relembrem um momento simples que ainda dá vontade de repetir.", note: "A história de vocês também mora nos dias comuns." },
+    ],
+  },
+  {
+    letter: "O",
+    category: "Olhar",
+    ideas: [
+      { minutes: "1 min", text: "Diga uma coisa específica que você admira hoje.", note: "Específica. Daquelas que só você poderia notar." },
+      { minutes: "2 min", text: "Agradeça por uma coisa pequena que a pessoa fez esta semana.", note: "Notar o cuidado também é uma forma de cuidar." },
+    ],
+  },
+  {
+    letter: "R",
+    category: "Recomeço",
+    ideas: [
+      { minutes: "10 min", text: "Retome aquela conversa que ficou pela metade. Com calma.", note: "Não precisa resolver tudo hoje." },
+      { minutes: "5 min", text: "Dê o primeiro passo para conversar sobre um assunto adiado.", note: "Um recomeço pode começar com uma pergunta honesta." },
+    ],
   },
 ];
 
@@ -36,9 +66,28 @@ function Brand() {
   return (
     <img
       src="/__mockup/images/tuamor-logo-horizontal.png"
-      alt="Tuamor"
+      alt="TuAmor"
       className="h-auto w-[142px]"
     />
+  );
+}
+
+function AppStoreIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6">
+      <path d="M6.3 19.5 13.8 6.2M10.2 6.2 17.7 19.5M5.4 15.3h13.2" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+function GooglePlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-6 w-6">
+      <path d="M3.5 2.6v18.8L13.8 12 3.5 2.6Z" fill="#34A853" />
+      <path d="m3.5 2.6 13.2 7.1-2.9 2.3L3.5 2.6Z" fill="#4285F4" />
+      <path d="m3.5 21.4 13.2-7.1-2.9-2.3L3.5 21.4Z" fill="#FBBC04" />
+      <path d="m16.7 9.7 3.1 1.7c.9.5.9 1.2 0 1.7l-3.1 1.7-3.2-2.8 3.2-2.3Z" fill="#EA4335" />
+    </svg>
   );
 }
 
@@ -94,9 +143,9 @@ function WaitlistForm() {
       />
       <button
         type="submit"
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#a6422d] px-5 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#843522]"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#a63f2b] px-5 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]"
       >
-        Quero saber <ArrowRight className="h-4 w-4" />
+        Quero acompanhar <ArrowRight className="h-4 w-4" />
       </button>
     </form>
   );
@@ -104,16 +153,22 @@ function WaitlistForm() {
 
 export function Version4() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [actionIndex, setActionIndex] = useState(0);
-  const action = ACTIONS[actionIndex];
-  const nextAction = () => setActionIndex((current) => (current + 1) % ACTIONS.length);
+  const [dimensionIndex, setDimensionIndex] = useState(0);
+  const [ideaIndex, setIdeaIndex] = useState(0);
+  const dimension = DIMENSIONS[dimensionIndex];
+  const idea = dimension.ideas[ideaIndex];
+  const selectDimension = (index: number) => {
+    setDimensionIndex(index);
+    setIdeaIndex(0);
+  };
+  const nextIdea = () => setIdeaIndex((current) => (current + 1) % dimension.ideas.length);
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="tuamor-mockup min-h-[100dvh] overflow-x-hidden bg-[#fbf7ef] text-[#38271f]">
       <header className="relative z-20 border-b border-[#e6dccd] bg-[#fbf7ef]">
         <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-5 sm:px-9">
-          <a href="#inicio" aria-label="Tuamor, início">
+          <a href="#inicio" aria-label="TuAmor, início">
             <Brand />
           </a>
           <nav className="hidden items-center gap-7 text-[13px] text-[#756454] md:flex">
@@ -129,9 +184,9 @@ export function Version4() {
           </nav>
           <a
             href="#lista"
-            className="hidden items-center gap-2 rounded-full bg-[#38271f] px-5 py-2.5 text-xs font-semibold text-[#fff8ed] transition hover:bg-[#a6422d] sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-[#a63f2b] px-5 py-2.5 text-xs font-semibold text-[#fff8ed] transition hover:bg-[#873321] sm:inline-flex"
           >
-            Receber novidades <ArrowRight className="h-3.5 w-3.5" />
+            Quero acompanhar de perto <ArrowRight className="h-3.5 w-3.5" />
           </a>
           <button
             type="button"
@@ -175,7 +230,7 @@ export function Version4() {
                 Cuidar também pode ser <span>pequeno.</span>
               </h1>
               <p className="mt-7 max-w-[500px] text-base leading-relaxed text-[#6e5d4b] sm:text-lg">
-                O Tuamor traz uma ideia de cuidado por dia, para você escolher o que faz sentido
+                O TuAmor traz uma ideia de cuidado por dia, para você escolher o que faz sentido
                 no seu ritmo — sem cobrança, nota ou julgamento.
               </p>
               <div className="mt-8 rounded-[1.5rem] border border-[#e4d9c9] bg-white/80 p-4 shadow-[0_20px_60px_-45px_rgba(56,39,31,.35)] sm:p-5">
@@ -197,42 +252,63 @@ export function Version4() {
 
             <div
               id="primeiro-gesto"
-              className="relative mx-auto w-full max-w-[490px] lg:justify-self-end"
+              className="relative mx-auto w-full max-w-[590px] lg:justify-self-end"
             >
               <div className="absolute -inset-x-4 inset-y-8 rounded-[42%] bg-[#ead8bb] sm:-inset-x-10" />
               <div className="relative overflow-hidden rounded-[2rem] border border-[#e4d2b6] bg-[#f4e7d2] p-5 sm:rounded-[2.5rem] sm:p-8">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#fffaf1] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#765d45]">
-                    <Sparkles className="h-3.5 w-3.5 text-[#b04a32]" /> UMA IDEIA PARA HOJE
+                    <Sparkles className="h-3.5 w-3.5 text-[#b04a32]" /> UM GESTO POR DIA
                   </span>
-                  <span className="flex items-center gap-1 text-[10px] text-[#866f56]">
-                    <Clock3 className="h-3 w-3" /> {action.minutes}
-                  </span>
+                  <span className="text-[10px] font-medium text-[#866f56]">Uma ideia para hoje</span>
                 </div>
-                <div className="mt-8 grid min-h-[340px] grid-cols-[.8fr_1.2fr] items-center gap-2 sm:min-h-[390px]">
-                  <div className="relative z-10 -mr-6 self-end pb-4 sm:-mr-10">
-                    <img
-                      src="/__mockup/images/tuamor-mascot.png"
-                      alt="João-de-Barro do Tuamor"
-                      className="w-full drop-shadow-[0_16px_16px_rgba(58,34,20,.14)]"
-                    />
-                  </div>
-                  <div className="rounded-[1.5rem] border border-[#dec8a9] bg-[#fffaf1] p-4 shadow-[0_18px_40px_-28px_rgba(56,39,31,.4)] sm:p-5">
-                    <p className="mono text-[9px] tracking-[.14em] text-[#a34b32]">
-                      {action.category} · UM GESTO POSSÍVEL
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-[#806b55]">
+                  Escolha uma dimensão para ver uma ação possível. Toque em outra ideia para explorar variações.
+                </p>
+                <div className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6" role="tablist" aria-label="Dimensões de cuidado">
+                  {DIMENSIONS.map((item, index) => (
+                    <button
+                      key={item.letter}
+                      type="button"
+                      role="tab"
+                      aria-selected={dimensionIndex === index}
+                      onClick={() => selectDimension(index)}
+                      className={`rounded-xl border px-2 py-2.5 text-center transition sm:px-1.5 ${
+                        dimensionIndex === index
+                          ? "border-[#a63f2b] bg-[#a63f2b] text-[#fff8ed] shadow-sm"
+                          : "border-[#dec8a9] bg-[#fffaf1] text-[#745b43] hover:border-[#a63f2b]"
+                      }`}
+                    >
+                      <span className="block text-[10px] font-bold">{item.letter}</span>
+                      <span className="mt-0.5 block text-[9px] font-medium">{item.category}</span>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 grid min-h-[310px] items-center gap-5 rounded-[1.5rem] border border-[#dec8a9] bg-[#fffaf1] p-5 shadow-[0_18px_40px_-28px_rgba(56,39,31,.4)] sm:min-h-[350px] sm:grid-cols-[1fr_150px] sm:p-7">
+                  <div aria-live="polite" aria-atomic="true">
+                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[.13em] text-[#a34b32]">
+                      <span>{dimension.category} · IDEIA {ideaIndex + 1} DE {dimension.ideas.length}</span>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#f4e7d2] px-2.5 py-1 normal-case tracking-normal text-[#755e47]">
+                        <Clock3 className="h-3 w-3" /> {idea.minutes}
+                      </span>
+                    </div>
+                    <p className="serif mt-5 text-[30px] leading-[1.04] text-[#402d22] sm:text-[40px]">
+                      {idea.text}
                     </p>
-                    <p className="serif mt-4 text-[27px] leading-[1.04] text-[#402d22] sm:text-[32px]">
-                      {action.text}
-                    </p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#806b55]">{action.note}</p>
+                    <p className="mt-4 max-w-md text-sm leading-relaxed text-[#806b55]">{idea.note}</p>
                     <button
                       type="button"
-                      onClick={nextAction}
-                      className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#d8c5aa] px-3.5 py-2 text-[11px] font-semibold text-[#8e422e] transition hover:border-[#a6422d] hover:bg-[#fbf1e2]"
+                      onClick={nextIdea}
+                      className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#d8c5aa] px-4 py-2 text-xs font-semibold text-[#8e422e] transition hover:border-[#a63f2b] hover:bg-[#fbf1e2]"
                     >
-                      Ver outra ideia <ArrowRight className="h-3.5 w-3.5" />
+                      Ver outra ideia de {dimension.category} <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
+                  <img
+                    src="/__mockup/images/tuamor-mascot.png"
+                    alt="João-de-Barro do TuAmor"
+                    className="mx-auto hidden w-full max-w-[150px] drop-shadow-[0_16px_16px_rgba(58,34,20,.14)] sm:block"
+                  />
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t border-[#dfcdb2] pt-4">
                   <span className="text-[10px] text-[#806a53]">T · U · A · M · O · R</span>
@@ -258,19 +334,19 @@ export function Version4() {
           <div className="mx-auto grid max-w-[1280px] gap-10 px-5 py-16 sm:px-9 sm:py-20 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
             <div className="max-w-md">
               <p className="landing-kicker text-[#a34b32]">SEM VIRAR MAIS UMA TAREFA</p>
-              <h2 className="serif mt-5 text-5xl leading-[.98] text-[#38271f] sm:text-6xl">
-                Cuidado que cabe no cotidiano.
+              <h2 className="serif mt-5 text-4xl leading-[1.02] text-[#38271f] sm:text-5xl">
+                Sete dias para reparar no que importa e 30 dias para fazer uma mudança.
               </h2>
               <p className="mt-5 text-sm leading-relaxed text-[#6e5d4b] sm:text-base">
-                Uma jornada de 30 dias para experimentar pequenas ações, observar o que faz
-                sentido e construir constância sem buscar perfeição.
+                Primeiro, observe com mais intenção. Depois, experimente pequenas ações por 30
+                dias e descubra o que faz sentido levar para a vida real.
               </p>
             </div>
             <div className="grid gap-0 border-t border-[#d7c5ad] sm:grid-cols-3 sm:border-l">
               {[
-                ["01", "Perceba seu agora", "Um ponto de partida seu, sem nota e sem comparação."],
+                ["01", "Repare no que importa", "Sete dias para observar sua relação sem nota e sem comparação."],
                 ["02", "Escolha uma ideia", "Ações pequenas para adaptar ao seu dia."],
-                ["03", "Siga no seu ritmo", "Uma jornada para observar o caminho, não cobrar resultado."],
+                ["03", "Faça uma mudança", "Trinta dias para praticar gestos possíveis, no seu ritmo."],
               ].map(([number, title, text]) => (
                 <article key={number} className="border-b border-[#d7c5ad] py-5 sm:border-l sm:px-6 sm:py-7">
                   <span className="mono text-[10px] text-[#a75a3b]">{number} / 03</span>
@@ -291,9 +367,9 @@ export function Version4() {
           </div>
           <a
             href="#lista"
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a6422d] px-5 text-sm font-semibold text-[#fff8ed] transition hover:bg-[#843522]"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a63f2b] px-5 text-sm font-semibold text-[#fff8ed] transition hover:bg-[#873321]"
           >
-            Quero acompanhar <ArrowRight className="h-4 w-4" />
+            Quero acompanhar de perto <ArrowRight className="h-4 w-4" />
           </a>
         </section>
       </main>
@@ -306,15 +382,34 @@ export function Version4() {
             </a>
             <p className="mt-3 text-xs text-[#e5d4bf]/70">Cuidado em pequenos gestos.</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#e5d4bf]/75">
-            <span>App Store · Em breve</span>
-            <span aria-hidden="true">·</span>
-            <span>Google Play · Em breve</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#lista"
+              aria-label="App Store, em breve"
+              className="inline-flex items-center gap-3 rounded-xl border border-white/20 px-3.5 py-2.5 text-left text-[#fff7e9] transition hover:border-white/50 hover:bg-white/5"
+            >
+              <AppStoreIcon />
+              <span>
+                <span className="block text-[9px] uppercase tracking-wide text-[#e5d4bf]/65">Disponível em breve</span>
+                <span className="mt-0.5 block text-xs font-semibold">App Store</span>
+              </span>
+            </a>
+            <a
+              href="#lista"
+              aria-label="Google Play, em breve"
+              className="inline-flex items-center gap-3 rounded-xl border border-white/20 px-3.5 py-2.5 text-left text-[#fff7e9] transition hover:border-white/50 hover:bg-white/5"
+            >
+              <GooglePlayIcon />
+              <span>
+                <span className="block text-[9px] uppercase tracking-wide text-[#e5d4bf]/65">Disponível em breve</span>
+                <span className="mt-0.5 block text-xs font-semibold">Google Play</span>
+              </span>
+            </a>
           </div>
         </div>
       </footer>
       <div className="bg-[#38271f] pb-5 text-center text-[10px] text-[#e5d4bf]/50">
-        Versão 4 · Alternativa para comparação — formulário demonstrativo
+        TuAmor · Versão final — formulário demonstrativo
       </div>
     </div>
   );
