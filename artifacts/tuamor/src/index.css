@@ -402,6 +402,59 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 .store-note { opacity: .76; transform: translateY(2px); transition: opacity .2s ease, transform .2s ease; }
 .faq-item[open] .faq-plus { transform: rotate(45deg); }
 .faq-plus { transition: transform .2s ease; }
+.landing-shell { isolation: isolate; }
+.landing-kicker {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: #866d58;
+  font-family: var(--app-font-mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  line-height: 1.5;
+}
+.landing-title {
+  max-width: 820px;
+  font-size: clamp(3.25rem, 7.5vw, 7.5rem);
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.075em;
+}
+.landing-title span {
+  color: #d45534;
+  font-family: var(--app-font-serif);
+  font-size: 1.03em;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -.055em;
+}
+.landing-hero { isolation: isolate; }
+.landing-orbit {
+  position: absolute;
+  z-index: -1;
+  right: -13rem;
+  top: -8rem;
+  width: min(62vw, 820px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(177, 129, 83, .16);
+  border-radius: 50%;
+}
+.landing-orbit::before,
+.landing-orbit::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px solid rgba(177, 129, 83, .13);
+  border-radius: inherit;
+}
+.landing-orbit::after { inset: 20%; }
+.landing-sun {
+  position: absolute;
+  inset: 5% -5% 7% 6%;
+  border-radius: 50%;
+  background: #e8cda9;
+  transform: rotate(-9deg);
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
