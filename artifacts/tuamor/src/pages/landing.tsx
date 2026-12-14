@@ -42,6 +42,7 @@ const MICRO_ACTIONS: Record<string, string[]> = {
   ],
 };
 const PILLAR_MINUTES: Record<string, number> = { T: 10, U: 10, A: 5, M: 3, O: 2, R: 5 };
+const ROTATION_INTERVAL_MS = 5000;
 const FEATURED_ACTIONS = [
   { dimension: "Atenção", minutes: 5, phrase: "Pergunte como foi a melhor parte do dia. Escute até o fim." },
   { dimension: "Tempo", minutes: 10, phrase: "Separem dez minutos sem telas para estarem juntos." },
@@ -73,9 +74,16 @@ export default function Landing() {
     if (featuredPaused) return;
     const timer = window.setInterval(() => {
       setFeaturedIndex((index) => (index + 1) % FEATURED_ACTIONS.length);
-    }, 2000);
+    }, ROTATION_INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [featuredPaused]);
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setActive((index) => (index + 1) % PILLARS.length);
+      setActionIndex(0);
+    }, ROTATION_INTERVAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [active]);
   useEffect(() => {
     setPageMetadata(
       "TuAmor — um gesto de cada vez",
