@@ -161,25 +161,20 @@ export default function Landing() {
               <p className="landing-kicker text-[#b05a3c]">SEIS LETRAS. MUITAS FORMAS DE CUIDAR.</p>
               <h2 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-6xl">Um gesto por dia, no seu tempo.</h2>
               <p className="mt-5 max-w-lg leading-relaxed text-[#6d5949]">As seis dimensões do TuAmor dão ideias para estar presente sem transformar amor em tarefa. Escolha Tempo, União ou outra dimensão para explorar sugestões que cabem no seu dia.</p>
-              <div className="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3" role="tablist" aria-label="Dimensões de cuidado">
-                {PILLARS.map((item, index) => <button key={item.l} type="button" role="tab" aria-selected={active === index} aria-label={`Ver micro-ações de ${item.name}`} onClick={() => { setActive(index); setActionIndex(0); }} className="flex min-h-[88px] flex-col justify-between rounded-2xl border p-3 text-left transition hover:-translate-y-0.5 hover:border-[#bc7555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] sm:min-h-[102px] sm:p-4" style={{ background: active === index ? "#fff8ed" : "#f3eadc", borderColor: active === index ? item.color : "#d8c5ae" }} data-testid={`button-landing-pillar-${item.l}`}>
-                  <span className="flex items-center gap-2.5">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: item.color, color: item.ink }}>{item.l}</span>
-                    <span className="text-sm font-semibold tracking-[-.02em] text-[#493629]">{item.name}</span>
-                  </span>
-                  <span className="mt-3 text-[11px] text-[#806c59]">Ver uma micro-ação</span>
-                </button>)}
+              <div className="mt-8 grid max-w-[360px] grid-cols-6 gap-2" role="tablist" aria-label="Dimensões de cuidado">
+                {PILLARS.map((item, index) => <button key={item.l} type="button" role="tab" aria-selected={active === index} aria-label={`Ver micro-ações de ${item.name}`} onClick={() => { setActive(index); setActionIndex(0); }} className="grid h-11 w-11 place-items-center rounded-xl text-lg font-bold transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] sm:h-12 sm:w-12 sm:text-xl" style={{ background: active === index ? item.color : "#eee2d2", color: active === index ? item.ink : "#745e4c" }} data-testid={`button-landing-pillar-${item.l}`}>{item.l}</button>)}
               </div>
             </div>
-            <motion.div key={`${active}-${actionIndex}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-[#382319] p-7 text-[#fff8ed] sm:min-h-[420px] sm:p-11">
+            <motion.div key={`${active}-${actionIndex}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="relative min-h-[440px] overflow-hidden rounded-[2rem] bg-[#382319] p-7 text-[#fff8ed] sm:min-h-[500px] sm:p-11">
               <span className="serif absolute -right-2 -top-14 text-[250px] leading-none opacity-[.08]" aria-hidden="true">{pillar.l}</span>
-              <div className="relative flex h-full min-h-[250px] flex-col justify-between">
+              <div className="relative flex h-full min-h-[330px] flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>MICRO-AÇÃO · {pillar.name}</p>
+                    <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>UMA IDEIA PARA HOJE</p>
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#e3d0bc]/80"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {PILLAR_MINUTES[pillar.l] ?? 5} min</span>
                   </div>
-                  <p key={`${pillar.l}-${actionIndex}`} className="serif mt-8 max-w-xl text-4xl leading-[1.04] sm:mt-10 sm:text-5xl" aria-live="polite" data-testid="text-landing-micro-action">{currentAction}</p>
+                  <h3 className="serif mt-6 text-4xl leading-[1.02] text-[#e99e52] sm:text-5xl" data-testid="text-landing-pillar-name">{pillar.name}</h3>
+                  <p key={`${pillar.l}-${actionIndex}`} className="serif mt-4 max-w-xl text-4xl leading-[1.04] sm:text-5xl" aria-live="polite" data-testid="text-landing-micro-action">{currentAction}</p>
                 </div>
                 <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
                   <span className="flex items-center gap-3 text-xs text-[#e3d0bc]/70"><Heart className="h-4 w-4 text-[#e99e52]" aria-hidden="true" /> Pequena o bastante para caber na vida real.</span>
