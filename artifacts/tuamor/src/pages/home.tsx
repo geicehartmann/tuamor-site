@@ -158,10 +158,10 @@ export default function Home() {
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="mono text-xs uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#D81E28] animate-pulse" /> Lista de espera aberta · Brasil
             </motion.p>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.1 }} className="mt-6 text-[44px] sm:text-6xl lg:text-[74px] leading-[0.95] font-bold tracking-[-0.045em] text-[#332017]">
-              Um gesto por dia.
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease, delay: 0.1 }} className="mt-6 text-[36px] sm:text-5xl lg:text-[56px] leading-[0.98] font-bold tracking-[-0.045em] text-[#332017]">
+              Você faz a sua parte.
               <br />
-              <span className="serif italic font-normal tracking-[-0.02em] text-[#D81E28]">Vocês vão perceber.</span>
+              <span className="serif italic font-normal tracking-[-0.02em] text-[#D81E28]">O amor faz o resto.</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: 0.25 }} className="mt-6 text-lg text-muted-foreground max-w-md leading-relaxed">
               Cuidar de uma relação exige constância, não perfeição. Uma micro-ação objetiva por dia para manter o vínculo vivo na rotina.
