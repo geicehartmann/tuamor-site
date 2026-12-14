@@ -67,6 +67,9 @@ export default function ProgressDemo() {
   const complete = day >= 7;
   const nextAction = sampleActions[day % sampleActions.length];
   const visibleDay = isAnimating && !hasDeposited ? Math.max(0, day - 1) : day;
+  const nestStageDay = Math.max(visibleDay, 1);
+  const showBird = isAnimating || complete;
+  const displayedBirdFrame = complete && !isAnimating ? 2 : birdFrame;
   const stage = isAnimating
     ? {
         name: "Construindo gesto a gesto",
@@ -110,18 +113,18 @@ export default function ProgressDemo() {
   }, []);
 
   useEffect(() => {
-    if (!assetsReady) return;
+    if (!assetsReady || !isAnimating) return;
     const timer = window.setInterval(() => {
       setBirdFrame((frame) => (frame + 1) % birdFrames.length);
     }, 125);
     return () => window.clearInterval(timer);
-  }, [assetsReady]);
+  }, [assetsReady, isAnimating]);
 
   useEffect(() => {
     if (!isAnimating) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const depositTimer = window.setTimeout(() => setHasDeposited(true), reducedMotion ? 0 : 2200);
-    const finishTimer = window.setTimeout(() => setIsAnimating(false), reducedMotion ? 60 : 2500);
+    const finishTimer = window.setTimeout(() => setIsAnimating(false), reducedMotion ? 60 : 3000);
     return () => {
       window.clearTimeout(depositTimer);
       window.clearTimeout(finishTimer);
@@ -131,6 +134,7 @@ export default function ProgressDemo() {
   const completeTask = () => {
     if (complete || isAnimating) return;
     setHasDeposited(false);
+    setBirdFrame(0);
     setDay((current) => Math.min(7, current + 1));
     setFlightKey((current) => current + 1);
     setIsAnimating(true);
@@ -188,16 +192,27 @@ export default function ProgressDemo() {
         .td-house-top h3{margin:.4rem 0 0;font-family:var(--app-font-serif,'Instrument Serif',Georgia,serif);font-size:1.8rem;font-weight:400;line-height:1.05}
         .td-house-day{border:1px solid var(--td-line);padding:.42rem .55rem;color:#745c45;font:500 .63rem/1 var(--app-font-mono,monospace);white-space:nowrap}
         .td-house-art{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:260px}
-        .td-nest-stage{position:absolute;left:50%;bottom:0;width:min(100%,300px);height:260px;transform:translateX(-50%)}
-        .td-nest-image{position:absolute;left:0;bottom:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
-        .td-bird-position{position:absolute;left:-19%;bottom:0;z-index:4;width:45%}
+        .td-nest-stage{position:absolute;left:42%;bottom:0;width:46%;aspect-ratio:442/385;transform:translateX(-50%)}
+        .td-nest-stage[data-nest-day="1"]{--drop-target:52.2%}
+        .td-nest-stage[data-nest-day="2"]{--drop-target:45.2%}
+        .td-nest-stage[data-nest-day="3"]{--drop-target:31.7%}
+        .td-nest-stage[data-nest-day="4"]{--drop-target:19.2%}
+        .td-nest-stage[data-nest-day="5"]{--drop-target:13.8%}
+        .td-nest-stage[data-nest-day="6"]{--drop-target:11.4%}
+        .td-nest-stage[data-nest-day="7"]{--drop-target:10.6%}
+        .td-final-glow{position:absolute;left:50%;top:54%;z-index:0;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,196,116,.36) 0%,rgba(255,196,116,.16) 44%,rgba(255,196,116,0) 72%);opacity:0;transform:translate(-50%,-50%);transition:opacity .75s ease}
+        .td-final-glow.is-visible{opacity:1}
+        .td-nest-image{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:center bottom;animation:td-nest-reveal .48s cubic-bezier(.2,.7,.2,1) both}
+        .td-bird-position{position:absolute;left:63%;bottom:-4%;z-index:4;width:31.3%}
         .td-bird-sprite{display:block;width:100%;height:auto;user-select:none}
-        .td-bird-hover{animation:td-bird-hover 1.2s ease-in-out infinite alternate}
-        .td-bird-flight{animation:td-bird-flight 2.5s cubic-bezier(.22,.62,.28,1) both}
-        .td-mud-drop{position:absolute;left:55%;top:27%;z-index:6;width:13px;height:13px;border-radius:65% 20% 65% 20%;background:#a94f37;opacity:0;filter:drop-shadow(0 2px 2px rgba(68,37,25,.2));transform:rotate(45deg);animation:td-mud-drop .78s 1.42s cubic-bezier(.35,.02,.7,.4) both}
-        @keyframes td-bird-flight{0%{opacity:0;left:-95%;bottom:20%;transform:translate3d(0,18px,0) scale(.78) rotate(-7deg)}12%{opacity:1;left:-76%;bottom:35%;transform:translate3d(6px,0,0) scale(.86) rotate(-3deg)}42%{opacity:1;left:-42%;bottom:27%;transform:translate3d(0,-4px,0) scale(.98) rotate(1deg)}70%{opacity:1;left:-19%;bottom:7%;transform:translate3d(0,0,0) scale(1) rotate(2deg)}100%{opacity:1;left:-19%;bottom:0;transform:translate3d(0,0,0) scale(1) rotate(0)}}
-        @keyframes td-bird-hover{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
-        @keyframes td-mud-drop{0%{opacity:0;transform:translate(28px,-28px) rotate(45deg) scale(.5)}20%{opacity:1}82%{opacity:1;transform:translate(0,62px) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(-4px,78px) rotate(45deg) scale(1.25)}}
+        .td-bird-flight{animation:td-bird-flight 3s cubic-bezier(.28,.12,.62,1) both}
+        .td-bird-final-flight{animation:td-bird-final-flight 3s cubic-bezier(.28,.12,.62,1) both}
+        .td-bird-landed{left:63%;bottom:-4%}
+        .td-mud-drop{position:absolute;left:50%;top:0;z-index:5;width:8px;height:8px;border-radius:50%;background:#B8673F;opacity:0;transform:translate(-50%,-14px) scale(.7);animation:td-mud-drop .65s 1.55s cubic-bezier(.35,.15,.55,1) both}
+        @keyframes td-bird-flight{0%{opacity:0;left:-35%;bottom:18%;transform:translate3d(0,12px,0) scale(.94) rotate(-4deg)}10%{opacity:1;left:-24%;bottom:40%;transform:translate3d(0,0,0) scale(.97) rotate(-2deg)}28%{opacity:1;left:-7%;bottom:68%;transform:translate3d(0,-4px,0) scale(1) rotate(1deg)}45%{opacity:1;left:9%;bottom:78%;transform:translate3d(0,0,0) scale(1) rotate(0)}55%{opacity:1;left:15%;bottom:74%;transform:translate3d(0,2px,0) scale(1) rotate(1deg)}68%{opacity:1;left:35%;bottom:58%;transform:translate3d(0,0,0) scale(.99) rotate(2deg)}84%{opacity:1;left:76%;bottom:30%;transform:translate3d(0,0,0) scale(.96) rotate(1deg)}100%{opacity:0;left:110%;bottom:8%;transform:translate3d(0,-5px,0) scale(.92) rotate(-2deg)}}
+        @keyframes td-bird-final-flight{0%{opacity:0;left:-35%;bottom:18%;transform:translate3d(0,12px,0) scale(.94) rotate(-4deg)}10%{opacity:1;left:-24%;bottom:40%;transform:translate3d(0,0,0) scale(.97) rotate(-2deg)}28%{opacity:1;left:-7%;bottom:68%;transform:translate3d(0,-4px,0) scale(1) rotate(1deg)}45%{opacity:1;left:9%;bottom:78%;transform:translate3d(0,0,0) scale(1) rotate(0)}55%{opacity:1;left:15%;bottom:74%;transform:translate3d(0,2px,0) scale(1) rotate(1deg)}68%{opacity:1;left:35%;bottom:58%;transform:translate3d(0,0,0) scale(.99) rotate(2deg)}82%{opacity:1;left:53%;bottom:30%;transform:translate3d(0,0,0) scale(.97) rotate(1deg)}94%{opacity:1;left:63%;bottom:-1%;transform:translate3d(0,0,0) scale(1) rotate(0)}100%{opacity:1;left:63%;bottom:-4%;transform:translate3d(0,0,0) scale(1) rotate(0)}}
+        @keyframes td-nest-reveal{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+        @keyframes td-mud-drop{0%{opacity:0;top:0;transform:translate(-50%,-14px) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1)}90%{opacity:1;top:var(--drop-target);transform:translate(-50%,-50%) scale(1)}100%{opacity:0;top:var(--drop-target);transform:translate(-50%,-50%) scale(.7)}}
         @keyframes td-mud-settle{0%{opacity:0;transform:translateY(-7px) scale(.65)}100%{opacity:1;transform:translateY(0) scale(1)}}
         .td-house-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-top:1px solid var(--td-line);padding-top:.8rem}
         .td-house-caption strong{font-size:.86rem;font-weight:600}
@@ -264,15 +279,21 @@ export default function ProgressDemo() {
             <span className="td-house-day">DIA {String(day).padStart(2, "0")}</span>
           </div>
           <div className="td-house-art">
-            <div className="td-nest-stage">
-              {assetsReady && <NestImage day={visibleDay} />}
+            <div className="td-nest-stage" data-nest-day={nestStageDay}>
+              <span className={`td-final-glow${nestStageDay === 7 ? " is-visible" : ""}`} aria-hidden="true" />
               {assetsReady && (
-                <div key={flightKey} className={`td-bird-position ${isAnimating ? "td-bird-flight" : "td-bird-hover"}`}>
-                  <FlappingBird frame={birdFrame} />
-                </div>
+                <NestImage key={`${nestStageDay}-${hasDeposited ? flightKey : 0}`} day={nestStageDay} />
               )}
+              {assetsReady && isAnimating && <span key={`mud-${flightKey}`} className="td-mud-drop" aria-hidden="true" />}
             </div>
-            {isAnimating && <span key={`mud-${flightKey}`} className="td-mud-drop" aria-hidden="true" />}
+            {assetsReady && showBird && (
+              <div
+                key={flightKey}
+                className={`td-bird-position ${isAnimating ? (complete ? "td-bird-final-flight" : "td-bird-flight") : "td-bird-landed"}`}
+              >
+                <FlappingBird frame={displayedBirdFrame} />
+              </div>
+            )}
           </div>
           <div className="td-house-caption">
             <strong data-testid="text-house-stage">{stage.name}</strong>
