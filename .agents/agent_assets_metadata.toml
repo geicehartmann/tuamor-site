@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "VhIY1uan617BG3jGsaYTr"
+uri = "file://generated-artifacts/tuamor-logos-5-opcoes.jpg"
+type = "image"
+title = "Tuamor — 5 opções de logotipo"
+description = "Comparativo das 5 direções de logotipo (01 a 05) no fundo linho claro e no espresso escuro."
+logical_id = "7478e2cf-abd2-425e-8a14-c53127df9214"
+content_hash = "sha256:fc383da547c4f3f06a4a2f79ea1f10d2d531ffd14f68b856bdd31ca7cdd76674"
+size = 131197
+mtime_ms = 1797173353266
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/repl:1929d5fc-1c7b-4299-adbd-617912a5dc06/7478e2cf-abd2-425e-8a14-c53127df9214/4b394640-3d4d-4ab7-8a37-bde18d712626"
+storage_version_token = "1797173359409351"
+content_type = "image/jpeg"
