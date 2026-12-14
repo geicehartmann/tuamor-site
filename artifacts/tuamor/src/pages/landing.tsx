@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, Pause, Play, Refresh
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
 import { LeadForm } from "@/components/lead-form";
+import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
@@ -171,13 +172,13 @@ export default function Landing() {
           </div>
         </section>
 
-        <section id="como-funciona" className="border-y border-[#d9cbb9] bg-[#efe4d3]">
+        <section className="border-y border-[#d9cbb9] bg-[#efe4d3]">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div className="max-w-lg">
               <p className="landing-kicker text-[#b05a3c]">SEM GRANDES PROMESSAS</p>
               <h2 className="serif mt-6 text-4xl leading-[.98] text-[#382319] sm:text-5xl">Sete dias para reparar no que importa e 30 dias para fazer uma mudança.</h2>
               <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">O TuAmor existe para tirar o cuidado do campo da intenção e trazer para perto. Sem esperar uma crise. Sem precisar acertar tudo.</p>
-              <Link href="/site" className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></Link>
+              <a href="#como-funciona" className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></a>
             </div>
             <div className="grid gap-0 border-t border-[#cdbba5] sm:grid-cols-3 sm:border-l">
               {[
@@ -192,6 +193,12 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <div id="como-funciona" className="bg-[#f7f0e5] px-5 py-14 sm:px-10 sm:py-20">
+          <div className="mx-auto max-w-[1440px]">
+            <ProgressDemo />
+          </div>
+        </div>
 
         <section id="um-gesto" className="relative overflow-hidden py-20 sm:py-28">
           <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1fr] lg:gap-24">
