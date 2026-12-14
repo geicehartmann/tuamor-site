@@ -102,13 +102,10 @@ function PhoneCard() {
       </div>
 
       {/* Mascote João-de-Barro cuidando da chama no canto da prévia */}
-      <motion.img
+      <img
         src={assetUrl("tuamor-mascot.png")}
         alt="Mascote João-de-Barro do Tuamor com sua casinha e chama acesa"
-        initial={{ opacity: 0, y: 16, scale: 0.94 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8, ease, delay: 0.5 }}
-        className="hidden sm:block pointer-events-none select-none absolute -left-20 -bottom-10 w-44 drop-shadow-[0_14px_24px_rgba(51,32,23,0.22)]"
+        className="hidden sm:block pointer-events-none select-none absolute z-10 -left-20 -bottom-10 w-44 drop-shadow-[0_14px_24px_rgba(51,32,23,0.22)]"
         data-testid="img-mascot-hero"
       />
     </div>

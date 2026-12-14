@@ -4,47 +4,24 @@ const assetUrl = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
 export function Logo({
   size = "md",
-  inverted = false,
   showMascot = true,
   className = "",
 }: {
   size?: "xs" | "sm" | "md" | "lg";
-  inverted?: boolean;
   showMascot?: boolean;
   className?: string;
 }) {
-  const textSize =
-    size === "xs"
-      ? "text-[14px]"
-      : size === "sm"
-        ? "text-[17px]"
-        : size === "lg"
-          ? "text-[26px]"
-          : "text-[21px]";
-
-  const birdSize =
-    size === "xs"
-      ? "h-5"
-      : size === "sm"
-        ? "h-7"
-        : size === "lg"
-          ? "h-10"
-          : "h-8";
+  const logoWidth = size === "sm" ? 132 : size === "lg" ? 190 : 158;
 
   return (
-    <span className={`inline-flex items-center gap-2 select-none ${className}`}>
-      {showMascot && (
-        <img
-          src={assetUrl("tuamor-bird.png")}
-          alt=""
-          aria-hidden="true"
-          className={`${birdSize} w-auto object-contain shrink-0`}
-        />
-      )}
-      <span className={`brand-type ${textSize} tracking-[0.01em] leading-none inline-flex items-baseline`}>
-        <span className={inverted ? "text-[#E69E73]" : "text-[#D18156]"}>TU</span>
-        <span className={inverted ? "text-[#FF424D]" : "text-[#D81E28]"}>AMOR</span>
-      </span>
+    <span className={`inline-flex items-center select-none ${className}`}>
+      <img
+        src={assetUrl(showMascot ? "tuamor-logo-horizontal.png" : "tuamor-wordmark.png")}
+        alt="TUAMOR — micro-ações diárias para o relacionamento"
+        className="block h-auto max-h-12 object-contain"
+        style={{ width: showMascot ? logoWidth : 76 }}
+        draggable={false}
+      />
     </span>
   );
 }
