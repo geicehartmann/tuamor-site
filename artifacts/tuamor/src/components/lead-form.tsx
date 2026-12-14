@@ -110,7 +110,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
                 {pay && <Check className="w-3.5 h-3.5 text-[#FFFBF4]" strokeWidth={3} />}
               </span>
               <span className={`text-sm ${dark ? "text-[#F6E9D7]/75" : "text-muted-foreground"}`}>
-                Pagaria R$ 9,90/mês se o Tuamor fizer diferença de verdade na minha relação.
+                Pagaria R$ 9,90/mês se o TuAmor fizer diferença de verdade na minha relação.
               </span>
             </button>
             <button

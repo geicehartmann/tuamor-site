@@ -1,22 +1,59 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, RefreshCw, X } from "lucide-react";
 import { motion } from "framer-motion";
+import { SiApple, SiGoogleplay } from "react-icons/si";
 import { LeadForm } from "@/components/lead-form";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
 
 const assetUrl = (name: string) => `${import.meta.env.BASE_URL}${name}`;
+const MICRO_ACTIONS: Record<string, string[]> = {
+  T: [
+    "Separem dez minutos sem telas para estarem juntos, sem precisar resolver nada.",
+    "Façam uma pausa curta e conversem sobre algo que deixou o dia mais leve.",
+    "Escolham um momento tranquilo para estar lado a lado, mesmo que seja breve.",
+  ],
+  U: [
+    "Escolham juntos uma coisa simples para deixar a semana mais leve.",
+    "Planejem um próximo momento juntos que caiba na rotina de vocês.",
+    "Dividam uma pequena tarefa e reservem alguns minutos para ficar juntos.",
+  ],
+  A: [
+    "Pergunte como foi a melhor parte do dia e escute até o fim.",
+    "Pergunte do que a pessoa precisa agora: conversa, ajuda ou companhia.",
+    "Agradeça por algo específico que seu par fez hoje.",
+  ],
+  M: [
+    "Mande uma foto antiga de vocês com uma linha sobre aquele dia.",
+    "Escolha uma música que lembre um momento bom e conte por quê.",
+    "Relembre uma história que ainda faz vocês sorrirem.",
+  ],
+  O: [
+    "Diga uma coisa pequena que você gostou de viver junto.",
+    "Repare em um detalhe bonito da rotina de vocês e compartilhe.",
+    "Diga uma qualidade que você admira na pessoa.",
+  ],
+  R: [
+    "Retome uma conversa que ficou pela metade, com calma.",
+    "Escolha um gesto simples para tentar de novo nesta semana.",
+    "Conversem sobre uma pequena coisa que gostariam de fazer diferente.",
+  ],
+};
+const PILLAR_MINUTES: Record<string, number> = { T: 10, U: 10, A: 5, M: 3, O: 2, R: 5 };
 
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [actionIndex, setActionIndex] = useState(0);
   const pillar = PILLARS[active];
+  const actions = MICRO_ACTIONS[pillar.l] ?? [pillar.action];
+  const currentAction = actions[actionIndex % actions.length];
   useEffect(() => {
     setPageMetadata(
-      "Tuamor — um gesto de cada vez",
-      "Pequenas ações para cuidar da relação no meio da vida real. Conheça o Tuamor e entre na lista de espera.",
+      "TuAmor — um gesto de cada vez",
+      "Pequenas ações para cuidar da relação no meio da vida real. Conheça o TuAmor e entre na lista de espera.",
     );
   }, []);
   const closeMenu = () => setMenuOpen(false);
@@ -25,20 +62,20 @@ export default function Landing() {
     <div className="landing-shell min-h-[100dvh] overflow-x-hidden bg-[#f7f0e5] text-[#382319]">
       <header className="relative z-20 border-b border-[#d9cbb9]">
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-10">
-          <a href="#topo" aria-label="Tuamor, início"><Logo size="md" /></a>
+          <a href="#topo" aria-label="TuAmor, início"><Logo size="md" /></a>
           <nav className="hidden items-center gap-8 text-sm text-[#725d4c] md:flex">
             <a href="#como-funciona" className="hover:text-[#c6442e]">Como funciona</a>
             <a href="#um-gesto" className="hover:text-[#c6442e]">Um gesto por dia</a>
             <a href="#lista" className="hover:text-[#c6442e]">Lista de espera</a>
           </nav>
-          <Link href="/site" className="hidden rounded-full border border-[#cdbba5] px-5 py-2.5 text-xs font-semibold text-[#654e3b] transition hover:border-[#bc5137] hover:text-[#bc5137] sm:inline-flex" data-testid="link-institutional-header">Conheça o Tuamor</Link>
+          <Link href="/site" className="hidden rounded-full border border-[#cdbba5] px-5 py-2.5 text-xs font-semibold text-[#654e3b] transition hover:border-[#bc5137] hover:text-[#bc5137] sm:inline-flex" data-testid="link-institutional-header">Conheça o TuAmor</Link>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} data-testid="button-landing-menu">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
         {menuOpen && <nav className="grid gap-1 border-t border-[#d9cbb9] px-5 py-3 md:hidden">
           {[["Como funciona", "#como-funciona"], ["Um gesto por dia", "#um-gesto"], ["Lista de espera", "#lista"]].map(([label, href]) => <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
-          <Link href="/site" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">Conheça a história do Tuamor</Link>
+          <Link href="/site" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">Conheça a história do TuAmor</Link>
         </nav>}
       </header>
 
@@ -58,7 +95,7 @@ export default function Landing() {
                 Uma ideia simples para cuidar da relação no meio da vida real: um gesto possível, hoje. E outro amanhã.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .27 }} className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <a href="#lista" className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#382319] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#563725]" data-testid="link-landing-join">Quero acompanhar de perto <ArrowRight className="h-4 w-4" /></a>
+                <a href="#lista" className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#a63f2b] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-landing-join">Quero acompanhar de perto <ArrowRight className="h-4 w-4" /></a>
                 <a href="#como-funciona" className="inline-flex h-12 items-center gap-2 text-sm font-semibold text-[#795f49] hover:text-[#c6442e]">Entender a ideia <ArrowDown className="h-4 w-4" /></a>
               </motion.div>
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#806c59]">
@@ -76,7 +113,7 @@ export default function Landing() {
                   <div className="relative mx-auto mt-7 grid aspect-square w-full max-w-[310px] place-items-center rounded-full bg-[#e7c59b]">
                     <div className="absolute inset-[13%] rounded-full border border-[#af7f58]/50" />
                     <div className="absolute inset-[25%] rounded-full border border-[#af7f58]/40" />
-                    <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro do Tuamor, símbolo de cuidado construído aos poucos" className="relative z-10 w-[73%] drop-shadow-[0_18px_20px_rgba(58,34,20,.16)]" />
+                    <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro do TuAmor, símbolo de cuidado construído aos poucos" className="relative z-10 w-[73%] drop-shadow-[0_18px_20px_rgba(58,34,20,.16)]" />
                   </div>
                   <div className="relative z-10 mx-auto -mt-2 max-w-[310px] rounded-2xl border border-[#d8c2a8] bg-[#fbf5eb] p-4 text-left shadow-[0_16px_36px_-28px_rgba(50,30,19,.5)]">
                     <div className="flex items-center justify-between">
@@ -100,8 +137,8 @@ export default function Landing() {
           <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div className="max-w-lg">
               <p className="landing-kicker text-[#b05a3c]">SEM GRANDES PROMESSAS</p>
-              <h2 className="serif mt-6 text-5xl leading-[.98] text-[#382319] sm:text-6xl">A relação também vive nos dias comuns.</h2>
-              <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">O Tuamor existe para tirar o cuidado do campo da intenção e trazer para perto. Sem esperar uma crise. Sem precisar acertar tudo.</p>
+              <h2 className="serif mt-6 text-4xl leading-[.98] text-[#382319] sm:text-5xl">Sete dias para reparar no que importa e 30 dias para fazer uma mudança.</h2>
+              <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">O TuAmor existe para tirar o cuidado do campo da intenção e trazer para perto. Sem esperar uma crise. Sem precisar acertar tudo.</p>
               <Link href="/site" className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="grid gap-0 border-t border-[#cdbba5] sm:grid-cols-3 sm:border-l">
@@ -122,20 +159,35 @@ export default function Landing() {
           <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1fr] lg:gap-24">
             <div>
               <p className="landing-kicker text-[#b05a3c]">SEIS LETRAS. MUITAS FORMAS DE CUIDAR.</p>
-              <h2 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-6xl">Um gesto pode mudar o tom do dia.</h2>
-              <p className="mt-5 max-w-lg leading-relaxed text-[#6d5949]">As seis dimensões do Tuamor dão ideias para estar presente sem transformar amor em tarefa. Escolha uma letra para ver um exemplo.</p>
-              <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Dimensões de cuidado">
-                {PILLARS.map((item, index) => <button key={item.l} type="button" role="tab" aria-selected={active === index} onClick={() => setActive(index)} className="grid h-12 w-12 place-items-center rounded-xl text-lg font-bold transition-transform hover:-translate-y-1" style={{ background: active === index ? item.color : "#eee2d2", color: active === index ? item.ink : "#745e4c" }} data-testid={`button-landing-pillar-${item.l}`}>{item.l}</button>)}
+              <h2 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-6xl">Um gesto por dia, no seu tempo.</h2>
+              <p className="mt-5 max-w-lg leading-relaxed text-[#6d5949]">As seis dimensões do TuAmor dão ideias para estar presente sem transformar amor em tarefa. Escolha Tempo, União ou outra dimensão para explorar sugestões que cabem no seu dia.</p>
+              <div className="mt-8 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3" role="tablist" aria-label="Dimensões de cuidado">
+                {PILLARS.map((item, index) => <button key={item.l} type="button" role="tab" aria-selected={active === index} aria-label={`Ver micro-ações de ${item.name}`} onClick={() => { setActive(index); setActionIndex(0); }} className="flex min-h-[88px] flex-col justify-between rounded-2xl border p-3 text-left transition hover:-translate-y-0.5 hover:border-[#bc7555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] sm:min-h-[102px] sm:p-4" style={{ background: active === index ? "#fff8ed" : "#f3eadc", borderColor: active === index ? item.color : "#d8c5ae" }} data-testid={`button-landing-pillar-${item.l}`}>
+                  <span className="flex items-center gap-2.5">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-bold" style={{ background: item.color, color: item.ink }}>{item.l}</span>
+                    <span className="text-sm font-semibold tracking-[-.02em] text-[#493629]">{item.name}</span>
+                  </span>
+                  <span className="mt-3 text-[11px] text-[#806c59]">Ver uma micro-ação</span>
+                </button>)}
               </div>
             </div>
-            <motion.div key={active} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="relative min-h-[310px] overflow-hidden rounded-[2rem] bg-[#382319] p-7 text-[#fff8ed] sm:p-11">
+            <motion.div key={`${active}-${actionIndex}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-[#382319] p-7 text-[#fff8ed] sm:min-h-[420px] sm:p-11">
               <span className="serif absolute -right-2 -top-14 text-[250px] leading-none opacity-[.08]" aria-hidden="true">{pillar.l}</span>
               <div className="relative flex h-full min-h-[250px] flex-col justify-between">
                 <div>
-                  <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>{pillar.name} · UMA IDEIA PARA HOJE</p>
-                  <p className="serif mt-8 max-w-xl text-4xl leading-[1.04] sm:text-5xl">{pillar.action}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>MICRO-AÇÃO · {pillar.name}</p>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#e3d0bc]/80"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {PILLAR_MINUTES[pillar.l] ?? 5} min</span>
+                  </div>
+                  <p key={`${pillar.l}-${actionIndex}`} className="serif mt-8 max-w-xl text-4xl leading-[1.04] sm:mt-10 sm:text-5xl" aria-live="polite" data-testid="text-landing-micro-action">{currentAction}</p>
                 </div>
-                <div className="mt-10 flex items-center gap-3 text-xs text-[#e3d0bc]/70"><Heart className="h-4 w-4 text-[#e99e52]" /> Pequena o bastante para caber na vida real.</div>
+                <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+                  <span className="flex items-center gap-3 text-xs text-[#e3d0bc]/70"><Heart className="h-4 w-4 text-[#e99e52]" aria-hidden="true" /> Pequena o bastante para caber na vida real.</span>
+                  <button type="button" onClick={() => setActionIndex((index) => (index + 1) % actions.length)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e99e52]/70 px-4 text-sm font-semibold text-[#fff8ed] transition hover:bg-[#e99e52]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e99e52]" data-testid="button-next-landing-action">
+                    Outra sugestão <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="mt-3 text-right text-[11px] text-[#e3d0bc]/55" data-testid="text-landing-action-count">Ideia {actionIndex + 1} de {actions.length}</p>
               </div>
             </motion.div>
           </div>
@@ -156,11 +208,21 @@ export default function Landing() {
             <div>
               <p className="landing-kicker text-[#e5a36d]">A GENTE AVISA QUANDO CHEGAR</p>
               <h2 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-6xl">Uma casa acolhedora se constrói aos poucos.</h2>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#e1d2c2]/75">O João-de-Barro sabe disso. O Tuamor também. Entre na lista para acompanhar a chegada e receber notícias, sem promessas inventadas.</p>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#e1d2c2]/75">O João-de-Barro sabe disso. O TuAmor também. Entre na lista para acompanhar a chegada e receber notícias, sem promessas inventadas.</p>
               <div className="mt-8 flex items-center gap-3 text-sm text-[#e1d2c2]/65"><span className="grid h-10 w-10 place-items-center rounded-full border border-[#e1d2c2]/20"><Heart className="h-4 w-4 text-[#e5a36d]" /></span> Seus dados ficam com a gente. Seu cuidado é seu.</div>
+              <div className="mt-6 flex flex-wrap gap-3" aria-label="Disponibilidade nas lojas">
+                <a href="#lista" aria-label="App Store — em breve; entre na lista de espera" className="inline-flex min-w-[180px] items-center gap-3 rounded-xl border border-[#fff8ed]/20 bg-[#fff8ed] px-4 py-3 text-[#382319] transition hover:border-[#e5a36d]" data-testid="link-app-store">
+                  <SiApple className="h-6 w-6 shrink-0" aria-hidden="true" />
+                  <span><span className="block text-sm font-semibold">App Store</span><span className="block text-[10px] text-[#a94f34]">Em breve · entrar na lista</span></span>
+                </a>
+                <a href="#lista" aria-label="Google Play — em breve; entre na lista de espera" className="inline-flex min-w-[180px] items-center gap-3 rounded-xl border border-[#fff8ed]/20 bg-[#fff8ed] px-4 py-3 text-[#382319] transition hover:border-[#e5a36d]" data-testid="link-google-play">
+                  <SiGoogleplay className="h-6 w-6 shrink-0" aria-hidden="true" />
+                  <span><span className="block text-sm font-semibold">Google Play</span><span className="block text-[10px] text-[#a94f34]">Em breve · entrar na lista</span></span>
+                </a>
+              </div>
             </div>
             <div className="rounded-[1.8rem] border border-[#fff8ed]/15 bg-[#fff8ed]/[.06] p-5 sm:p-8">
-              <p className="mono mb-5 text-[10px] uppercase tracking-[.17em] text-[#e5a36d]">Lista de espera Tuamor</p>
+              <p className="mono mb-5 text-[10px] uppercase tracking-[.17em] text-[#e5a36d]">Lista de espera TuAmor</p>
               <LeadForm source="landing" dark />
               <p className="mt-4 text-center text-[11px] text-[#e1d2c2]/50">Entrar na lista é grátis. WhatsApp é opcional.</p>
             </div>
