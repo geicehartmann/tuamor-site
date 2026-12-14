@@ -418,12 +418,12 @@ export default function Home() {
       </footer>
 
       <Link
-        href="/v1"
+        href="/"
         className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#3B2A22] hover:bg-[#4e382e] text-[#F8F1E7] px-4 py-2.5 text-xs font-bold warm-shadow-lg transition-all"
         data-testid="link-switch-v1"
       >
         <ArrowLeftRight className="w-3.5 h-3.5 text-[#F2A65A]" />
-        Versão atual · Comparar com anterior
+        Versão nova · Voltar à anterior
       </Link>
     </div>
   );

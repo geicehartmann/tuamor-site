@@ -22,8 +22,8 @@ function Router() {
     // survives a page crash.
     <RoutedErrorBoundary>
       <Switch>
-        <Route path="/" component={Home} />
-        <Route path="/v1" component={V1} />
+        <Route path="/" component={V1} />
+        <Route path="/v2" component={Home} />
         <Route path="/demanda" component={Demanda} />
         <Route component={NotFound} />
       </Switch>

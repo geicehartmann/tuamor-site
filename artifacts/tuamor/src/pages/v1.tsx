@@ -310,12 +310,12 @@ export default function V1() {
       </footer>
 
       <Link
-        href="/"
+        href="/v2"
         className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-[#332017] hover:bg-[#472d21] text-[#FBF6EE] px-4 py-2.5 text-xs font-semibold shadow-lg transition-all"
         data-testid="link-switch-current"
       >
         <ArrowLeftRight className="w-3.5 h-3.5 text-[#F3C969]" />
-        Versão anterior · Ver versão atual
+        Versão anterior · Comparar com nova
       </Link>
     </div>
   );
