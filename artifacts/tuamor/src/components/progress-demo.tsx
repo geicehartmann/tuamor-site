@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PILLARS } from "@/lib/brand";
 
 const sampleActions = [
@@ -25,6 +25,23 @@ const nestFrames = Array.from({ length: 7 }, (_, index) => gameAssetUrl(`casinha
 const birdFrames = Array.from({ length: 6 }, (_, index) => gameAssetUrl(`passaro-voando-${index + 1}.png`));
 const perchedBird = gameAssetUrl("passaro-pousado.png");
 const allGameAssets = [...nestFrames, ...birdFrames, perchedBird];
+const NEST_SOURCE_WIDTH = 411;
+const NEST_CENTER_X = 0.58;
+const NEST_ALPHA_LEFT = 40;
+const NEST_ALPHA_TOP = 40;
+const NEST_ALPHA_RIGHT = 371;
+const NEST_ALPHA_BOTTOM = 353;
+const NEST_ALPHA_HEIGHT = 313;
+const BIRD_FRAME_CENTER_Y = 261;
+const BIRD_ALPHA_TOP = 40;
+const BIRD_ALPHA_BOTTOM = 482;
+const BIRD_ALPHA_LEFT = 4;
+const BIRD_ALPHA_RIGHT = 498;
+const FLIGHT_FRAME_FIRST_ALPHA_CENTER_X = 219.5;
+const FLIGHT_FRAME_FIRST_ALPHA_CENTER_Y = 227.5;
+const PERCHED_ALPHA_RIGHT = 290;
+const PERCHED_ALPHA_BOTTOM = 343;
+const PERCHED_FRAME_CENTER_Y = 191.5;
 
 type MotionPoint = { x: number; y: number };
 
@@ -39,6 +56,45 @@ function cubicPoint(start: MotionPoint, control1: MotionPoint, control2: MotionP
 function easeInOut(progress: number) {
   const clamped = Math.max(0, Math.min(1, progress));
   return clamped * clamped * (3 - 2 * clamped);
+}
+
+function getFlightGeometry(area: HTMLDivElement) {
+  const width = area.clientWidth;
+  const height = area.clientHeight;
+  const scale = (width * 0.35) / NEST_SOURCE_WIDTH;
+
+  const nestCenterX = width * NEST_CENTER_X;
+  const nestLeft = nestCenterX - ((NEST_ALPHA_RIGHT - NEST_ALPHA_LEFT) / 2) * scale;
+  const minX = (574 / 2 - BIRD_ALPHA_LEFT) * scale + 1;
+  const maxX = width - (574 / 2) * scale - 1;
+  const leftX = Math.max(minX, Math.min(maxX, nestLeft - (BIRD_ALPHA_RIGHT - 574 / 2) * scale - 1));
+  const rightX = maxX;
+
+  const houseTop = height - (393 - NEST_ALPHA_TOP) * scale;
+  const houseHeight = NEST_ALPHA_HEIGHT * scale;
+  const safeTopY = (BIRD_FRAME_CENTER_Y - BIRD_ALPHA_TOP) * scale + 2;
+  const safeBottomY = houseTop - houseHeight * 0.2 - (BIRD_ALPHA_BOTTOM - BIRD_FRAME_CENTER_Y) * scale - 2;
+  const verticalSpan = Math.max(1, safeBottomY - safeTopY);
+  const houseVisibleBottom = height - (393 - NEST_ALPHA_BOTTOM) * scale;
+  const perchedTargetY = houseVisibleBottom - (PERCHED_ALPHA_BOTTOM - PERCHED_FRAME_CENTER_Y) * scale;
+  const landingX = nestLeft - (PERCHED_ALPHA_RIGHT - 330 / 2) * scale - 2;
+
+  return {
+    width,
+    height,
+    scale,
+    nestCenterX,
+    leftX,
+    rightX,
+    startY: safeTopY + verticalSpan * 0.68,
+    hoverY: safeTopY + verticalSpan * 0.34,
+    exitY: safeTopY + verticalSpan * 0.66,
+    landingX,
+    perchedTargetY,
+    perchedStartOffsetX: (FLIGHT_FRAME_FIRST_ALPHA_CENTER_X - 574 / 2) * scale,
+    perchedStartOffsetY: (FLIGHT_FRAME_FIRST_ALPHA_CENTER_Y - BIRD_FRAME_CENTER_Y) * scale,
+    verticalSpan,
+  };
 }
 
 function NestImage({ day }: { day: number }) {
@@ -74,6 +130,7 @@ export default function ProgressDemo() {
   const nestStageRef = useRef<HTMLDivElement>(null);
   const birdMoverRef = useRef<HTMLDivElement>(null);
   const birdFramesLayerRef = useRef<HTMLDivElement>(null);
+  const birdPerchedLayerRef = useRef<HTMLDivElement>(null);
   const birdFrameRefs = useRef<Array<HTMLImageElement | null>>([]);
   const perchedBirdRef = useRef<HTMLImageElement>(null);
   const mudRef = useRef<HTMLSpanElement>(null);
@@ -90,6 +147,19 @@ export default function ProgressDemo() {
     : stageCopy(day);
   const progress = (day / 7) * 100;
   const nextMilestone = milestones.find((milestone) => milestone.day > day);
+
+  useLayoutEffect(() => {
+    const area = artRef.current;
+    if (!area) return;
+    const updateScale = () => {
+      const scale = (area.clientWidth * 0.35) / NEST_SOURCE_WIDTH;
+      area.style.setProperty("--sprite-scale", String(scale));
+    };
+    const observer = new ResizeObserver(updateScale);
+    observer.observe(area);
+    updateScale();
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -129,18 +199,18 @@ export default function ProgressDemo() {
     if (!assetsReady) return;
 
     const reducedMotion = skipBird;
-    const duration = reducedMotion ? 520 : 4000;
+    const duration = reducedMotion ? 520 : complete ? 4600 : 4000;
     const approachEnd = 1650;
     const dropStart = 2250;
     const dropDuration = 650;
     const contactTime = dropStart + dropDuration;
-    const landingBlendStart = duration - 120;
-    const landingPoint = { x: 31, y: 75.5 };
-    const hoverPoint = { x: 58, y: 40 };
+    const landingBlendStart = complete ? 4000 : duration;
+    const leftTravelEnd = contactTime + 460;
     const art = artRef.current;
     const stage = nestStageRef.current;
     const mover = birdMoverRef.current;
     const framesLayer = birdFramesLayerRef.current;
+    const perchedLayer = birdPerchedLayerRef.current;
     const frameImages = birdFrameRefs.current;
     const parkedImage = perchedBirdRef.current;
     const mud = mudRef.current;
@@ -153,14 +223,19 @@ export default function ProgressDemo() {
 
     if (reducedMotion) {
       setHasDeposited(true);
-    } else if (mover && framesLayer) {
+    } else if (art && mover && framesLayer) {
+      const geometry = getFlightGeometry(art);
       mover.style.opacity = "0";
-      mover.style.transform = "translate3d(18%, 58%, 0)";
-      framesLayer.style.transform = "translate(-50%, -50%) scale(1)";
+      mover.style.transform = `translate3d(${(geometry.leftX / geometry.width) * 100}%, ${(geometry.startY / geometry.height) * 100}%, 0)`;
+      framesLayer.style.transform = "translate(-50%, -50%) scale(var(--sprite-scale))";
       frameImages.forEach((image, index) => {
         if (image) image.style.opacity = index === 0 ? "1" : "0";
       });
       if (parkedImage) parkedImage.style.opacity = "0";
+      if (perchedLayer) {
+        perchedLayer.style.opacity = "0";
+        perchedLayer.style.transform = "translate3d(0, 0, 0)";
+      }
       if (mud) {
         mud.style.opacity = "0";
         mud.style.transform = "translate3d(-50%, -14px, 0) scale(1)";
@@ -184,8 +259,10 @@ export default function ProgressDemo() {
         return;
       }
 
+      const geometry = getFlightGeometry(art);
+      const hoverPoint = { x: geometry.nestCenterX, y: geometry.hoverY };
+      const startPoint = { x: geometry.leftX, y: geometry.startY };
       let point: MotionPoint;
-      let spriteScale = 1;
       let landingBlend = 0;
       let tilt = 0;
       const isHovering = elapsed >= approachEnd && elapsed < contactTime;
@@ -193,9 +270,9 @@ export default function ProgressDemo() {
       if (elapsed < approachEnd) {
         const progress = easeInOut(elapsed / approachEnd);
         point = cubicPoint(
-          { x: 18, y: 58 },
-          { x: 27, y: 48 },
-          { x: 43, y: 35 },
+          startPoint,
+          { x: startPoint.x + (hoverPoint.x - startPoint.x) * 0.28, y: startPoint.y - geometry.verticalSpan * 0.1 },
+          { x: hoverPoint.x - (hoverPoint.x - startPoint.x) * 0.2, y: hoverPoint.y + geometry.verticalSpan * 0.12 },
           hoverPoint,
           progress,
         );
@@ -204,44 +281,54 @@ export default function ProgressDemo() {
         point = hoverPoint;
         tilt = Math.sin(elapsed / 500) * 0.7;
       } else if (complete) {
-        const descentDuration = landingBlendStart - contactTime;
-        const progress = easeInOut((elapsed - contactTime) / descentDuration);
-        point = cubicPoint(
-          hoverPoint,
-          { x: 58, y: 55 },
-          { x: 43, y: 77 },
-          landingPoint,
-          progress,
-        );
-        spriteScale = 1 - 0.425 * progress;
-        tilt = -7 * progress * (1 - progress);
+        if (elapsed < leftTravelEnd) {
+          const progress = easeInOut((elapsed - contactTime) / (leftTravelEnd - contactTime));
+          point = cubicPoint(
+            hoverPoint,
+            { x: hoverPoint.x - (hoverPoint.x - geometry.leftX) * 0.2, y: hoverPoint.y - geometry.verticalSpan * 0.08 },
+            { x: geometry.leftX + (hoverPoint.x - geometry.leftX) * 0.2, y: hoverPoint.y + geometry.verticalSpan * 0.08 },
+            { x: geometry.leftX, y: hoverPoint.y },
+            progress,
+          );
+          tilt = -1.5 * progress;
+        } else {
+          point = { x: geometry.leftX, y: hoverPoint.y };
+        }
         landingBlend = easeInOut((elapsed - landingBlendStart) / (duration - landingBlendStart));
-        if (elapsed >= landingBlendStart) point = landingPoint;
       } else {
         const progress = easeInOut((elapsed - contactTime) / (duration - contactTime));
         point = cubicPoint(
           hoverPoint,
-          { x: 66, y: 34 },
-          { x: 75, y: 47 },
-          { x: 83, y: 55 },
+          { x: hoverPoint.x + (geometry.rightX - hoverPoint.x) * 0.28, y: hoverPoint.y - geometry.verticalSpan * 0.08 },
+          { x: geometry.rightX - (geometry.rightX - hoverPoint.x) * 0.2, y: geometry.exitY + geometry.verticalSpan * 0.08 },
+          { x: geometry.rightX, y: geometry.exitY },
           progress,
         );
         tilt = 1.5 * progress;
       }
 
-      const floating = Math.sin((elapsed / 470) * Math.PI * 2) * 1.2 * (complete ? 1 - landingBlend : 1);
-      mover.style.transform = `translate3d(${point.x}%, ${point.y + floating}%, 0)`;
+      const floatingAmount = Math.min(2, geometry.verticalSpan * 0.03);
+      const floating = Math.sin((elapsed / 470) * Math.PI * 2) * floatingAmount * (complete ? 1 - landingBlend : 1);
+      mover.style.transform = `translate3d(${(point.x / geometry.width) * 100}%, ${((point.y + floating) / geometry.height) * 100}%, 0)`;
       const fadeIn = easeInOut(elapsed / 180);
       const fadeOut = !complete ? 1 - easeInOut((elapsed - (duration - 180)) / 180) : 1;
       mover.style.opacity = String(Math.max(0, Math.min(fadeIn, fadeOut)));
-      framesLayer.style.transform = `translate(-50%, -50%) scale(${spriteScale}) rotate(${tilt}deg)`;
+      framesLayer.style.transform = `translate(-50%, -50%) scale(var(--sprite-scale)) rotate(${tilt}deg)`;
 
       const frameRate = isHovering ? 9 : 12;
-      const frameIndex = Math.floor((elapsed * frameRate) / 1000) % birdFrames.length;
+      const frameIndex = landingBlend > 0 ? 0 : Math.floor((elapsed * frameRate) / 1000) % birdFrames.length;
       frameImages.forEach((image, index) => {
         if (image) image.style.opacity = index === frameIndex ? String(1 - landingBlend) : "0";
       });
       if (parkedImage) parkedImage.style.opacity = String(landingBlend);
+      if (perchedLayer) {
+        const perchedOffsetX = complete ? geometry.landingX - geometry.leftX : 0;
+        const perchedOffsetY = complete ? geometry.perchedTargetY - geometry.hoverY : 0;
+        const horizontalOffset = ((geometry.perchedStartOffsetX + (perchedOffsetX - geometry.perchedStartOffsetX) * landingBlend) / geometry.width) * 100;
+        const verticalOffset = ((geometry.perchedStartOffsetY + (perchedOffsetY - geometry.perchedStartOffsetY) * landingBlend) / geometry.height) * 100;
+        perchedLayer.style.transform = `translate3d(${horizontalOffset}%, ${verticalOffset}%, 0)`;
+        perchedLayer.style.opacity = String(landingBlend);
+      }
 
       if (mud && stage && elapsed >= dropStart && elapsed < contactTime) {
         const progress = Math.max(0, Math.min(1, (elapsed - dropStart) / dropDuration));
@@ -261,13 +348,19 @@ export default function ProgressDemo() {
 
       if (elapsed >= duration) {
         if (complete) {
-          mover.style.transform = `translate3d(${landingPoint.x}%, ${landingPoint.y}%, 0)`;
+          mover.style.transform = `translate3d(${(geometry.leftX / geometry.width) * 100}%, ${(geometry.hoverY / geometry.height) * 100}%, 0)`;
           mover.style.opacity = "1";
-          framesLayer.style.transform = "translate(-50%, -50%) scale(0.575)";
+          framesLayer.style.transform = "translate(-50%, -50%) scale(var(--sprite-scale))";
           frameImages.forEach((image) => {
             if (image) image.style.opacity = "0";
           });
           if (parkedImage) parkedImage.style.opacity = "1";
+          if (perchedLayer) {
+            const horizontalOffset = geometry.landingX - geometry.leftX;
+            const verticalOffset = geometry.perchedTargetY - geometry.hoverY;
+            perchedLayer.style.transform = `translate3d(${(horizontalOffset / geometry.width) * 100}%, ${(verticalOffset / geometry.height) * 100}%, 0)`;
+            perchedLayer.style.opacity = "1";
+          }
         } else {
           mover.style.opacity = "0";
         }
@@ -343,8 +436,8 @@ export default function ProgressDemo() {
         .td-house-top p{margin:0;color:var(--td-muted);font:500 .65rem/1.4 var(--app-font-mono,monospace);letter-spacing:.12em;text-transform:uppercase}
         .td-house-top h3{margin:.4rem 0 0;font-family:var(--app-font-serif,'Instrument Serif',Georgia,serif);font-size:1.8rem;font-weight:400;line-height:1.05}
         .td-house-day{border:1px solid var(--td-line);padding:.42rem .55rem;color:#745c45;font:500 .63rem/1 var(--app-font-mono,monospace);white-space:nowrap}
-        .td-house-art{position:relative;display:flex;align-items:flex-end;justify-content:center;flex:0 0 auto;aspect-ratio:1.82/1;min-height:0;overflow:hidden}
-        .td-nest-stage{position:absolute;left:58%;bottom:0;width:46%;aspect-ratio:411/393;transform:translateX(-50%)}
+        .td-house-art{--sprite-scale:0;position:relative;display:flex;align-items:flex-end;justify-content:center;flex:0 0 auto;aspect-ratio:1.18/1;min-height:0;overflow:hidden}
+        .td-nest-stage{position:absolute;left:58%;bottom:0;width:411px;height:393px;transform:translateX(-50%) scale(var(--sprite-scale));transform-origin:center bottom}
         .td-nest-stage[data-nest-day="1"]{--drop-target:54.5%}
         .td-nest-stage[data-nest-day="2"]{--drop-target:47.8%}
         .td-nest-stage[data-nest-day="3"]{--drop-target:37.9%}
@@ -356,9 +449,10 @@ export default function ProgressDemo() {
         .td-final-glow.is-visible{opacity:1}
         .td-nest-image{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform-origin:center bottom;animation:td-nest-reveal .48s cubic-bezier(.2,.7,.2,1) both}
         .td-bird-position{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transform:translate3d(18%,58%,0);will-change:transform}
-        .td-bird-frames{position:absolute;left:0;top:0;width:34%;aspect-ratio:574/522;transform:translate(-50%,-50%);transform-origin:center;will-change:transform}
-        .td-bird-frame{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:0;user-select:none}
-        .td-bird-parked{position:absolute;left:0;top:0;display:block;width:19.55%;height:auto;opacity:0;transform:translate(-50%,-50%) scaleX(-1);user-select:none}
+        .td-bird-frames{position:absolute;left:0;top:0;width:574px;height:522px;transform:translate(-50%,-50%) scale(var(--sprite-scale));transform-origin:center;will-change:transform}
+        .td-bird-frame{position:absolute;left:0;top:0;display:block;width:auto;height:auto;max-width:none;opacity:0;user-select:none}
+        .td-bird-perched-layer{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+        .td-bird-parked{position:absolute;left:0;top:0;display:block;width:auto;height:auto;max-width:none;opacity:0;transform:translate(-50%,-50%) scale(var(--sprite-scale)) scaleX(-1);user-select:none}
         .td-bird-position[data-landed="true"] .td-bird-frame{opacity:0!important}
         .td-bird-position[data-landed="true"] .td-bird-parked{opacity:1!important}
         .td-mud-drop{position:absolute;left:50%;top:0;z-index:5;width:8px;height:8px;border-radius:50%;background:#B8673F;opacity:0;transform:translate3d(-50%,-14px,0);will-change:transform,opacity}
@@ -458,14 +552,16 @@ export default function ProgressDemo() {
                     />
                   ))}
                 </div>
-                <img
-                  ref={perchedBirdRef}
-                  className="td-bird-parked"
-                  src={perchedBird}
-                  alt=""
-                  aria-hidden="true"
-                  draggable={false}
-                />
+                <div className="td-bird-perched-layer" ref={birdPerchedLayerRef}>
+                  <img
+                    ref={perchedBirdRef}
+                    className="td-bird-parked"
+                    src={perchedBird}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                  />
+                </div>
               </div>
             )}
           </div>
