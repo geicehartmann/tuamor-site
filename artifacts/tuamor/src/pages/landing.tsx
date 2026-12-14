@@ -208,7 +208,7 @@ export default function Landing() {
               <div className="relative flex h-full min-h-[330px] flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>UMA IDEIA PARA HOJE</p>
+                    <p className="mono text-[10px] uppercase tracking-[.18em]" style={{ color: pillar.color }}>UMA TAREFA PARA HOJE</p>
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#e3d0bc]/80"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {PILLAR_MINUTES[pillar.l] ?? 5} min</span>
                   </div>
                   <h3 className="serif mt-6 text-4xl leading-[1.02] text-[#e99e52] sm:text-5xl" data-testid="text-landing-pillar-name">{pillar.name}</h3>
@@ -221,7 +221,6 @@ export default function Landing() {
                     Outra sugestão <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
-                <p className="mt-3 text-right text-[11px] text-[#e3d0bc]/55" data-testid="text-landing-action-count">Ideia {actionIndex + 1} de {actions.length}</p>
               </div>
             </motion.div>
           </div>
