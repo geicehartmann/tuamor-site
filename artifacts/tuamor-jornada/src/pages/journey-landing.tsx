@@ -3,8 +3,9 @@ import { useCreateLead } from '@workspace/api-client-react';
 import type { LeadCreateResult, LeadInput } from '@workspace/api-client-react';
 import {
   ArrowDown, ArrowRight, Check, ChevronLeft, ChevronRight, Clock3,
-  Heart, Menu, X,
+  Heart, Menu, RefreshCw, X,
 } from 'lucide-react';
+import { SiApple, SiGoogleplay } from 'react-icons/si';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -12,26 +13,26 @@ type SampleDay = {
   day: string;
   phase: string;
   title: string;
-  action: string;
+  actions: string[];
   duration: string;
   color: string;
 };
 
 const DAYS: SampleDay[] = [
-  { day: '01', phase: 'COMEÇO', title: 'Repare no que já existe.', action: 'Hoje, diga uma coisa pequena que você gostou de viver junto.', duration: '2 min', color: '#d55b3f' },
-  { day: '06', phase: 'PRESENÇA', title: 'Abra espaço para escutar.', action: 'Pergunte como foi a melhor parte do dia. Escute até o fim.', duration: '5 min', color: '#b86643' },
-  { day: '14', phase: 'MEMÓRIA', title: 'Volte a um lugar bom.', action: 'Mande uma foto antiga de vocês com uma linha sobre aquele dia.', duration: '3 min', color: '#a64c38' },
-  { day: '22', phase: 'CUIDADO', title: 'Faça caber na vida real.', action: 'Escolham juntos uma coisa simples para deixar a semana mais leve.', duration: '10 min', color: '#794c37' },
-  { day: '30', phase: 'CONTINUA', title: 'Perceba o caminho.', action: 'O que você quer levar destes dias para os próximos?', duration: '5 min', color: '#d55b3f' },
+  { day: '01', phase: 'COMEÇO', title: 'Repare no que já existe.', actions: ['Hoje, diga uma coisa pequena que você gostou de viver junto.', 'Lembre de um momento simples em que vocês se sentiram bem lado a lado.'], duration: '2 min', color: '#d55b3f' },
+  { day: '06', phase: 'PRESENÇA', title: 'Abra espaço para escutar.', actions: ['Pergunte como foi a melhor parte do dia. Escute até o fim.', 'Pergunte o que trouxe leveza hoje e escute sem interromper.'], duration: '5 min', color: '#b86643' },
+  { day: '14', phase: 'MEMÓRIA', title: 'Volte a um lugar bom.', actions: ['Mande uma foto antiga de vocês com uma linha sobre aquele dia.', 'Relembre uma história que ainda faz vocês sorrirem.'], duration: '3 min', color: '#a64c38' },
+  { day: '22', phase: 'CUIDADO', title: 'Faça caber na vida real.', actions: ['Escolham juntos uma coisa simples para deixar a semana mais leve.', 'Ofereça ajuda em uma tarefa pequena que costuma pesar no dia.'], duration: '10 min', color: '#794c37' },
+  { day: '30', phase: 'CONTINUA', title: 'Perceba o caminho.', actions: ['O que você quer levar destes dias para os próximos?', 'Escolha um gesto simples para repetir na próxima semana.'], duration: '5 min', color: '#d55b3f' },
 ];
 
 const PILLARS = [
-  { letter: 'T', name: 'Tempo', color: '#c8943e', day: 3, action: 'Reservem dez minutos sem telas para estarem juntos, sem precisar resolver nada.' },
-  { letter: 'U', name: 'União', color: '#df9152', day: 3, action: 'Escolham juntos uma coisa simples para deixar a semana mais leve.' },
-  { letter: 'A', name: 'Atenção', color: '#d7764d', day: 1, action: 'Pergunte como foi a melhor parte do dia. Escute até o fim.' },
-  { letter: 'M', name: 'Memória', color: '#c85d40', day: 2, action: 'Mande uma foto antiga de vocês com uma linha sobre aquele dia.' },
-  { letter: 'O', name: 'Olhar', color: '#ad4939', day: 0, action: 'Hoje, diga uma coisa pequena que você gostou de viver junto.' },
-  { letter: 'R', name: 'Recomeço', color: '#87483b', day: 4, action: 'O que você quer levar destes dias para os próximos?' },
+  { letter: 'T', name: 'Tempo', color: '#c8943e', day: 3, minutes: '10', actions: ['Reservem dez minutos sem telas para estarem juntos, sem precisar resolver nada.', 'Prepare uma pausa simples e convide seu par para estar presente com você.', 'Separem um momento tranquilo hoje, mesmo que seja curto.'] },
+  { letter: 'U', name: 'União', color: '#df9152', day: 3, minutes: '10', actions: ['Escolham juntos uma coisa simples para deixar a semana mais leve.', 'Façam um plano pequeno para o próximo momento de vocês.', 'Dividam uma tarefa e guardem alguns minutos para ficar juntos.'] },
+  { letter: 'A', name: 'Atenção', color: '#d7764d', day: 1, minutes: '5', actions: ['Pergunte como foi a melhor parte do dia. Escute até o fim.', 'Perceba algo que a pessoa fez hoje e agradeça com sinceridade.', 'Pergunte do que ela precisa agora: conversa, ajuda ou companhia.'] },
+  { letter: 'M', name: 'Memória', color: '#c85d40', day: 2, minutes: '3', actions: ['Mande uma foto antiga de vocês com uma linha sobre aquele dia.', 'Escolha uma música que lembre um momento bom e conte por quê.', 'Relembre uma história que ainda faz vocês sorrirem.'] },
+  { letter: 'O', name: 'Olhar', color: '#ad4939', day: 0, minutes: '2', actions: ['Hoje, diga uma coisa pequena que você gostou de viver junto.', 'Repare em um detalhe bonito da rotina de vocês e compartilhe.', 'Diga uma qualidade que você admira na pessoa.'] },
+  { letter: 'R', name: 'Recomeço', color: '#87483b', day: 4, minutes: '5', actions: ['O que você quer levar destes dias para os próximos?', 'Escolha um gesto simples para tentar de novo nesta semana.', 'Conversem sobre uma pequena coisa que gostariam de fazer diferente.'] },
 ];
 
 function Logo() {
@@ -130,13 +131,22 @@ function WaitlistForm() {
 export default function JourneyLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeDay, setActiveDay] = useState(1);
-  const [activePillar, setActivePillar] = useState('A');
+  const [dayActionIndex, setDayActionIndex] = useState(0);
+  const [activePillar, setActivePillar] = useState('T');
+  const [pillarActionIndex, setPillarActionIndex] = useState(0);
   const selected = DAYS[activeDay];
-  const selectDay = (index: number) => setActiveDay((index + DAYS.length) % DAYS.length);
+  const activePillarData = PILLARS.find((pillar) => pillar.letter === activePillar) ?? PILLARS[0];
+  const selectDay = (index: number) => {
+    setActiveDay((index + DAYS.length) % DAYS.length);
+    setDayActionIndex(0);
+  };
   const choosePillar = (letter: string, day: number) => {
     setActivePillar(letter);
-    setActiveDay(day);
+    setPillarActionIndex(0);
+    selectDay(day);
   };
+  const showNextDayAction = () => setDayActionIndex((index) => (index + 1) % selected.actions.length);
+  const showNextPillarAction = () => setPillarActionIndex((index) => (index + 1) % activePillarData.actions.length);
   const closeMenu = () => setMenuOpen(false);
   const navItems = [['A jornada', '#jornada'], ['Um gesto por dia', '#um-gesto'], ['Lista de espera', '#lista']];
 
@@ -166,7 +176,7 @@ export default function JourneyLanding() {
               <h1 className="landing-title mt-7">Você faz a sua<br />parte.<br /><span>O amor faz o resto.</span></h1>
               <p className="mt-7 max-w-[480px] text-lg leading-relaxed text-[#705d4c] sm:text-xl">Trinta dias. Um gesto possível de cada vez. Uma forma de trazer o cuidado para perto, no meio da vida como ela é.</p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="#jornada" className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#39271e] px-6 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#5b3a29]" data-testid="link-explore-journey">Conheça os 30 dias <ArrowDown className="h-4 w-4" aria-hidden="true" /></a>
+                <a href="#lista" className="inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#a63f2b] px-6 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-hero-waitlist">Quero acompanhar de perto <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
                 <span className="text-xs text-[#907b65]">Pequeno não é pouco.</span>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#806c59]">
@@ -193,10 +203,12 @@ export default function JourneyLanding() {
                     </div>
                     <div key={selected.day} className="day-enter flex-1">
                       <h2 className="serif mt-8 max-w-[390px] text-[2.3rem] leading-[.98] text-[#432e22] sm:text-[3.25rem]" data-testid="text-day-title">{selected.title}</h2>
-                      <p className="mt-5 max-w-[410px] text-sm leading-relaxed text-[#745f4d] sm:text-base" data-testid="text-day-action">{selected.action}</p>
+                      <p key={`${selected.day}-${dayActionIndex}`} className="day-enter mt-5 max-w-[410px] text-sm leading-relaxed text-[#745f4d] sm:text-base" data-testid="text-day-action">{selected.actions[dayActionIndex]}</p>
                     </div>
                     <div className="mt-7 flex items-center justify-between border-t border-[#e6d9c8] pt-4">
-                      <span className="text-[10px] text-[#9b826b]">Uma ideia simples para hoje</span>
+                      <button type="button" onClick={showNextDayAction} className="inline-flex items-center gap-2 text-xs font-semibold text-[#a63f2b] transition hover:text-[#873321] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c75237]" aria-label="Ver outra micro-ação para este dia" data-testid="button-next-day-action">
+                        Outra micro-ação <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                       <div className="flex gap-1.5">
                         <button type="button" onClick={() => selectDay(activeDay - 1)} aria-label="Dia anterior" className="grid h-9 w-9 place-items-center rounded-full border border-[#ddcbb5] transition hover:bg-[#eee1cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c75237]" data-testid="button-previous-day"><ChevronLeft className="h-4 w-4" aria-hidden="true" /></button>
                         <button type="button" onClick={() => selectDay(activeDay + 1)} aria-label="Próximo dia" className="grid h-9 w-9 place-items-center rounded-full border border-[#ddcbb5] transition hover:bg-[#eee1cf] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#c75237]" data-testid="button-next-day"><ChevronRight className="h-4 w-4" aria-hidden="true" /></button>
@@ -223,7 +235,7 @@ export default function JourneyLanding() {
             <div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
               <div className="max-w-md">
                 <p className="landing-kicker text-[#b05a3c]">UM CAMINHO, NÃO UMA META</p>
-                <h2 className="serif mt-6 text-5xl leading-[.95] sm:text-6xl">Trinta dias para reparar no que importa.</h2>
+                <h2 className="serif mt-6 text-4xl leading-[.98] sm:text-5xl">Sete dias para reparar no que importa e 30 dias para fazer uma mudança.</h2>
                 <p className="mt-6 leading-relaxed text-[#705d4c]">Não é sobre fazer tudo certo. É sobre abrir pequenas pausas para a atenção, o tempo e a conversa aparecerem nos dias comuns.</p>
                 <p className="mt-5 text-sm leading-relaxed text-[#806c59]">O TuAmor acompanha essa prática com ideias diárias e um jeito simples de perceber como você está vivendo esse cuidado.</p>
               </div>
@@ -242,28 +254,43 @@ export default function JourneyLanding() {
           </div>
         </section>
 
-        <section id="um-gesto" className="mx-auto grid max-w-[1320px] scroll-mt-10 gap-10 px-5 py-16 sm:px-9 sm:py-24 lg:grid-cols-[.78fr_1.22fr] lg:items-center lg:gap-20">
+        <section id="um-gesto" className="mx-auto max-w-[1320px] scroll-mt-10 px-5 py-16 sm:px-9 sm:py-24">
+          <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-start lg:gap-16">
           <div>
             <p className="landing-kicker text-[#b05a3c]">SEIS DIMENSÕES DE CUIDADO</p>
-            <h2 className="mt-6 max-w-[480px] text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-5xl">Não precisa ser grandioso para fazer diferença.</h2>
-            <p className="mt-5 max-w-[460px] leading-relaxed text-[#705d4c]">As letras de TuAmor abrem caminhos diferentes para cuidar. Escolha uma para ver uma ideia possível — sem transformar afeto em tarefa.</p>
-            <div className="mt-7 flex flex-wrap gap-2" aria-label="Dimensões de cuidado" role="group">
-              {PILLARS.map(({ letter, name, color, day }) => <button key={letter} type="button" onClick={() => choosePillar(letter, day)} aria-pressed={activePillar === letter} className={`group inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs transition hover:-translate-y-0.5 hover:border-[#bc7555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] ${activePillar === letter ? 'border-[#bc7555] bg-[#fff8ed]' : 'border-[#d8c5ae] bg-[#f3eadc]'}`} data-testid={`button-pillar-${letter.toLowerCase()}`}>
-                <span className="grid h-6 w-6 place-items-center rounded-full text-[11px] font-semibold text-[#fff8ed]" style={{ backgroundColor: color }}>{letter}</span>{name}
+            <h2 className="mt-6 max-w-[520px] text-4xl font-semibold leading-[1.02] tracking-[-.055em] sm:text-5xl">Um gesto por dia, no seu tempo.</h2>
+            <p className="mt-5 max-w-[500px] leading-relaxed text-[#705d4c]">Escolha uma dimensão do cuidado e veja exemplos de micro-ações. Você pode trocar a sugestão e encontrar uma que caiba no seu dia.</p>
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" aria-label="Dimensões de cuidado" role="group">
+              {PILLARS.map(({ letter, name, color, day }) => <button key={letter} type="button" onClick={() => choosePillar(letter, day)} aria-pressed={activePillar === letter} className={`flex min-h-[104px] flex-col justify-between rounded-2xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-[#bc7555] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] sm:min-h-[118px] sm:p-5 ${activePillar === letter ? 'border-[#bc7555] bg-[#fff8ed] shadow-[0_12px_28px_-22px_rgba(110,60,38,.55)]' : 'border-[#d8c5ae] bg-[#f3eadc]'}`} data-testid={`button-pillar-${letter.toLowerCase()}`}>
+                <span className="flex items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-semibold text-[#fff8ed] sm:h-11 sm:w-11" style={{ backgroundColor: color }}>{letter}</span>
+                  <span className="text-sm font-semibold tracking-[-.02em] sm:text-base">{name}</span>
+                </span>
+                <span className="mt-3 text-[11px] text-[#806c59]">Ver uma micro-ação</span>
               </button>)}
             </div>
           </div>
-          <article className="relative min-h-[300px] overflow-hidden rounded-[2rem] bg-[#39271e] p-7 text-[#fff8ed] sm:p-10" aria-live="polite" data-testid="card-pillar-action">
+          <article className="relative min-h-[380px] overflow-hidden rounded-[2rem] bg-[#39271e] p-7 text-[#fff8ed] sm:min-h-[440px] sm:p-10 lg:p-12" aria-live="polite" data-testid="card-pillar-action">
             <span className="serif absolute -right-4 -top-12 text-[240px] leading-none text-[#fff8ed]/[.06]" aria-hidden="true">{activePillar}</span>
             <div className="relative">
-              <p className="mono text-[9px] tracking-[.18em] text-[#e8a16f]">UM GESTO PARA HOJE · {activePillar === 'U' ? '10' : activePillar === 'T' ? '10' : '5'} MIN</p>
-              <p key={activePillar} className="serif mt-8 max-w-[560px] text-4xl leading-[1.02] sm:text-5xl">{PILLARS.find((pillar) => pillar.letter === activePillar)?.action}</p>
-              <div className="mt-9 flex items-center gap-3 border-t border-white/15 pt-5 text-xs text-[#e1d2c2]/75">
-                <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20"><Heart className="h-4 w-4 text-[#e8a16f]" aria-hidden="true" /></span>
-                Uma ideia curta, para caber na vida real.
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="mono text-[10px] tracking-[.18em] text-[#e8a16f]">MICRO-AÇÃO · {activePillarData.name.toUpperCase()}</p>
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#e1d2c2]"><Clock3 className="h-3.5 w-3.5 text-[#e8a16f]" aria-hidden="true" /> {activePillarData.minutes} min</span>
               </div>
+              <p key={`${activePillar}-${pillarActionIndex}`} className="day-enter serif mt-10 max-w-[620px] text-4xl leading-[1.02] sm:mt-12 sm:text-5xl lg:text-6xl" data-testid="text-pillar-action">{activePillarData.actions[pillarActionIndex]}</p>
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+                <span className="flex items-center gap-3 text-xs text-[#e1d2c2]/75">
+                  <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20"><Heart className="h-4 w-4 text-[#e8a16f]" aria-hidden="true" /></span>
+                  Uma ideia curta, para caber na vida real.
+                </span>
+                <button type="button" onClick={showNextPillarAction} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#e8a16f]/70 px-4 text-sm font-semibold text-[#fff8ed] transition hover:bg-[#e8a16f]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8a16f]" data-testid="button-next-pillar-action">
+                  Outra sugestão <RefreshCw className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <p className="mt-3 text-right text-[11px] text-[#e1d2c2]/55" data-testid="text-pillar-action-count">Ideia {pillarActionIndex + 1} de {activePillarData.actions.length}</p>
             </div>
           </article>
+          </div>
         </section>
 
         <section className="bg-[#d45534] px-5 py-12 text-[#fff7eb] sm:px-9 sm:py-16">
@@ -283,11 +310,11 @@ export default function JourneyLanding() {
               <div className="mt-5 flex flex-wrap gap-3" aria-label="Disponibilidade nas lojas">
                 <a href="#lista" className="inline-flex min-w-[170px] items-center justify-between gap-4 rounded-xl border border-[#d5c4af] bg-[#fbf4e9] px-4 py-3 transition hover:border-[#b9835c]" data-testid="link-app-store">
                   <span><span className="block text-sm font-semibold text-[#39271e]">App Store</span><span className="block text-[10px] text-[#a94f34]">Em breve · acompanhar</span></span>
-                  <ArrowRight className="h-4 w-4 text-[#8c7761]" aria-hidden="true" />
+                  <SiApple className="h-6 w-6 shrink-0 text-[#39271e]" aria-hidden="true" />
                 </a>
                 <a href="#lista" className="inline-flex min-w-[170px] items-center justify-between gap-4 rounded-xl border border-[#d5c4af] bg-[#fbf4e9] px-4 py-3 transition hover:border-[#b9835c]" data-testid="link-google-play">
                   <span><span className="block text-sm font-semibold text-[#39271e]">Google Play</span><span className="block text-[10px] text-[#a94f34]">Em breve · acompanhar</span></span>
-                  <ArrowRight className="h-4 w-4 text-[#8c7761]" aria-hidden="true" />
+                  <SiGoogleplay className="h-6 w-6 shrink-0 text-[#39271e]" aria-hidden="true" />
                 </a>
               </div>
             </div>
