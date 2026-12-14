@@ -176,7 +176,7 @@ export default function Landing() {
           <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div className="max-w-lg">
               <p className="landing-kicker text-[#b05a3c]">SEM GRANDES PROMESSAS</p>
-              <h2 className="serif mt-6 text-4xl leading-[.98] text-[#382319] sm:text-5xl">7 dias para reparar no que importa e 30 dias para fazer uma mudança.</h2>
+              <h2 className="serif mt-6 text-4xl leading-[.98] text-[#382319] sm:text-5xl">7 dias para reparar no que importa e começar uma mudança.</h2>
               <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">O TuAmor existe para tirar o cuidado do campo da intenção e trazer para perto. Sem esperar uma crise. Sem precisar acertar tudo.</p>
               <a href="#como-funciona" className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></a>
             </div>
@@ -184,7 +184,7 @@ export default function Landing() {
               {[
                 ["01", "Olhe para o agora", "Um Raio-X breve ajuda a perceber seu ponto de partida. Sem nota e sem comparação."],
                 ["02", "Escolha um gesto", "Uma ação pequena, concreta e conectada a uma dimensão de cuidado."],
-                ["03", "Perceba o caminho", "Ao longo de 30 dias, observe sua própria experiência com curiosidade."],
+                ["03", "Perceba o caminho", "Ao longo de 7 dias, observe sua própria experiência com curiosidade."],
               ].map(([number, title, text]) => <article key={number} className="border-b border-[#cdbba5] py-6 sm:border-l sm:px-7 sm:py-8">
                 <span className="mono text-xs text-[#b16a49]">{number} / 03</span>
                 <h3 className="mt-7 text-2xl font-semibold tracking-[-.04em]">{title}</h3>
