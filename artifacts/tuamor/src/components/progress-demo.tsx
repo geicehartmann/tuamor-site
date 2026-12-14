@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PILLARS } from "@/lib/brand";
 
 const sampleActions = [
@@ -17,66 +17,127 @@ const milestones = [
   { day: 30, title: "Um mês de prática" },
 ];
 
-const mascotSrc = `${import.meta.env.BASE_URL}tuamor-mascot.png`;
+const MUD_MARKS = [
+  [112, 207], [255, 207], [132, 202], [232, 201], [96, 195], [276, 194],
+  [150, 190], [250, 187], [116, 183], [283, 178], [101, 174], [267, 169],
+  [126, 165], [246, 160], [88, 156], [291, 150], [110, 145], [271, 140],
+  [128, 133], [251, 129], [98, 124], [286, 118], [146, 111], [237, 107],
+  [112, 100], [269, 96], [165, 84], [223, 81], [143, 70], [247, 67],
+] as const;
 
 function HouseIllustration({ day }: { day: number }) {
-  const stage = day >= 30 ? 4 : day >= 21 ? 3 : day >= 14 ? 2 : day >= 7 ? 1 : 0;
+  const growth = (day / 30) * 100;
   return (
     <svg className="td-house-svg" viewBox="0 0 380 260" role="img" aria-labelledby="td-house-title td-house-desc">
       <title id="td-house-title">A casa do João-de-Barro ao longo da jornada</title>
       <desc id="td-house-desc">
-        {stage === 0 ? "Um pequeno ninho começa a tomar forma." :
-          stage === 1 ? "A base da casa está sendo construída." :
-          stage === 2 ? "As paredes da casa já estão de pé." :
-          stage === 3 ? "A casa ganhou telhado e está quase pronta." :
-          "A casa está completa, com uma luz acolhedora na janela."}
+        {day === 0 ? "A construção ainda não começou." :
+          day < 30 ? `A casa avançou ${day} de 30 etapas de construção.` :
+          "A casa está completa, com a chama acesa em seu interior."}
       </desc>
-      <ellipse cx="190" cy="225" rx="142" ry="17" fill="#d8bd98" opacity=".52" />
-      <path d="M55 215c34-17 55-12 82-9 36 4 62-9 96-5 34 4 62 15 94 9v17H55z" fill="#b8a37a" />
-      <path d="M118 204c13-26 37-43 70-43s57 17 74 43c-17 13-39 18-70 18-32 0-57-5-74-18z" fill="#d97b4e" stroke="#75442f" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M132 198c14-18 33-28 56-28 25 0 44 10 59 28-15 8-34 12-58 12-23 0-42-4-57-12z" fill="#e9a16a" />
-      <path d="M126 204c24 9 48 12 66 12 24 0 45-4 63-12" fill="none" stroke="#bd613e" strokeWidth="3" strokeLinecap="round" opacity=".8" />
-      <g className={stage >= 1 ? "td-house-part td-house-part--visible" : "td-house-part"}>
-        <path d="M103 163c22-25 48-39 79-39 35 0 62 19 88 47v37c-28-4-52-4-79-1-35 4-64 12-91-2z" fill="#c96845" stroke="#75442f" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M121 161c19-17 37-24 61-24 27 0 45 12 66 30" fill="none" stroke="#efb77f" strokeWidth="5" strokeLinecap="round" />
+      <defs>
+        <linearGradient id="td-clay-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e49a67" />
+          <stop offset=".52" stopColor="#c96c47" />
+          <stop offset="1" stopColor="#a94d37" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="190" cy="224" rx="130" ry="15" fill="#d8bd98" opacity=".52" />
+      <path d="M75 214c32-16 55-11 82-8 38 5 63-8 98-5 28 3 45 12 73 8v13H75z" fill="#b8a37a" />
+      <path d="M78 211c-9-20-8-50-2-76 11-53 52-93 110-103 58-10 117 23 137 79 10 27 11 69-1 100-26 13-65 18-121 18-54 0-97-5-123-18z" fill="#c96845" fillOpacity=".09" stroke="#a75a3d" strokeOpacity=".45" strokeWidth="3" strokeDasharray="5 6" />
+      <g className="td-house-progress-fill" style={{ clipPath: `inset(${100 - growth}% 0 0 0)` }}>
+        <path d="M78 211c-9-20-8-50-2-76 11-53 52-93 110-103 58-10 117 23 137 79 10 27 11 69-1 100-26 13-65 18-121 18-54 0-97-5-123-18z" fill="url(#td-clay-gradient)" stroke="#75442f" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M93 177c7-46 34-85 76-101m22-37c41 0 78 24 96 61" fill="none" stroke="#f2b47b" strokeWidth="5" strokeLinecap="round" opacity=".64" />
+        <path d="M88 187c5 10 10 16 19 20m186-28c-3 10-8 17-15 22" fill="none" stroke="#a84f37" strokeWidth="4" strokeLinecap="round" opacity=".62" />
+        {MUD_MARKS.slice(0, day).map(([x, y], index) => (
+          <path
+            key={index}
+            className="td-mud-mark"
+            d={`M${x - 4} ${y}q4-3 8 0`}
+            fill="none"
+            stroke={index % 3 === 0 ? "#f1b47c" : "#9f4935"}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        ))}
       </g>
-      <g className={stage >= 2 ? "td-house-part td-house-part--visible" : "td-house-part"}>
-        <path d="M128 159c14-18 32-26 54-26 23 0 43 9 60 27v53c-24-3-46-2-69 1-17 2-32 4-45 1z" fill="#e8a16a" stroke="#75442f" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M137 167c12-8 27-12 44-12 19 0 36 6 51 17" fill="none" stroke="#f4c58e" strokeWidth="4" strokeLinecap="round" />
+      {day >= 18 && (
+        <g className="td-house-door">
+          <path d="M151 213c2-48 16-76 40-76 26 0 40 29 41 76-22 11-59 11-81 0z" fill="#51302a" stroke="#75442f" strokeWidth="4" />
+          <path d="M162 208c3-35 12-55 29-55 18 0 28 22 30 55-17 7-43 7-59 0z" fill="#3d2622" />
+        </g>
+      )}
+      {day >= 30 && (
+        <g className="td-flame" aria-label="Chama acesa dentro da casa">
+          <circle cx="191" cy="184" r="34" fill="#f3c969" opacity=".18" />
+          <path d="M191 156c13 16 11 25 0 35-12-10-12-21 0-35z" fill="#ec7841" />
+          <path d="M191 175c-21-18-34 5-22 19 8 10 19 14 22 16 5-3 17-7 23-17 10-16-4-36-23-18z" fill="#d94836" />
+          <path d="M191 184c-12-9-19 4-12 12 4 5 10 8 12 9 3-1 9-4 13-10 5-8-3-20-13-11z" fill="#ffd56f" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function BuilderBird({ className = "" }: { className?: string }) {
+  return (
+    <svg className={`td-bird-svg ${className}`} viewBox="0 0 112 88" aria-hidden="true">
+      <path d="M24 60 7 69l18-2" fill="#a94f37" stroke="#633626" strokeWidth="3" strokeLinejoin="round" />
+      <ellipse cx="57" cy="48" rx="34" ry="25" fill="#c96b46" stroke="#633626" strokeWidth="3" />
+      <path d="M37 54c2-15 13-25 27-24 13 1 21 12 20 26-8 13-34 17-47-2z" fill="#f3dfbd" />
+      <g className="td-bird-wing">
+        <path d="M44 44c9-17 27-18 39-8-5 18-17 26-34 22-5-3-7-8-5-14z" fill="#b65c3e" stroke="#633626" strokeWidth="2.5" />
+        <path d="M51 47c6-5 12-8 20-8m-15 14c5-4 10-6 15-6" fill="none" stroke="#e99b69" strokeWidth="2" strokeLinecap="round" />
       </g>
-      <g className={stage >= 3 ? "td-house-part td-house-part--visible" : "td-house-part"}>
-        <path d="M112 158c18-29 42-44 70-44 29 0 53 14 77 43l-20 11c-17-18-35-27-57-27-21 0-39 8-55 25z" fill="#a84f37" stroke="#75442f" strokeWidth="3" strokeLinejoin="round" />
-        <path d="M127 151c16-20 34-30 55-30 23 0 42 11 60 31" fill="none" stroke="#d98254" strokeWidth="4" strokeLinecap="round" />
-      </g>
-      <g className={stage >= 4 ? "td-house-part td-house-part--visible" : "td-house-part"}>
-        <rect x="169" y="177" width="28" height="34" rx="12" fill="#6f402f" />
-        <rect x="174" y="181" width="18" height="25" rx="8" fill="#f3c969" />
-        <path d="M183 183v21m-8-11h16" stroke="#fff0c8" strokeWidth="2" opacity=".7" />
-        <circle cx="183" cy="192" r="26" fill="#f3c969" opacity=".15" />
-      </g>
-      <path d="M43 209c14-8 20-20 27-30m252 23c12-2 20-8 28-17" fill="none" stroke="#78906b" strokeWidth="4" strokeLinecap="round" />
-      <path d="M82 101c-2-21 4-33 15-43m201 45c2-17-2-29-10-39" fill="none" stroke="#8f9c69" strokeWidth="3" strokeLinecap="round" opacity=".7" />
-      <circle cx="99" cy="53" r="3" fill="#c17b51" />
-      <circle cx="294" cy="69" r="2.5" fill="#c17b51" />
+      <circle cx="77" cy="33" r="19" fill="#d77c51" stroke="#633626" strokeWidth="3" />
+      <path d="M64 39c4 13 15 18 24 15-2 10-12 16-23 12-11-5-13-19-1-27z" fill="#f5e4c6" />
+      <circle cx="82" cy="32" r="5" fill="#3e2a23" />
+      <circle cx="83.5" cy="30.5" r="1.6" fill="#fff7e7" />
+      <path d="m94 37 15 5-15 6-7-5z" fill="#e7a349" stroke="#633626" strokeWidth="2" strokeLinejoin="round" />
+      <path d="m49 70-3 10m16-9 3 9" fill="none" stroke="#8d542f" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
 
 function stageCopy(day: number) {
-  if (day >= 30) return { name: "Casa pronta", note: "Um mês de pequenos gestos, no seu ritmo." };
-  if (day >= 21) return { name: "O lar ganha forma", note: "O telhado aparece. Falta pouco para fechar este ciclo." };
-  if (day >= 14) return { name: "Paredes que acolhem", note: "A casa cresce, gesto a gesto." };
-  if (day >= 7) return { name: "Uma base firme", note: "Os primeiros tijolos já encontraram seu lugar." };
-  return { name: "Um começo pequeno", note: "Toda casa começa com um primeiro gesto." };
+  if (day >= 30) return { name: "Casa completa", note: "A chama se acende depois de 30 tarefas, no seu ritmo." };
+  if (day === 0) return { name: "O primeiro gesto espera", note: "Conclua a primeira tarefa para começar a construir." };
+  return {
+    name: "A casa cresce tarefa a tarefa",
+    note: `${day} ${day === 1 ? "porção de barro colocada" : "porções de barro colocadas"}; cada dia acrescenta mais uma.`,
+  };
 }
 
 export default function ProgressDemo() {
   const [day, setDay] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [flightKey, setFlightKey] = useState(0);
   const complete = day >= 30;
   const nextAction = sampleActions[day % sampleActions.length];
-  const stage = stageCopy(day);
+  const visibleDay = complete && isAnimating ? 29 : day;
+  const stage = stageCopy(visibleDay);
   const progress = (day / 30) * 100;
   const nextMilestone = milestones.find((milestone) => milestone.day > day);
+
+  useEffect(() => {
+    if (!isAnimating) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setIsAnimating(false), reducedMotion ? 60 : 1300);
+    return () => window.clearTimeout(timer);
+  }, [isAnimating, flightKey]);
+
+  const completeTask = () => {
+    if (complete || isAnimating) return;
+    setDay((current) => Math.min(30, current + 1));
+    setFlightKey((current) => current + 1);
+    setIsAnimating(true);
+  };
+
+  const resetDemo = () => {
+    setDay(0);
+    setIsAnimating(false);
+    setFlightKey((current) => current + 1);
+  };
 
   return (
     <section className="td-demo" aria-labelledby="td-heading">
@@ -125,8 +186,21 @@ export default function ProgressDemo() {
         .td-house-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:220px}
         .td-house-art:before{content:"";position:absolute;width:185px;height:185px;border-radius:50%;background:#ead8bc;opacity:.58}
         .td-house-svg{position:relative;width:min(100%,380px);height:auto;overflow:visible}
-        .td-house-part{opacity:0;transform:translateY(5px);transition:opacity .5s ease,transform .5s ease}
-        .td-house-part--visible{opacity:1;transform:translateY(0)}
+        .td-house-progress-fill{transition:clip-path .55s cubic-bezier(.2,.7,.2,1)}
+        .td-mud-mark{animation:td-mud-settle .32s cubic-bezier(.2,.7,.2,1) both}
+        .td-house-door{transform-origin:50% 80%;animation:td-mud-settle .45s ease-out both}
+        .td-flame{transform-origin:50% 72%;animation:td-flame-glow .9s ease-in-out infinite alternate}
+        .td-bird-svg{position:relative;display:block;width:84px;height:auto;overflow:visible}
+        .td-bird-idle{position:absolute;right:4%;bottom:5%;z-index:3;transform:rotate(-3deg)}
+        .td-bird-flight{position:absolute;left:3%;top:8%;z-index:5;animation:td-bird-flight 1.25s cubic-bezier(.2,.65,.25,1) both}
+        .td-bird-wing{transform-box:fill-box;transform-origin:50% 35%;animation:td-wing-flap .2s ease-in-out infinite alternate}
+        .td-bird-idle .td-bird-wing{animation-duration:1.1s}
+        .td-mud-drop{position:absolute;left:55%;top:27%;z-index:6;width:13px;height:13px;border-radius:65% 20% 65% 20%;background:#a94f37;opacity:0;filter:drop-shadow(0 2px 2px rgba(68,37,25,.2));transform:rotate(45deg);animation:td-mud-drop .62s .47s cubic-bezier(.35,.02,.7,.4) both}
+        @keyframes td-bird-flight{0%{opacity:0;transform:translate(0,38px) scale(.72) rotate(-9deg)}12%{opacity:1;transform:translate(16px,18px) scale(.86) rotate(-2deg)}44%{opacity:1;transform:translate(115px,0) scale(1) rotate(3deg)}58%{opacity:1;transform:translate(135px,24px) scale(.96) rotate(5deg)}100%{opacity:0;transform:translate(245px,-10px) scale(.76) rotate(-6deg)}}
+        @keyframes td-wing-flap{from{transform:rotate(-12deg) scaleY(.8)}to{transform:rotate(13deg) scaleY(1.08)}}
+        @keyframes td-mud-drop{0%{opacity:0;transform:translate(28px,-28px) rotate(45deg) scale(.5)}20%{opacity:1}82%{opacity:1;transform:translate(0,62px) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(-4px,78px) rotate(45deg) scale(1.25)}}
+        @keyframes td-mud-settle{0%{opacity:0;transform:translateY(-7px) scale(.65)}100%{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes td-flame-glow{from{filter:drop-shadow(0 0 2px rgba(255,185,75,.35));transform:scale(.97)}to{filter:drop-shadow(0 0 9px rgba(255,185,75,.8));transform:scale(1.04)}}
         .td-house-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-top:1px solid var(--td-line);padding-top:.8rem}
         .td-house-caption strong{font-size:.86rem;font-weight:600}
         .td-house-caption span{max-width:190px;color:var(--td-muted);font-size:.76rem;line-height:1.4;text-align:right}
@@ -140,7 +214,7 @@ export default function ProgressDemo() {
         <span className="td-preview-label">Prévia interativa · demonstração local</span>
         <p className="td-kicker" style={{ marginTop: "1.25rem" }}>Um gesto de cada vez</p>
         <h2 id="td-heading" className="td-heading">O cuidado também cria raízes.</h2>
-         <p className="td-intro">Imagine uma pequena tarefa por dia. Ao longo de 30 dias, cada gesto ajuda a cultivar a relação — e a casa do João-de-Barro cresce junto com o caminho.</p>
+         <p className="td-intro">A cada tarefa concluída, o João-de-Barro leva uma porção de barro e a casa cresce um pouco. No dia 30, ela fica completa, com a chama acesa.</p>
       </header>
 
       <div className="td-grid">
@@ -164,24 +238,24 @@ export default function ProgressDemo() {
           </div>
           <div className="td-action" aria-live="polite">
             <div className="td-action-top">
-               <span className="td-pill">{complete ? "Prática concluída" : `Tarefa de hoje · ${nextAction.label}`}</span>
+               <span className="td-pill">{complete ? (isAnimating ? "Última tarefa · preparando a chama" : "Prática concluída") : `Tarefa de hoje · ${nextAction.label}`}</span>
               <span className="td-small">{complete ? "30 de 30" : `Dia ${day + 1}`}</span>
             </div>
-            <p>{complete ? "Você chegou ao fim desta prévia. Um mês de prática pode começar com uma escolha pequena, feita no seu próprio ritmo." : nextAction.action}</p>
+             <p>{complete ? (isAnimating ? "O João está colocando a última porção de barro. A chama acende quando a casa fica pronta." : "Você chegou ao fim desta prévia. Um mês de prática pode começar com uma escolha pequena, feita no seu próprio ritmo.") : nextAction.action}</p>
           </div>
           <div className="td-controls">
-            {!complete ? (
-              <button className="td-button" type="button" onClick={() => setDay((current) => Math.min(30, current + 1))} data-testid="button-complete-demo-task">
-                 Concluir tarefa de hoje
+             {complete && !isAnimating ? (
+               <button className="td-button" type="button" onClick={resetDemo} data-testid="button-reset-demo-complete">
+                 Recomeçar a prévia
+                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v3h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+               </button>
+             ) : (
+               <button className="td-button" type="button" onClick={completeTask} disabled={isAnimating} data-testid="button-complete-demo-task">
+                 {isAnimating ? (complete ? "Acendendo a chama..." : "João está levando o barro...") : "Concluir tarefa de hoje"}
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
-            ) : (
-              <button className="td-button" type="button" onClick={() => setDay(0)} data-testid="button-reset-demo-complete">
-                Recomeçar a prévia
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v3h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </button>
             )}
-            {day > 0 && !complete && <button className="td-reset" type="button" onClick={() => setDay(0)} data-testid="button-reset-demo">Zerar prévia</button>}
+             {day > 0 && !complete && !isAnimating && <button className="td-reset" type="button" onClick={resetDemo} data-testid="button-reset-demo">Zerar prévia</button>}
           </div>
           <p className="td-footnote">Esta é apenas uma demonstração neste navegador. O progresso não é salvo. Cuidar é uma prática, não uma garantia de resultado.</p>
         </div>
@@ -192,8 +266,15 @@ export default function ProgressDemo() {
             <span className="td-house-day">DIA {String(day).padStart(2, "0")}</span>
           </div>
           <div className="td-house-art">
-            <HouseIllustration day={day} />
-             <img src={mascotSrc} alt="João-de-Barro, mascote do TuAmor, ao lado de sua casa" style={{ position: "absolute", width: "76px", height: "auto", right: "4%", bottom: "8%", objectFit: "contain" }} />
+             <HouseIllustration day={visibleDay} />
+             {isAnimating ? (
+               <>
+                 <div key={flightKey} className="td-bird-flight"><BuilderBird className="td-bird-in-flight" /></div>
+                 <span key={`mud-${flightKey}`} className="td-mud-drop" aria-hidden="true" />
+               </>
+             ) : (
+               <BuilderBird className="td-bird-idle" />
+             )}
           </div>
           <div className="td-house-caption">
             <strong data-testid="text-house-stage">{stage.name}</strong>
@@ -202,7 +283,7 @@ export default function ProgressDemo() {
         </div>
       </div>
       <p className="td-live" role="status" aria-live="polite">
-        {complete ? "Prévia concluída. A casa do João-de-Barro está completa." : `Dia ${day} de 30. ${stage.name}. ${nextMilestone ? `Próximo marco: dia ${nextMilestone.day}, ${nextMilestone.title}.` : "Todos os marcos concluídos."}`}
+         {complete ? (isAnimating ? "Dia 30 de 30. João-de-Barro está colocando a última porção de barro." : "Prévia concluída. A casa do João-de-Barro está completa e a chama está acesa.") : `Dia ${day} de 30. ${stage.name}. ${nextMilestone ? `Próximo marco: dia ${nextMilestone.day}, ${nextMilestone.title}.` : "Todos os marcos concluídos."}`}
       </p>
     </section>
   );
