@@ -81,11 +81,17 @@ function BuilderBird({ className = "" }: { className?: string }) {
   return (
     <svg className={`td-bird-svg ${className}`} viewBox="0 0 382 414" aria-hidden="true">
       <defs>
-        <clipPath id="td-logo-bird-only" clipPathUnits="userSpaceOnUse">
-          <path d="M159 8C185 11 217 24 241 43c27 22 42 51 49 80 4 15 9 24 24 29 7 2 13 7 19 12 16-4 31-5 45-1-7 10-19 18-35 22 16 3 29 9 38 18-9 11-25 18-45 22-12 12-23 23-31 36-2 30-11 56-25 78 5 13-1 23-13 30 1 12 8 21 12 29-9 10-22 10-34 2l-18-11c-12 10-28 14-43 6l-12-17c-14 4-28 0-38-11-13 6-28 2-38-9-29 5-57-4-84-19-10-7-1-18 14-29 19-17 36-43 51-71 6-17 9-31 4-45-7-19-7-40-1-61 4-43 29-84 54-105 8-7 18-11 29-10z" />
+        <clipPath id="td-logo-bird-body" clipPathUnits="userSpaceOnUse">
+          <path d="M159 8C185 11 217 24 241 43c27 22 42 51 49 80 4 15 9 24 24 29 6 2 12 6 17 10-8 5-19 11-29 14 7 18 8 38 4 57-3 35-12 73-30 104 5 13-1 23-13 30 1 12 8 21 12 29-9 10-22 10-34 2l-18-11c-12 10-28 14-43 6l-12-17c-14 4-28 0-38-11-13 6-28 2-38-9-29 5-57-4-84-19-10-7-1-18 14-29 19-17 36-43 51-71 6-17 9-31 4-45-7-19-7-40-1-61 4-43 29-84 54-105 8-7 18-11 29-10z" />
+        </clipPath>
+        <clipPath id="td-logo-bird-wing" clipPathUnits="userSpaceOnUse">
+          <path d="M296 156c20-8 53-13 82-7-8 12-20 21-37 27 17 3 31 10 40 20-10 12-27 20-49 24-15-3-28-12-34-24-7-12-8-25-2-40z" />
         </clipPath>
       </defs>
-      <image href={birdSrc} width="382" height="414" preserveAspectRatio="none" clipPath="url(#td-logo-bird-only)" />
+      <image href={birdSrc} width="382" height="414" preserveAspectRatio="none" clipPath="url(#td-logo-bird-body)" />
+      <g className="td-bird-wing">
+        <image href={birdSrc} width="382" height="414" preserveAspectRatio="none" clipPath="url(#td-logo-bird-wing)" />
+      </g>
     </svg>
   );
 }
@@ -119,8 +125,8 @@ export default function ProgressDemo() {
   useEffect(() => {
     if (!isAnimating) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const depositTimer = window.setTimeout(() => setHasDeposited(true), reducedMotion ? 0 : 1100);
-    const finishTimer = window.setTimeout(() => setIsAnimating(false), reducedMotion ? 60 : 1300);
+    const depositTimer = window.setTimeout(() => setHasDeposited(true), reducedMotion ? 0 : 2200);
+    const finishTimer = window.setTimeout(() => setIsAnimating(false), reducedMotion ? 60 : 2500);
     return () => {
       window.clearTimeout(depositTimer);
       window.clearTimeout(finishTimer);
@@ -193,12 +199,14 @@ export default function ProgressDemo() {
         .td-house-door{transform-origin:50% 80%;animation:td-mud-settle .45s ease-out both}
         .td-flame{transform-origin:50% 72%;animation:td-flame-glow .9s ease-in-out infinite alternate}
         .td-bird-svg{position:relative;display:block;width:88px;height:auto;overflow:visible}
-        .td-bird-idle{position:absolute;right:4%;bottom:5%;z-index:3;transform:rotate(-3deg)}
-        .td-bird-flight{position:absolute;left:3%;top:8%;z-index:5;animation:td-bird-flight 1.25s cubic-bezier(.2,.65,.25,1) both}
-        .td-bird-flight .td-bird-svg{filter:drop-shadow(0 5px 6px rgba(61,38,26,.14));animation:td-bird-bob .26s ease-in-out infinite alternate}
-        .td-mud-drop{position:absolute;left:55%;top:27%;z-index:6;width:13px;height:13px;border-radius:65% 20% 65% 20%;background:#a94f37;opacity:0;filter:drop-shadow(0 2px 2px rgba(68,37,25,.2));transform:rotate(45deg);animation:td-mud-drop .62s .47s cubic-bezier(.35,.02,.7,.4) both}
-        @keyframes td-bird-flight{0%{opacity:0;left:0;top:36%;transform:scale(.72) rotate(-8deg)}12%{opacity:1;left:4%;top:16%;transform:scale(.88) rotate(-2deg)}44%{opacity:1;left:36%;top:4%;transform:scale(1) rotate(2deg)}58%{opacity:1;left:43%;top:24%;transform:scale(.96) rotate(5deg)}100%{opacity:0;left:78%;top:4%;transform:scale(.76) rotate(-6deg)}}
-        @keyframes td-bird-bob{from{transform:translateY(-2px) rotate(-1deg)}to{transform:translateY(3px) rotate(1.5deg)}}
+        .td-bird-idle{position:absolute;right:4%;bottom:5%;z-index:3;filter:drop-shadow(0 4px 5px rgba(61,38,26,.16));transform:perspective(700px) rotateY(-5deg) rotateZ(-3deg)}
+        .td-bird-flight{position:absolute;left:3%;top:8%;z-index:5;animation:td-bird-flight 2.5s cubic-bezier(.22,.62,.28,1) both}
+        .td-bird-flight .td-bird-svg{filter:drop-shadow(0 7px 8px rgba(61,38,26,.2));transform-style:preserve-3d;animation:td-bird-bob .48s ease-in-out infinite alternate}
+        .td-bird-wing{transform-box:view-box;transform-origin:78% 41%;filter:drop-shadow(0 2px 2px rgba(72,40,27,.2));animation:td-wing-flap .42s cubic-bezier(.42,0,.58,1) infinite}
+        .td-mud-drop{position:absolute;left:55%;top:27%;z-index:6;width:13px;height:13px;border-radius:65% 20% 65% 20%;background:#a94f37;opacity:0;filter:drop-shadow(0 2px 2px rgba(68,37,25,.2));transform:rotate(45deg);animation:td-mud-drop .78s 1.42s cubic-bezier(.35,.02,.7,.4) both}
+        @keyframes td-bird-flight{0%{opacity:0;left:0;top:36%;transform:perspective(700px) translate3d(0,38px,-10px) scale(.72) rotate(-8deg) rotateY(-16deg)}12%{opacity:1;left:4%;top:16%;transform:perspective(700px) translate3d(12px,18px,8px) scale(.86) rotate(-2deg) rotateY(-10deg)}42%{opacity:1;left:36%;top:4%;transform:perspective(700px) translate3d(0,0,22px) scale(1) rotate(2deg) rotateY(-5deg)}60%{opacity:1;left:43%;top:24%;transform:perspective(700px) translate3d(0,0,8px) scale(.96) rotate(5deg) rotateY(4deg)}76%{opacity:1;left:55%;top:18%;transform:perspective(700px) translate3d(0,-4px,12px) scale(.94) rotate(1deg) rotateY(0)}100%{opacity:0;left:78%;top:4%;transform:perspective(700px) translate3d(0,-10px,-8px) scale(.76) rotate(-6deg) rotateY(-12deg)}}
+        @keyframes td-bird-bob{from{transform:translateY(-3px) rotate(-1deg)}to{transform:translateY(4px) rotate(1.5deg)}}
+        @keyframes td-wing-flap{0%{transform:rotate(-12deg) scaleY(.92)}50%{transform:rotate(15deg) scaleY(1.06)}100%{transform:rotate(-12deg) scaleY(.92)}}
         @keyframes td-mud-drop{0%{opacity:0;transform:translate(28px,-28px) rotate(45deg) scale(.5)}20%{opacity:1}82%{opacity:1;transform:translate(0,62px) rotate(45deg) scale(1)}100%{opacity:0;transform:translate(-4px,78px) rotate(45deg) scale(1.25)}}
         @keyframes td-mud-settle{0%{opacity:0;transform:translateY(-7px) scale(.65)}100%{opacity:1;transform:translateY(0) scale(1)}}
         @keyframes td-flame-glow{from{filter:drop-shadow(0 0 2px rgba(255,185,75,.35));transform:scale(.97)}to{filter:drop-shadow(0 0 9px rgba(255,185,75,.8));transform:scale(1.04)}}
