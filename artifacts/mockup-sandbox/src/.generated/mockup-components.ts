@@ -3,5 +3,6 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/tuamor-landing/AppFirst.tsx": () => import("../components/mockups/tuamor-landing/AppFirst.tsx"),
   "./components/mockups/tuamor-landing/Current.tsx": () => import("../components/mockups/tuamor-landing/Current.tsx"),
-  "./components/mockups/tuamor-landing/JourneyLed.tsx": () => import("../components/mockups/tuamor-landing/JourneyLed.tsx")
+  "./components/mockups/tuamor-landing/JourneyLed.tsx": () => import("../components/mockups/tuamor-landing/JourneyLed.tsx"),
+  "./components/mockups/tuamor-landing/Version4.tsx": () => import("../components/mockups/tuamor-landing/Version4.tsx")
 };
