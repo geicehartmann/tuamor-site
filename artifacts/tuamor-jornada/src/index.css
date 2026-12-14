@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: 38 47% 94%;
+  --foreground: 23 31% 19%;
+  --border: 31 26% 79%;
+  --card: 40 54% 97%;
+  --card-foreground: 23 31% 19%;
+  --card-border: 31 26% 79%;
+  --sidebar: 38 47% 94%;
+  --sidebar-foreground: 23 31% 19%;
+  --sidebar-border: 31 26% 79%;
+  --sidebar-primary: 13 63% 52%;
+  --sidebar-primary-foreground: 40 54% 97%;
+  --sidebar-accent: 34 40% 87%;
+  --sidebar-accent-foreground: 23 31% 19%;
+  --sidebar-ring: 13 63% 52%;
+  --popover: 40 54% 97%;
+  --popover-foreground: 23 31% 19%;
+  --popover-border: 31 26% 79%;
+  --primary: 13 63% 52%;
+  --primary-foreground: 40 54% 97%;
+  --secondary: 34 40% 87%;
+  --secondary-foreground: 23 31% 19%;
+  --muted: 34 34% 89%;
+  --muted-foreground: 27 19% 42%;
+  --accent: 41 68% 69%;
+  --accent-foreground: 23 31% 19%;
+  --destructive: 2 61% 47%;
+  --destructive-foreground: 40 54% 97%;
+  --input: 31 26% 79%;
+  --ring: 13 63% 52%;
+  --chart-1: 13 63% 52%;
+  --chart-2: 33 67% 60%;
+  --chart-3: 23 31% 30%;
+  --chart-4: 42 56% 70%;
+  --chart-5: 5 40% 46%;
+  --app-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
+  --app-font-serif: 'Instrument Serif', Georgia, serif;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 1rem;
+  --button-outline: rgba(57, 39, 30, .14);
+  --badge-outline: rgba(57, 39, 30, .08);
+  --elevate-1: rgba(57, 39, 30, .04);
+  --elevate-2: rgba(57, 39, 30, .08);
+}
+
+.dark {
+  --background: 23 31% 13%;
+  --foreground: 40 54% 94%;
+  --border: 23 20% 29%;
+  --card: 23 26% 17%;
+  --card-foreground: 40 54% 94%;
+  --card-border: 23 20% 29%;
+  --popover: 23 26% 17%;
+  --popover-foreground: 40 54% 94%;
+  --popover-border: 23 20% 29%;
+  --primary: 13 63% 57%;
+  --primary-foreground: 40 54% 97%;
+  --secondary: 23 20% 25%;
+  --secondary-foreground: 40 54% 94%;
+  --muted: 23 20% 25%;
+  --muted-foreground: 34 18% 69%;
+  --accent: 41 58% 58%;
+  --accent-foreground: 23 31% 13%;
+  --destructive: 2 61% 52%;
+  --destructive-foreground: 40 54% 97%;
+  --input: 23 20% 29%;
+  --ring: 13 63% 57%;
+  --sidebar: 23 31% 13%;
+  --sidebar-foreground: 40 54% 94%;
+  --sidebar-border: 23 20% 29%;
+  --sidebar-primary: 13 63% 57%;
+  --sidebar-primary-foreground: 40 54% 97%;
+  --sidebar-accent: 23 20% 25%;
+  --sidebar-accent-foreground: 40 54% 94%;
+  --sidebar-ring: 13 63% 57%;
+  --chart-1: 13 63% 57%;
+  --chart-2: 33 67% 60%;
+  --chart-3: 23 31% 65%;
+  --chart-4: 42 56% 70%;
+  --chart-5: 5 40% 56%;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #f7f0e5;
+  color: #39271e;
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { color: #fff8ed; background: #c75237; }
+.serif { font-family: var(--app-font-serif); font-weight: 400; }
+.mono { font-family: var(--app-font-mono); }
+.landing-kicker {
+  display: inline-flex; align-items: center; gap: .65rem;
+  color: #a4573d; font-family: var(--app-font-mono);
+  font-size: .65rem; letter-spacing: .15em; line-height: 1.4;
+}
+.landing-title {
+  max-width: 820px; font-family: var(--app-font-sans); font-size: clamp(3.25rem, 7.5vw, 7.5rem);
+  font-weight: 600; letter-spacing: -.075em; line-height: .9; color: #39271e;
+}
+.landing-title span {
+  color: #d45534; font-family: var(--app-font-serif); font-size: 1.03em;
+  font-weight: 400; font-style: italic; letter-spacing: -.055em;
+}
+.tuamor-page { overflow: hidden; }
+.nav-link { transition: color .2s ease; }
+.nav-link:hover { color: #c75237; }
+.day-enter { animation: rise-in .32s ease both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/tuamor-jornada/"
+title = "TuAmor — Jornada de 30 dias"
+description = "Uma landing page interativa do TuAmor, separada do site institucional, que apresenta a jornada de 30 dias, permite explorar exemplos de micro-ações e conecta a lista de espera ao cadastro real."
+version = "1.0.0"
+id = "artifacts/tuamor-jornada"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/tuamor-jornada/" ]
+localPort = 20478
+
+[services.development]
+run = "pnpm --filter @workspace/tuamor-jornada run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tuamor-jornada", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tuamor-jornada/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20478"
+BASE_PATH = "/tuamor-jornada/"
