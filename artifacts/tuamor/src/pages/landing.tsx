@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, RefreshCw, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, Pause, Play, RefreshCw, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
 import { LeadForm } from "@/components/lead-form";
@@ -42,14 +42,40 @@ const MICRO_ACTIONS: Record<string, string[]> = {
   ],
 };
 const PILLAR_MINUTES: Record<string, number> = { T: 10, U: 10, A: 5, M: 3, O: 2, R: 5 };
+const FEATURED_ACTIONS = [
+  { dimension: "Atenção", minutes: 5, phrase: "Pergunte como foi a melhor parte do dia. Escute até o fim." },
+  { dimension: "Tempo", minutes: 10, phrase: "Separem dez minutos sem telas para estarem juntos." },
+  { dimension: "União", minutes: 10, phrase: "Escolham juntos algo simples para deixar a semana mais leve." },
+  { dimension: "Memória", minutes: 3, phrase: "Envie uma foto antiga com uma lembrança daquele dia." },
+  { dimension: "Olhar", minutes: 2, phrase: "Diga uma coisa que você admira na pessoa." },
+  { dimension: "Recomeço", minutes: 5, phrase: "Retome uma conversa que ficou pela metade, com calma." },
+];
+const PILLAR_MEANINGS: Record<string, string> = {
+  T: "Tempo é criar espaço para estar presente, sem distrações.",
+  U: "União é construir parceria nas escolhas e tarefas do cotidiano.",
+  A: "Atenção é perceber, escutar e reconhecer o que acontece com a pessoa.",
+  M: "Memória é resgatar lembranças que fortalecem a história de vocês.",
+  O: "Olhar é reconhecer qualidades e gestos que merecem ser vistos.",
+  R: "Recomeço é abrir espaço para novas conversas e tentativas, com calma.",
+};
 
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [actionIndex, setActionIndex] = useState(0);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [featuredPaused, setFeaturedPaused] = useState(false);
   const pillar = PILLARS[active];
   const actions = MICRO_ACTIONS[pillar.l] ?? [pillar.action];
   const currentAction = actions[actionIndex % actions.length];
+  const featuredAction = FEATURED_ACTIONS[featuredIndex];
+  useEffect(() => {
+    if (featuredPaused) return;
+    const timer = window.setInterval(() => {
+      setFeaturedIndex((index) => (index + 1) % FEATURED_ACTIONS.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [featuredPaused]);
   useEffect(() => {
     setPageMetadata(
       "TuAmor — um gesto de cada vez",
@@ -116,11 +142,15 @@ export default function Landing() {
                     <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro do TuAmor, símbolo de cuidado construído aos poucos" className="relative z-10 w-[73%] drop-shadow-[0_18px_20px_rgba(58,34,20,.16)]" />
                   </div>
                   <div className="relative z-10 mx-auto -mt-2 max-w-[310px] rounded-2xl border border-[#d8c2a8] bg-[#fbf5eb] p-4 text-left shadow-[0_16px_36px_-28px_rgba(50,30,19,.5)]">
-                    <div className="flex items-center justify-between">
-                      <span className="mono text-[9px] uppercase tracking-[.16em] text-[#987856]">Uma micro-ação</span>
-                      <span className="flex items-center gap-1 text-[10px] text-[#92775f]"><Clock3 className="h-3 w-3" /> 5 min</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="mono text-[9px] uppercase tracking-[.16em] text-[#987856]">Micro-ação · {featuredAction.dimension}</span>
+                      <span className="flex shrink-0 items-center gap-1 text-[10px] text-[#92775f]"><Clock3 className="h-3 w-3" aria-hidden="true" /> {featuredAction.minutes} min</span>
                     </div>
-                    <p className="serif mt-2 text-[23px] leading-tight text-[#493426]">Pergunte como foi o dia. Escute até o fim.</p>
+                    <motion.p key={featuredIndex} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }} className="serif mt-2 text-[23px] leading-tight text-[#493426]" data-testid="text-featured-micro-action">{featuredAction.phrase}</motion.p>
+                    <button type="button" onClick={() => setFeaturedPaused((paused) => !paused)} aria-label={featuredPaused ? "Retomar troca automática de frases" : "Pausar troca automática de frases"} aria-pressed={featuredPaused} className="mt-3 inline-flex min-h-8 items-center gap-1.5 text-[10px] font-semibold text-[#a34c34] transition hover:text-[#7f3628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237]" data-testid="button-toggle-featured-actions">
+                      {featuredPaused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
+                      {featuredPaused ? "Retomar frases" : "Pausar frases"}
+                    </button>
                   </div>
                   <p className="mono relative z-10 mt-7 pb-3 text-[9px] tracking-[.15em] text-[#876d55]">PEQUENO NÃO É POUCO</p>
                 </div>
@@ -174,7 +204,8 @@ export default function Landing() {
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#e3d0bc]/80"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" /> {PILLAR_MINUTES[pillar.l] ?? 5} min</span>
                   </div>
                   <h3 className="serif mt-6 text-4xl leading-[1.02] text-[#e99e52] sm:text-5xl" data-testid="text-landing-pillar-name">{pillar.name}</h3>
-                  <p key={`${pillar.l}-${actionIndex}`} className="serif mt-4 max-w-xl text-4xl leading-[1.04] sm:text-5xl" aria-live="polite" data-testid="text-landing-micro-action">{currentAction}</p>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#e3d0bc]/75 sm:text-base" data-testid="text-landing-pillar-meaning">{PILLAR_MEANINGS[pillar.l]}</p>
+                  <p key={`${pillar.l}-${actionIndex}`} className="serif mt-5 max-w-xl text-4xl leading-[1.04] sm:text-5xl" aria-live="polite" data-testid="text-landing-micro-action">{currentAction}</p>
                 </div>
                 <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
                   <span className="flex items-center gap-3 text-xs text-[#e3d0bc]/70"><Heart className="h-4 w-4 text-[#e99e52]" aria-hidden="true" /> Pequena o bastante para caber na vida real.</span>
