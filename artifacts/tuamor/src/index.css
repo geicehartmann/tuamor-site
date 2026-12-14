@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -78,61 +79,34 @@
   --elevate-1: rgba(0, 0, 0, 0.03);
   --elevate-2: rgba(0, 0, 0, 0.08);
 
-  --background: 37 56% 96%;
-
-  --foreground: 19 38% 14%;
-
-  --border: 33 38% 85%;
-
-  --card: 39 100% 98%;
-
-  --card-foreground: 19 38% 14%;
-
-  --card-border: 33 38% 85%;
-
-  --sidebar: 36 45% 94%;
-
-  --sidebar-foreground: 19 38% 14%;
-
-  --sidebar-border: 33 38% 85%;
-
-  --sidebar-primary: 19 38% 14%;
-
-  --sidebar-primary-foreground: 37 56% 96%;
-
-  --sidebar-accent: 34 45% 90%;
-
-  --sidebar-accent-foreground: 19 38% 14%;
-
+  --background: 37 52% 95%;
+  --foreground: 18 39% 16%;
+  --border: 31 31% 83%;
+  --card: 40 60% 98%;
+  --card-foreground: 18 39% 16%;
+  --card-border: 31 31% 83%;
+  --sidebar: 37 42% 92%;
+  --sidebar-foreground: 18 39% 16%;
+  --sidebar-border: 31 31% 83%;
+  --sidebar-primary: 18 39% 16%;
+  --sidebar-primary-foreground: 37 52% 95%;
+  --sidebar-accent: 31 42% 88%;
+  --sidebar-accent-foreground: 18 39% 16%;
   --sidebar-ring: 357 76% 48%;
-
-  --popover: 39 100% 98%;
-
-  --popover-foreground: 19 38% 14%;
-
-  --popover-border: 33 38% 85%;
-
-  --primary: 19 38% 14%;
-
-  --primary-foreground: 37 56% 96%;
-
-  --secondary: 34 45% 90%;
-
-  --secondary-foreground: 19 38% 14%;
-
-  --muted: 35 42% 91%;
-
-  --muted-foreground: 21 23% 39%;
-
+  --popover: 40 60% 98%;
+  --popover-foreground: 18 39% 16%;
+  --popover-border: 31 31% 83%;
+  --primary: 18 39% 16%;
+  --primary-foreground: 37 52% 95%;
+  --secondary: 31 42% 88%;
+  --secondary-foreground: 18 39% 16%;
+  --muted: 34 31% 89%;
+  --muted-foreground: 21 20% 40%;
   --accent: 357 76% 48%;
-
-  --accent-foreground: 39 100% 98%;
-
+  --accent-foreground: 40 60% 98%;
   --destructive: 357 76% 44%;
-
-  --destructive-foreground: 39 100% 98%;
-
-  --input: 31 32% 80%;
+  --destructive-foreground: 40 60% 98%;
+  --input: 31 28% 77%;
   --ring: 357 76% 48%;
   --chart-1: 42 85% 68%;
   --chart-2: 30 78% 62%;
@@ -143,7 +117,7 @@
   --app-font-sans: 'Bricolage Grotesque', system-ui, sans-serif;
   --app-font-serif: 'Instrument Serif', Georgia, serif;
   --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --radius: 0.5rem; /* 8px */
+  --radius: 0.875rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
   --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0); /*replace with H S L */
   --shadow-sm:
@@ -227,55 +201,31 @@
   --elevate-1: rgba(255, 255, 255, 0.04);
   --elevate-2: rgba(255, 255, 255, 0.09);
 
-  --background: 36 45% 97%;
-
-  --foreground: 246 19% 14%;
-
-  --border: 34 22% 87%;
-
-  --card: 36 60% 99%;
-
-  --card-foreground: 246 19% 14%;
-
-  --card-border: 34 22% 87%;
-
-  --sidebar: 36 40% 95%;
-
-  --sidebar-foreground: 246 19% 14%;
-
-  --sidebar-border: 34 22% 87%;
-
-  --sidebar-primary: 246 19% 14%;
-
-  --sidebar-primary-foreground: 36 45% 97%;
-
-  --sidebar-accent: 34 35% 92%;
-
-  --sidebar-accent-foreground: 246 19% 14%;
-
-  --sidebar-ring: 3 85% 62%;
-
-  --popover: 36 60% 99%;
-
-  --popover-foreground: 246 19% 14%;
-
-  --popover-border: 34 22% 87%;
-
-  --primary: 246 19% 14%;
-
-  --primary-foreground: 36 45% 97%;
-
-  --secondary: 34 35% 92%;
-
-  --secondary-foreground: 246 19% 14%;
-
-  --muted: 34 30% 93%;
-
-  --muted-foreground: 246 8% 42%;
-
-  --accent: 3 85% 62%;
-
-  --accent-foreground: 36 45% 97%;
+  --background: 37 52% 95%;
+  --foreground: 18 39% 16%;
+  --border: 31 31% 83%;
+  --card: 40 60% 98%;
+  --card-foreground: 18 39% 16%;
+  --card-border: 31 31% 83%;
+  --sidebar: 37 42% 92%;
+  --sidebar-foreground: 18 39% 16%;
+  --sidebar-border: 31 31% 83%;
+  --sidebar-primary: 18 39% 16%;
+  --sidebar-primary-foreground: 37 52% 95%;
+  --sidebar-accent: 31 42% 88%;
+  --sidebar-accent-foreground: 18 39% 16%;
+  --sidebar-ring: 357 76% 48%;
+  --popover: 40 60% 98%;
+  --popover-foreground: 18 39% 16%;
+  --popover-border: 31 31% 83%;
+  --primary: 18 39% 16%;
+  --primary-foreground: 37 52% 95%;
+  --secondary: 31 42% 88%;
+  --secondary-foreground: 18 39% 16%;
+  --muted: 34 31% 89%;
+  --muted-foreground: 21 20% 40%;
+  --accent: 357 76% 48%;
+  --accent-foreground: 40 60% 98%;
 
   --destructive: 356 72% 48%;
 
@@ -438,3 +388,20 @@
 .brand-type{font-family:'Nunito',var(--app-font-sans);font-weight:900}
 @keyframes marquee{to{transform:translateX(-50%)}}
 .marquee{animation:marquee 40s linear infinite}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+::selection { background: #e99e52; color: #332017; }
+.tuamor-shell { isolation: isolate; }
+.paper-grid {
+  background-image: radial-gradient(rgba(82, 54, 35, .13) .7px, transparent .7px);
+  background-size: 17px 17px;
+}
+.soft-shadow { box-shadow: 0 24px 60px -34px rgba(50, 30, 19, .38); }
+.store-badge { cursor: pointer; }
+.store-badge:hover .store-note { opacity: 1; transform: translateY(0); }
+.store-note { opacity: .76; transform: translateY(2px); transition: opacity .2s ease, transform .2s ease; }
+.faq-item[open] .faq-plus { transform: rotate(45deg); }
+.faq-plus { transition: transform .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

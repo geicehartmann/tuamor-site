@@ -1,0 +1,1 @@
+- [Tuamor app store links](tuamor-store-links.md) — The app is not published yet; use “Em breve” until official store URLs exist.
