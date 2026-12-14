@@ -267,7 +267,7 @@ export default function Home() {
               <span className="pb-3 text-[#F6E9D7]/60">/mês</span>
             </div>
             <ul className="mt-8 space-y-3 text-[15px] text-[#F6E9D7]/85">
-              {["Comece grátis — o Raio-X e a primeira semana são seus", "Pix ou cartão", "Cancele quando quiser, em dois toques", "Menos de 35 centavos por dia"].map((t) => (
+              {["Comece grátis — o Raio-X e a primeira semana são seus", "Pix ou cartão", "Cancele quando quiser, em dois toques", "Menos de um café por semana"].map((t) => (
                 <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-[#F3C969] shrink-0" />{t}</li>
               ))}
             </ul>
