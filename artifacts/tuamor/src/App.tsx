@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/landing';
+import Comece from '@/pages/comece';
 import Demanda from '@/pages/demanda';
 import NossoPorque from '@/pages/nosso-porque';
 import {
@@ -25,6 +26,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/site">{() => <Redirect to="/" />}</Route>
+        <Route path="/comece" component={Comece} />
         <Route path="/demanda" component={Demanda} />
         <Route path="/nosso-porque" component={NossoPorque} />
         <Route component={NotFound} />
