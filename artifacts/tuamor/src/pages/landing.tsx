@@ -9,6 +9,15 @@ import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
 
+const ease = [0.22, 1, 0.36, 1] as const;
+function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: 0.65, ease, delay }} className={className}>
+      {children}
+    </motion.div>
+  );
+}
+
 const assetUrl = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 const MICRO_ACTIONS: Record<string, string[]> = {
   T: [
@@ -88,7 +97,7 @@ export default function Landing() {
   useEffect(() => {
     setPageMetadata(
       "TuAmor — um gesto de cada vez",
-      "Pequenas ações para cuidar da relação no meio da vida real. Conheça o TuAmor e entre na lista de espera.",
+      "Pequenas ações para cuidar da relação no meio da vida real. Entre na lista de espera do TuAmor.",
     );
   }, []);
   const closeMenu = () => setMenuOpen(false);
@@ -104,7 +113,6 @@ export default function Landing() {
             <a href="#um-gesto" className="hover:text-[#c6442e]">Um gesto por dia</a>
             <a href="#lista" className="hover:text-[#c6442e]">Lista de espera</a>
           </nav>
-          <Link href="/site" className="hidden rounded-full border border-[#cdbba5] px-5 py-2.5 text-xs font-semibold text-[#654e3b] transition hover:border-[#bc5137] hover:text-[#bc5137] sm:inline-flex" data-testid="link-institutional-header">Conheça o TuAmor</Link>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} data-testid="button-landing-menu">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -113,7 +121,6 @@ export default function Landing() {
           {[["Como funciona", "#como-funciona"], ["Nosso porquê", "/nosso-porque"], ["Um gesto por dia", "#um-gesto"], ["Lista de espera", "#lista"]].map(([label, href]) => href.startsWith("/")
             ? <Link key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</Link>
             : <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
-          <Link href="/site" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">Conheça a história do TuAmor</Link>
         </nav>}
       </header>
 
@@ -282,13 +289,52 @@ export default function Landing() {
             </div>
           </div>
         </section>
+
+        <section id="preco" className="relative overflow-hidden border-y border-[#e7d3bf] bg-[#eee0cd] py-24 sm:py-32">
+          <div className="absolute inset-x-0 top-0 flex h-1.5">{PILLARS.map(p => <span key={p.l} className="flex-1" style={{ background: p.color }} />)}</div>
+          <div className="mx-auto max-w-3xl px-5 text-center lg:px-10">
+            <Reveal>
+              <h2 className="mx-auto max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-[#382319] sm:text-5xl">Cuidado que cabe na rotina. E no bolso.</h2>
+            </Reveal>
+            <Reveal delay={.1} className="relative mx-auto mt-12 max-w-md rounded-[2rem] border border-[#e0b999] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
+              <div className="flex items-baseline justify-center gap-2"><span className="text-6xl font-semibold tracking-[-.06em] text-[#b8432b] sm:text-7xl" data-testid="text-price">R$ 9,90</span><span className="text-lg font-medium text-[#a94f34]">/mês</span></div>
+              <p className="mt-3 text-sm text-[#9b8470]">Menos de um café por semana.</p>
+              <ul className="mx-auto mt-8 w-fit space-y-3 text-left text-sm text-[#604b3d]">
+                {["Comece grátis: Raio-X e primeira semana", "Pix ou cartão", "Cancele quando quiser"].map(text => <li key={text} className="flex items-center gap-3"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
+              </ul>
+              <a href="#lista" className="mt-9 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b]" data-testid="link-price-waitlist">Entrar na lista de espera <ArrowRight className="h-4 w-4" /></a>
+            </Reveal>
+          </div>
+        </section>
+
+        <section id="duvidas" className="py-20 sm:py-28">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.7fr_1fr] lg:gap-24 lg:px-10">
+            <Reveal>
+              <p className="mono text-[10px] uppercase tracking-[.2em] text-[#b56b43]">Antes de começar</p>
+              <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-[-.05em] text-[#382319] sm:text-5xl">Dúvidas honestas.</h2>
+              <p className="mt-4 max-w-sm leading-relaxed text-[#6b5849]">O TuAmor está em preparação. Veja o que já dá para contar.</p>
+            </Reveal>
+            <div className="divide-y divide-[#dfd2c1]">
+              {[
+                ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
+                ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
+                ["Quanto vai custar?", "A comunicação atual prevê R$ 9,90 por mês, com Raio-X e primeira semana para começar grátis. Menos de um café por semana."],
+                ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
+              ].map(([question, answer]) => <details key={question} className="faq-item group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-semibold text-[#382319] [&::-webkit-details-marker]:hidden" data-testid={`faq-${question.slice(0, 8).replaceAll(" ", "-")}`}>
+                  {question}<span className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d7c6b2] text-[#a94f34]"><span className="text-xl font-normal leading-none">+</span></span>
+                </summary>
+                <p className="max-w-2xl pt-3 pr-12 text-sm leading-relaxed text-[#735f4e]">{answer}</p>
+              </details>)}
+            </div>
+          </div>
+        </section>
       </main>
       <footer className="border-t border-[#d9cbb9] bg-[#f2e9dc]">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <div className="flex items-center gap-4"><a href="#topo" aria-label="Voltar ao início"><Logo size="sm" /></a><span className="text-xs text-[#806c59]">Cuidado em pequenos gestos.</span></div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#806c59]">
             <a href="#lista" className="hover:text-[#a94f34]">Lista de espera</a>
-            <Link href="/site" className="font-semibold text-[#a94f34] hover:text-[#382319]" data-testid="link-landing-institutional-footer">Conheça nossa história e propósito</Link>
             <Link href="/demanda" className="hover:text-[#a94f34]" data-testid="link-landing-demanda">Fundadores</Link>
           </div>
         </div>

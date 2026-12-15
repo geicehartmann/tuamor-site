@@ -5,10 +5,10 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import Home from '@/pages/landing';
-import Site from '@/pages/site';
 import Demanda from '@/pages/demanda';
 import NossoPorque from '@/pages/nosso-porque';
 import {
+  Redirect,
   Route,
   Switch,
   useLocation,
@@ -24,7 +24,7 @@ function Router() {
     <RoutedErrorBoundary>
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/site" component={Site} />
+        <Route path="/site">{() => <Redirect to="/" />}</Route>
         <Route path="/demanda" component={Demanda} />
         <Route path="/nosso-porque" component={NossoPorque} />
         <Route component={NotFound} />
