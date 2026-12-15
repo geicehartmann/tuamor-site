@@ -135,8 +135,9 @@ export default function ProgressDemo() {
   const perchedBirdRef = useRef<HTMLImageElement>(null);
   const mudRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const complete = day >= 7;
-  const nextAction = sampleActions[day % sampleActions.length];
   const visibleDay = isAnimating && !hasDeposited ? Math.max(0, day - 1) : day;
+  const shownComplete = visibleDay >= 7;
+  const nextAction = sampleActions[visibleDay % sampleActions.length];
   const nestStageDay = Math.max(visibleDay, 1);
   const showBird = !skipBird && (isAnimating || complete);
   const stage = isAnimating
@@ -145,7 +146,7 @@ export default function ProgressDemo() {
         note: hasDeposited ? "A nova porção de barro entrou na casa." : "O João leva barro até a casa em um voo leve.",
       }
     : stageCopy(day);
-  const progress = (day / 7) * 100;
+  const progress = (visibleDay / 7) * 100;
   const nextMilestone = milestones.find((milestone) => milestone.day > day);
 
   useLayoutEffect(() => {
@@ -512,17 +513,17 @@ export default function ProgressDemo() {
           </div>
           <div className="td-milestones" aria-label="Marcos da jornada">
             {milestones.map((milestone) => (
-              <div key={milestone.day} className={`td-milestone${day >= milestone.day ? " is-reached" : ""}`} data-testid={`milestone-${milestone.day}`}>
+              <div key={milestone.day} className={`td-milestone${visibleDay >= milestone.day ? " is-reached" : ""}`} data-testid={`milestone-${milestone.day}`}>
                 <b>dia {milestone.day}</b>{milestone.title}
               </div>
             ))}
           </div>
           <div className="td-action" aria-live="polite">
             <div className="td-action-top">
-               <span className="td-pill">{complete ? (isAnimating ? "Última tarefa · preparando a chama" : "Prática concluída") : `Tarefa de hoje · ${nextAction.label}`}</span>
-              <span className="td-small">{complete ? "7 de 7" : `Dia ${day + 1}`}</span>
+               <span className="td-pill">{shownComplete ? (isAnimating ? "Última tarefa · preparando a chama" : "Prática concluída") : `Tarefa de hoje · ${nextAction.label}`}</span>
+              <span className="td-small">{shownComplete ? "7 de 7" : `Dia ${visibleDay + 1}`}</span>
             </div>
-             <p>{complete ? (isAnimating ? "O João está colocando a última porção de barro. A chama acende quando a casa fica pronta." : "Você chegou ao fim desta prévia. Em uma semana de pequenos gestos, a casa se completa.") : nextAction.action}</p>
+             <p>{shownComplete ? (isAnimating ? "O João está colocando a última porção de barro. A chama acende quando a casa fica pronta." : "Você chegou ao fim desta prévia. Em uma semana de pequenos gestos, a casa se completa.") : nextAction.action}</p>
           </div>
           <div className="td-controls">
              {complete && !isAnimating ? (
