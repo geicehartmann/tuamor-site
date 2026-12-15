@@ -14,7 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 const assetUrl = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 const steps = [
   { num: "01", title: "Entenda o seu ponto de partida", text: "Um Raio-X de 12 perguntas ajuda a olhar para a relação como ela está hoje. Sem nota, sem julgamento.", icon: Sparkles },
-  { num: "02", title: "Receba um gesto possível", text: "Uma micro-ação objetiva por dia, conectada a uma das seis dimensões do Tuamor.", icon: Heart },
+  { num: "02", title: "Receba um gesto possível", text: "Uma micro-ação objetiva por dia, conectada a uma das seis dimensões do TuAmor.", icon: Heart },
   { num: "03", title: "Faça no seu tempo", text: "Pequena o bastante para caber num dia comum. Feita por você, com intenção.", icon: Clock3 },
   { num: "04", title: "Repare no que mudou", text: "Ao longo de 30 dias, registre como você percebe a relação e compare seu próprio caminho.", icon: MessageCircle },
 ];
@@ -44,7 +44,7 @@ function PhonePreview() {
             <span className="w-16 h-1.5 rounded-full bg-[#e8dfd2]" />
             <span className="text-[10px] text-[#806d5f]">30 dias</span>
           </div>
-          <div className="mt-7 flex gap-1.5" role="tablist" aria-label="Dimensões do Tuamor">
+          <div className="mt-7 flex gap-1.5" role="tablist" aria-label="Dimensões do TuAmor">
             {PILLARS.map((item, index) => (
               <button key={item.l} type="button" role="tab" aria-selected={active === index} aria-label={`Ver ${item.name}`} onClick={() => setActive(index)} data-testid={`button-preview-pillar-${item.l}`}
                 className="h-9 flex-1 rounded-lg text-sm font-bold transition-transform hover:-translate-y-0.5"
@@ -73,7 +73,7 @@ function PhonePreview() {
           )}
         </div>
       </div>
-      <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro do Tuamor cuidando da sua casinha" className="absolute -bottom-12 -left-14 hidden sm:block w-36 drop-shadow-[0_12px_20px_rgba(49,30,18,.2)]" />
+      <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro do TuAmor cuidando da sua casinha" className="absolute -bottom-12 -left-14 hidden sm:block w-36 drop-shadow-[0_12px_20px_rgba(49,30,18,.2)]" />
     </div>
   );
 }
@@ -108,8 +108,8 @@ export default function Home() {
   const closeMenu = () => setMenuOpen(false);
   useEffect(() => {
     setPageMetadata(
-      "Nossa história — Tuamor",
-      "Conheça o propósito, o método e os princípios do Tuamor: uma jornada de pequenos gestos para cuidar da relação.",
+      "Nossa história — TuAmor",
+      "Conheça o propósito, o método e os princípios do TuAmor: uma jornada de pequenos gestos para cuidar da relação.",
     );
   }, []);
   return (
@@ -128,12 +128,11 @@ export default function Home() {
             <span className="lg:hidden">Início</span>
             <span className="hidden lg:inline">Voltar à página inicial</span>
           </Link>
-          <a href="#lista" data-testid="link-header-waitlist" className="hidden rounded-full bg-[#382319] px-5 py-3 text-xs font-semibold text-[#fff8ed] transition hover:bg-[#563725] sm:inline-flex">Quero conhecer</a>
           <button type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)} className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] text-[#382319] md:hidden" data-testid="button-mobile-menu">{menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
         </div>
         {menuOpen && <nav className="grid gap-1 border-t border-[#d9cbb9] bg-[#f8f1e6] px-5 py-4 md:hidden">
           {[["O método", "#metodo"], ["As seis letras", "#dimensoes"], ["30 dias", "#jornada"], ["Preço", "#preco"], ["Entrar na lista", "#lista"]].map(([label, href]) => <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#ede0cf]">{label}</a>)}
-          <Link href="/" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#a94f34]" data-testid="link-site-landing-mobile">Voltar à página inicial do Tuamor</Link>
+          <Link href="/" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#a94f34]" data-testid="link-site-landing-mobile">Voltar à página inicial do TuAmor</Link>
         </nav>}
       </header>
 
@@ -161,12 +160,12 @@ export default function Home() {
             <Reveal delay={.13} className="relative">
               <div className="absolute -right-8 top-2 hidden h-28 w-28 rounded-full border border-[#d45534]/25 lg:block" />
               <PhonePreview />
-              <p className="mt-16 text-center text-xs tracking-wide text-[#856f5c]">Uma prévia interativa de uma micro-ação Tuamor</p>
+              <p className="mt-16 text-center text-xs tracking-wide text-[#856f5c]">Uma prévia interativa de uma micro-ação TuAmor</p>
             </Reveal>
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-[#382319] py-7 text-[#fff8ed]" aria-label="As seis dimensões do Tuamor">
+        <section className="relative overflow-hidden bg-[#382319] py-7 text-[#fff8ed]" aria-label="As seis dimensões do TuAmor">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-4 px-5 lg:justify-between lg:px-10">
             <span className="mono text-[10px] uppercase tracking-[.18em] text-[#e1cbb1]/60">Cuidado que se pratica</span>
             {PILLARS.map(p => <span key={p.l} className="flex items-center gap-2.5 text-sm font-medium"><b className="grid h-8 w-8 place-items-center rounded-lg text-xs" style={{ background: p.color, color: p.ink }}>{p.l}</b>{p.name}</span>)}
@@ -184,9 +183,9 @@ export default function Home() {
               </div>
             </Reveal>
             <Reveal delay={.12} className="flex flex-col justify-center">
-              <p className="mono text-[10px] uppercase tracking-[.2em] text-[#b56b43]">Por que existe o Tuamor</p>
+              <p className="mono text-[10px] uppercase tracking-[.2em] text-[#b56b43]">Por que existe o TuAmor</p>
               <h2 className="mt-5 text-4xl font-semibold leading-[1.04] tracking-[-.045em] text-[#382319] sm:text-5xl">Não precisa esperar uma crise para prestar atenção.</h2>
-              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[#6b5849]">A rotina ocupa espaço. As conversas ficam para depois, os gestos viram exceção. O Tuamor nasce para transformar cuidado em algo simples de começar: uma ação concreta, hoje, feita por você.</p>
+              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[#6b5849]">A rotina ocupa espaço. As conversas ficam para depois, os gestos viram exceção. O TuAmor nasce para transformar cuidado em algo simples de começar: uma ação concreta, hoje, feita por você.</p>
               <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-[#6b5849]">Não é uma promessa de relação perfeita nem uma lista de tarefas para o casal. É um convite para notar, escolher e agir um pouco de cada vez.</p>
               <a href="#dimensoes" className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#a94f34] hover:gap-3 transition-all">Conheça as seis letras <ArrowRight className="h-4 w-4" /></a>
             </Reveal>
@@ -198,7 +197,7 @@ export default function Home() {
             <Reveal className="max-w-3xl">
               <p className="mono text-[10px] uppercase tracking-[.2em] text-[#b56b43]">Um percurso simples</p>
               <h2 className="mt-5 text-4xl font-semibold leading-[1.03] tracking-[-.05em] text-[#382319] sm:text-6xl">Menos teoria para guardar. Mais cuidado para fazer.</h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#6b5849]">O Tuamor propõe uma sequência leve: começar com clareza, escolher um gesto e perceber o caminho com curiosidade.</p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#6b5849]">O TuAmor propõe uma sequência leve: começar com clareza, escolher um gesto e perceber o caminho com curiosidade.</p>
             </Reveal>
             <div className="mt-16 grid gap-x-10 md:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, i) => {
@@ -269,29 +268,24 @@ export default function Home() {
               <p className="mt-4 max-w-2xl leading-relaxed text-[#6b5849]">Nosso personagem lembra que uma casa acolhedora não aparece pronta. Ela se constrói com presença, atenção e pequenos gestos repetidos.</p>
             </Reveal>
             <Reveal delay={.1} className="flex justify-center">
-              <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro Tuamor, personagem que representa a construção cuidadosa do vínculo" className="w-44 drop-shadow-[0_15px_25px_rgba(49,30,18,.16)] sm:w-56" />
+              <img src={assetUrl("tuamor-mascot.png")} alt="João-de-Barro TuAmor, personagem que representa a construção cuidadosa do vínculo" className="w-44 drop-shadow-[0_15px_25px_rgba(49,30,18,.16)] sm:w-56" />
             </Reveal>
           </div>
         </section>
 
         <section id="preco" className="relative overflow-hidden border-y border-[#e7d3bf] bg-[#eee0cd] py-24 sm:py-32">
           <div className="absolute inset-x-0 top-0 flex h-1.5">{PILLARS.map(p => <span key={p.l} className="flex-1" style={{ background: p.color }} />)}</div>
-          <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1fr_.84fr] lg:items-center lg:px-10">
+          <div className="mx-auto max-w-3xl px-5 text-center lg:px-10">
             <Reveal>
-              <p className="mono text-[10px] uppercase tracking-[.2em] text-[#a56943]">Quando estiver disponível</p>
-              <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-[#382319] sm:text-6xl">Cuidado que cabe na rotina. E no bolso.</h2>
-              <div className="mt-9 flex items-baseline gap-3"><span className="text-6xl font-semibold tracking-[-.06em] text-[#382319] sm:text-7xl">R$ 9,90</span><span className="text-[#806c59]">/mês</span></div>
-              <p className="serif mt-1 text-2xl italic text-[#a94f34]">Menos de um café por semana.</p>
-              <ul className="mt-8 space-y-3 text-sm text-[#604b3d]">
-                {["Comece grátis: Raio-X e primeira semana", "Pix ou cartão", "Cancele quando quiser"].map(text => <li key={text} className="flex items-center gap-3"><Check className="h-4 w-4 text-[#b56b43]" />{text}</li>)}
-              </ul>
+              <h2 className="mx-auto max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-[#382319] sm:text-5xl">Cuidado que cabe na rotina. E no bolso.</h2>
             </Reveal>
-            <Reveal delay={.12} className="relative rounded-[2rem] border border-[#d8c2aa] bg-[#fbf4e9] p-7 sm:p-9 soft-shadow">
-              <img src={assetUrl("tuamor-mascot.png")} alt="" aria-hidden="true" className="absolute -right-4 -top-14 hidden w-28 sm:block" />
-              <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a56943]">O próximo passo começa por aqui</p>
-              <h3 className="mt-4 max-w-sm text-3xl font-semibold leading-tight tracking-[-.035em] text-[#382319]">O Tuamor ainda está sendo preparado.</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#735f4e]">Entre na lista para acompanhar a chegada e receber notícias sobre o início da jornada.</p>
-              <a href="#lista" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-[#382319] px-6 text-sm font-semibold text-[#fff8ed] transition hover:bg-[#563725]" data-testid="link-price-waitlist">Entrar na lista <ArrowRight className="h-4 w-4" /></a>
+            <Reveal delay={.1} className="relative mx-auto mt-12 max-w-md rounded-[2rem] border border-[#e0b999] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
+              <div className="flex items-baseline justify-center gap-2"><span className="text-6xl font-semibold tracking-[-.06em] text-[#b8432b] sm:text-7xl" data-testid="text-price">R$ 9,90</span><span className="text-lg font-medium text-[#a94f34]">/mês</span></div>
+              <p className="mt-3 text-sm text-[#9b8470]">Menos de um café por semana.</p>
+              <ul className="mx-auto mt-8 w-fit space-y-3 text-left text-sm text-[#604b3d]">
+                {["Comece grátis: Raio-X e primeira semana", "Pix ou cartão", "Cancele quando quiser"].map(text => <li key={text} className="flex items-center gap-3"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
+              </ul>
+              <a href="#lista" className="mt-9 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b]" data-testid="link-price-waitlist">Entrar na lista de espera <ArrowRight className="h-4 w-4" /></a>
             </Reveal>
           </div>
         </section>
@@ -319,15 +313,14 @@ export default function Home() {
             <Reveal>
               <p className="mono text-[10px] uppercase tracking-[.2em] text-[#b56b43]">Antes de começar</p>
               <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-[-.05em] text-[#382319] sm:text-5xl">Dúvidas honestas.</h2>
-              <p className="mt-4 max-w-sm leading-relaxed text-[#6b5849]">O Tuamor está em preparação. Veja o que já dá para contar.</p>
+              <p className="mt-4 max-w-sm leading-relaxed text-[#6b5849]">O TuAmor está em preparação. Veja o que já dá para contar.</p>
             </Reveal>
             <div className="divide-y divide-[#dfd2c1]">
               {[
-                ["O que é o Tuamor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
+                ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
                 ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
-                ["O Tuamor já pode ser baixado?", "Ainda não. O aplicativo não está publicado. App Store e Google Play estão marcadas como “Em breve”; a lista de espera é o canal para acompanhar novidades."],
                 ["Quanto vai custar?", "A comunicação atual prevê R$ 9,90 por mês, com Raio-X e primeira semana para começar grátis. Menos de um café por semana."],
-                ["O Tuamor substitui terapia?", "Não. O Tuamor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
+                ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
               ].map(([question, answer]) => <details key={question} className="faq-item group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-semibold text-[#382319] [&::-webkit-details-marker]:hidden" data-testid={`faq-${question.slice(0, 8).replaceAll(" ", "-")}`}>
                   {question}<span className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d7c6b2] text-[#a94f34]"><span className="text-xl font-normal leading-none">+</span></span>
@@ -345,7 +338,7 @@ export default function Home() {
             <Reveal>
               <p className="mono text-[10px] uppercase tracking-[.2em] text-[#e1a26b]">Lista de espera</p>
               <h2 className="mt-5 max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] sm:text-6xl">Quando a gente cuida, alguma coisa começa.</h2>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#e1d2c2]/75">Deixe seus dados para acompanhar a chegada do Tuamor. Sem promessa de lançamento inventada — a gente avisa quando houver novidade.</p>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#e1d2c2]/75">Deixe seus dados para acompanhar a chegada do TuAmor. Sem promessa de lançamento inventada — a gente avisa quando houver novidade.</p>
               <div className="mt-8 flex items-center gap-3 text-sm text-[#e1d2c2]/65"><LockKeyhole className="h-4 w-4 text-[#e1a26b]" /> Seus dados ficam protegidos e não são compartilhados com seu par.</div>
             </Reveal>
             <Reveal delay={.1} className="rounded-[1.8rem] border border-[#fff8ed]/15 bg-[#fff8ed]/[.06] p-5 sm:p-8">
@@ -365,10 +358,10 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-[#806c59]">
             <a href="#metodo" className="hover:text-[#a94f34]">Como funciona</a>
             <a href="#duvidas" className="hover:text-[#a94f34]">Dúvidas</a>
-            <Link href="/" className="font-semibold text-[#a94f34] hover:text-[#382319]" data-testid="link-site-landing-footer">Página inicial do Tuamor</Link>
+            <Link href="/" className="font-semibold text-[#a94f34] hover:text-[#382319]" data-testid="link-site-landing-footer">Página inicial do TuAmor</Link>
             <Link href="/demanda" className="hover:text-[#a94f34]" data-testid="link-demanda">Fundadores</Link>
           </div>
-          <p className="max-w-3xl text-[11px] leading-relaxed text-[#806c59] md:col-span-2">Tuamor não substitui terapia. Em situação de violência, ligue <strong className="text-[#493629]">180</strong> — gratuito e sigiloso.</p>
+          <p className="max-w-3xl text-[11px] leading-relaxed text-[#806c59] md:col-span-2">TuAmor não substitui terapia. Em situação de violência, ligue <strong className="text-[#493629]">180</strong> — gratuito e sigiloso.</p>
         </div>
       </footer>
     </div>

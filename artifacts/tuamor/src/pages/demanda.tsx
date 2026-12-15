@@ -110,7 +110,7 @@ export default function Demanda() {
             <div className="py-16 px-6 text-center" data-testid="status-empty">
               <img
                 src={`${import.meta.env.BASE_URL}tuamor-mascot.png`}
-                alt="Mascote João-de-Barro do Tuamor"
+                alt="Mascote João-de-Barro do TuAmor"
                 className="w-32 h-auto mx-auto object-contain"
               />
               <p className="mt-4 font-semibold">Nenhum lead ainda.</p>
