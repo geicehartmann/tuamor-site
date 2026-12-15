@@ -38,6 +38,7 @@ export default function NossoPorque() {
 
   const nav: Array<[string, string]> = [
     ["Como funciona", `${import.meta.env.BASE_URL}#como-funciona`],
+    ["Nosso porquê", "/nosso-porque"],
     ["Um gesto por dia", `${import.meta.env.BASE_URL}#um-gesto`],
     ["Lista de espera", `${import.meta.env.BASE_URL}#lista`],
   ];
@@ -48,8 +49,9 @@ export default function NossoPorque() {
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-10">
           <Link href="/" aria-label="TuAmor, início"><Logo size="md" /></Link>
           <nav className="hidden items-center gap-8 text-sm text-[#725d4c] md:flex">
-            {nav.map(([label, href]) => <a key={href} href={href} className="hover:text-[#c6442e]">{label}</a>)}
-            <Link href="/nosso-porque" className="font-semibold text-[#c6442e]" data-testid="link-nav-porque">Nosso porquê</Link>
+            {nav.map(([label, href]) => href === "/nosso-porque"
+              ? <Link key={href} href={href} className="font-semibold text-[#c6442e]" data-testid="link-nav-porque">{label}</Link>
+              : <a key={href} href={href} className="hover:text-[#c6442e]">{label}</a>)}
           </nav>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -57,8 +59,9 @@ export default function NossoPorque() {
         </div>
         {menuOpen && (
           <nav className="grid gap-1 border-t border-[#d9cbb9] px-5 py-3 md:hidden">
-            {nav.map(([label, href]) => <a key={href} href={href} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
-            <Link href="/nosso-porque" onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">Nosso porquê</Link>
+            {nav.map(([label, href]) => href === "/nosso-porque"
+              ? <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">{label}</Link>
+              : <a key={href} href={href} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
           </nav>
         )}
       </header>
@@ -115,7 +118,7 @@ export default function NossoPorque() {
         {/* Pequenos gestos */}
         <section className="bg-[#f0c9a6] px-5 py-16 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-[720px] text-center">
-            <img src={assetUrl("tuamor-bird.png")} alt="João-de-barro, mascote do TuAmor" className="mx-auto h-28 w-auto object-contain sm:h-36" draggable={false} />
+            <img src={assetUrl("tuamor-mascot.png")} alt="João-de-barro, mascote do TuAmor" className="mx-auto h-28 w-auto object-contain sm:h-36" draggable={false} />
             <h2 className={`${heading} mt-6 text-[#c13a26]`}>Acreditamos em pequenos gestos com grande poder</h2>
             <p className={`${body} mt-8 text-[#4f3a2d]`}>O TuAmor nasceu de uma convicção simples: relações profundas não são feitas de grandes gestos de vez em quando, mas de pequenos gestos todos os dias.</p>
             <p className={`${body} mt-6 text-[#4f3a2d]`}>Como o João-de-barro, que ergue sua casa um pouquinho de barro por vez, acreditamos que um lar forte se constrói assim: um dia de cada vez, uma atitude de cada vez.</p>
