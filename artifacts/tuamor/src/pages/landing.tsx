@@ -102,6 +102,7 @@ export default function Landing() {
             <a href="#como-funciona" className="hover:text-[#c6442e]">Como funciona</a>
             <a href="#um-gesto" className="hover:text-[#c6442e]">Um gesto por dia</a>
             <a href="#lista" className="hover:text-[#c6442e]">Lista de espera</a>
+            <Link href="/nosso-porque" className="hover:text-[#c6442e]" data-testid="link-nav-porque">Nosso porquê</Link>
           </nav>
           <Link href="/site" className="hidden rounded-full border border-[#cdbba5] px-5 py-2.5 text-xs font-semibold text-[#654e3b] transition hover:border-[#bc5137] hover:text-[#bc5137] sm:inline-flex" data-testid="link-institutional-header">Conheça o TuAmor</Link>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} data-testid="button-landing-menu">
@@ -110,6 +111,7 @@ export default function Landing() {
         </div>
         {menuOpen && <nav className="grid gap-1 border-t border-[#d9cbb9] px-5 py-3 md:hidden">
           {[["Como funciona", "#como-funciona"], ["Um gesto por dia", "#um-gesto"], ["Lista de espera", "#lista"]].map(([label, href]) => <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
+          <Link href="/nosso-porque" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">Nosso porquê</Link>
           <Link href="/site" onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">Conheça a história do TuAmor</Link>
         </nav>}
       </header>
@@ -169,6 +171,17 @@ export default function Landing() {
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-[#d9cbb9] pt-5 text-[10px] uppercase tracking-[.17em] text-[#927b64]">
             <span>Um projeto brasileiro de cuidado cotidiano</span><span className="hidden sm:block">T · U · A · M · O · R</span>
+          </div>
+        </section>
+
+        <section className="bg-[#f7f0e5] px-5 py-16 sm:px-10 sm:py-20" data-testid="section-porque">
+          <div className="mx-auto max-w-[640px] text-center">
+            <img src={assetUrl("tuamor-bird.png")} alt="João-de-barro, mascote do TuAmor" className="mx-auto h-16 w-auto object-contain" draggable={false} />
+            <p className="landing-kicker mt-4 text-[#b05a3c]">POR QUE O TUAMOR EXISTE</p>
+            <h2 className="serif mt-5 text-3xl leading-[1.05] text-[#382319] sm:text-5xl">O amor não acaba de uma vez. Ele esfria aos poucos.</h2>
+            <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">Em 2024, o Brasil teve mais de <strong className="font-bold text-[#c1472f]">428 mil</strong> divórcios. E muitos casais que continuam juntos já vivem uma solidão a dois.</p>
+            <p className="mt-4 text-base leading-relaxed text-[#6d5949] sm:text-lg">A gente acredita que relações profundas se constroem com pequenos gestos, todos os dias. Como o João-de-barro, de barrinho em barrinho.</p>
+            <Link href="/nosso-porque" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a63f2b] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-landing-porque">Leia nosso porquê completo <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </section>
 
