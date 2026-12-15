@@ -133,7 +133,7 @@ export default function ProgressDemo() {
   const birdPerchedLayerRef = useRef<HTMLDivElement>(null);
   const birdFrameRefs = useRef<Array<HTMLImageElement | null>>([]);
   const perchedBirdRef = useRef<HTMLImageElement>(null);
-  const mudRef = useRef<HTMLSpanElement>(null);
+  const mudRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const complete = day >= 7;
   const nextAction = sampleActions[day % sampleActions.length];
   const visibleDay = isAnimating && !hasDeposited ? Math.max(0, day - 1) : day;
@@ -199,12 +199,24 @@ export default function ProgressDemo() {
     if (!assetsReady) return;
 
     const reducedMotion = skipBird;
-    const duration = reducedMotion ? 520 : complete ? 4600 : 4000;
+    const mudCount = reducedMotion ? 0 : 5 + Math.floor(Math.random() * 3);
+    const mudGap = 120;
+    const dropDuration = 520;
+    const mudExtra = Math.max(0, mudCount - 1) * mudGap;
+    const duration = reducedMotion ? 520 : (complete ? 4600 : 4000) + mudExtra;
     const approachEnd = 1650;
     const dropStart = 2250;
-    const dropDuration = 650;
-    const contactTime = dropStart + dropDuration;
-    const landingBlendStart = complete ? 4000 : duration;
+    const contactTime = dropStart + mudExtra + dropDuration;
+    const landingBlendStart = complete ? 4000 + mudExtra : duration;
+    const mudTones = ["#B8673F", "#A0552F"];
+    const mudDrops = Array.from({ length: mudCount }, (_, i) => ({
+      size: 411 * (0.04 + Math.random() * 0.03),
+      dx: (Math.random() * 2 - 1) * 48,
+      dy: (Math.random() - 0.5) * 14,
+      color: mudTones[i % 2 === 0 ? (Math.random() < 0.7 ? 0 : 1) : (Math.random() < 0.7 ? 1 : 0)],
+      radius: `${48 + Math.random() * 10}% ${52 - Math.random() * 10}% ${50 + Math.random() * 8}% ${50 - Math.random() * 8}% / ${52 + Math.random() * 8}% ${46 - Math.random() * 6}% ${54 - Math.random() * 8}% ${48 + Math.random() * 6}%`,
+      rotate: Math.random() * 360,
+    }));
     const leftTravelEnd = contactTime + 460;
     const art = artRef.current;
     const stage = nestStageRef.current;
@@ -213,7 +225,6 @@ export default function ProgressDemo() {
     const perchedLayer = birdPerchedLayerRef.current;
     const frameImages = birdFrameRefs.current;
     const parkedImage = perchedBirdRef.current;
-    const mud = mudRef.current;
     const stageDropTarget = stage
       ? Number.parseFloat(window.getComputedStyle(stage).getPropertyValue("--drop-target")) || 0
       : 0;
@@ -236,10 +247,17 @@ export default function ProgressDemo() {
         perchedLayer.style.opacity = "0";
         perchedLayer.style.transform = "translate3d(0, 0, 0)";
       }
-      if (mud) {
+      mudDrops.forEach((drop, i) => {
+        const mud = mudRefs.current[i];
+        if (!mud) return;
+        mud.style.width = `${drop.size}px`;
+        mud.style.height = `${drop.size * 0.86}px`;
+        mud.style.left = `calc(50% + ${drop.dx}px)`;
+        mud.style.background = drop.color;
+        mud.style.borderRadius = drop.radius;
         mud.style.opacity = "0";
         mud.style.transform = "translate3d(-50%, -14px, 0) scale(1)";
-      }
+      });
     }
 
     const tick = (now: number) => {
@@ -330,15 +348,21 @@ export default function ProgressDemo() {
         perchedLayer.style.opacity = String(landingBlend);
       }
 
-      if (mud && stage && elapsed >= dropStart && elapsed < contactTime) {
-        const progress = Math.max(0, Math.min(1, (elapsed - dropStart) / dropDuration));
-        const falling = 1 - (1 - progress) ** 3;
-        const squash = progress > 0.9 ? (progress - 0.9) / 0.1 : 0;
-        const y = -14 + (stage.clientHeight * stageDropTarget) / 100 * falling;
-        mud.style.opacity = String(Math.min(1, progress * 8) * (1 - squash));
-        mud.style.transform = `translate3d(-50%, ${y}px, 0) scale(${1 + squash * 0.3}, ${1 - squash * 0.45})`;
-      } else if (mud) {
-        mud.style.opacity = "0";
+      if (stage) {
+        mudDrops.forEach((drop, i) => {
+          const mud = mudRefs.current[i];
+          if (!mud) return;
+          const raw = (elapsed - dropStart - i * mudGap) / dropDuration;
+          if (raw <= 0 || raw >= 1) {
+            mud.style.opacity = "0";
+            return;
+          }
+          const falling = raw ** 2.2;
+          const squash = raw > 0.88 ? (raw - 0.88) / 0.12 : 0;
+          const y = -14 + ((stage.clientHeight * stageDropTarget) / 100 + drop.dy) * falling;
+          mud.style.opacity = String(Math.min(1, raw * 10) * (1 - squash * squash));
+          mud.style.transform = `translate3d(-50%, ${y}px, 0) rotate(${drop.rotate}deg) scale(${1 + squash * 0.5}, ${1 - squash * 0.55})`;
+        });
       }
 
       if (!hasTriggeredDeposit && elapsed >= contactTime) {
@@ -528,7 +552,9 @@ export default function ProgressDemo() {
               {assetsReady && (
                 <NestImage key={`${nestStageDay}-${hasDeposited ? flightKey : 0}`} day={nestStageDay} />
               )}
-              {assetsReady && isAnimating && <span key={`mud-${flightKey}`} className="td-mud-drop" ref={mudRef} aria-hidden="true" />}
+              {assetsReady && isAnimating && Array.from({ length: 7 }, (_, i) => (
+                <span key={`mud-${flightKey}-${i}`} className="td-mud-drop" ref={(el) => { mudRefs.current[i] = el; }} aria-hidden="true" />
+              ))}
             </div>
             {assetsReady && showBird && (
               <div
