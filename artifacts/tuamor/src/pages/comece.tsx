@@ -476,7 +476,7 @@ export default function Comece() {
 
         {/* 13. CHAMADA FINAL */}
         <section className="bg-[#d45534] px-5 py-16 text-center text-[#fff7eb] sm:px-10 sm:py-24">
-          <h2 className="serif mx-auto max-w-3xl text-4xl leading-[1.05] sm:text-6xl">Seu amor merece 5 minutos por dia.</h2>
+          <h2 className="serif mx-auto max-w-3xl text-4xl leading-[1.05] sm:text-6xl">Você faz a sua parte. A gente te ajuda a lembrar.</h2>
           <a href="#lista" onClick={goToForm} className="mt-9 inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#fff7eb] px-8 text-sm font-semibold text-[#a83e2b] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" data-testid="button-comece-final">Começar meus 7 dias grátis <ArrowRight className="h-4 w-4" /></a>
         </section>
       </main>
