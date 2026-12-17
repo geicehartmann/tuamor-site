@@ -8,6 +8,7 @@ import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
+import { goToSection, useInitialSectionScroll, useScrolled } from "@/lib/section-nav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
@@ -138,17 +139,19 @@ export default function Landing() {
     );
   }, []);
   const closeMenu = () => setMenuOpen(false);
+  const scrolled = useScrolled();
+  useInitialSectionScroll();
 
   return (
-    <div className="landing-shell min-h-[100dvh] overflow-x-hidden bg-[#f7f0e5] text-[#382319]">
-      <header className="relative z-20 border-b border-[#d9cbb9]">
+    <div className="landing-shell min-h-[100dvh] overflow-x-clip bg-[#f7f0e5] text-[#382319]">
+      <header id="site-header" className={`sticky top-0 z-40 border-b border-[#d9cbb9] bg-[#f7f0e5] transition-shadow duration-200 ${scrolled ? "shadow-[0_8px_24px_-16px_rgba(56,35,25,.35)]" : ""}`}>
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-10">
           <a href="#topo" aria-label="TuAmor, início"><Logo size="md" /></a>
           <nav className="hidden items-center gap-8 text-sm text-[#725d4c] md:flex">
-            <a href="#como-funciona" className="hover:text-[#c6442e]">Como funciona</a>
+            <a href="#como-funciona" onClick={(e) => goToSection(e, "como-funciona")} className="hover:text-[#c6442e]">Como funciona</a>
             <Link href="/nosso-porque" className="hover:text-[#c6442e]" data-testid="link-nav-porque">Nosso porquê</Link>
-            <a href="#um-gesto" className="hover:text-[#c6442e]">Um gesto por dia</a>
-            <a href="#lista" className="hover:text-[#c6442e]">Lista de espera</a>
+            <a href="#um-gesto" onClick={(e) => goToSection(e, "um-gesto")} className="hover:text-[#c6442e]">Um gesto por dia</a>
+            <a href="#lista" onClick={(e) => goToSection(e, "lista")} className="hover:text-[#c6442e]">Lista de espera</a>
           </nav>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} data-testid="button-landing-menu">
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -157,7 +160,7 @@ export default function Landing() {
         {menuOpen && <nav className="grid gap-1 border-t border-[#d9cbb9] px-5 py-3 md:hidden">
           {[["Como funciona", "#como-funciona"], ["Nosso porquê", "/nosso-porque"], ["Um gesto por dia", "#um-gesto"], ["Lista de espera", "#lista"]].map(([label, href]) => href.startsWith("/")
             ? <Link key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</Link>
-            : <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
+            : <a key={href} href={href} onClick={(e) => goToSection(e, href.slice(1), closeMenu)} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
         </nav>}
       </header>
 
@@ -230,13 +233,13 @@ export default function Landing() {
           </div>
         </section>
 
-        <section className="border-y border-[#d9cbb9] bg-[#efe4d3]">
+        <section id="como-funciona" className="border-y border-[#d9cbb9] bg-[#efe4d3]">
           <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
             <div className="max-w-lg">
               <p className="landing-kicker text-[#b05a3c]">SEM GRANDES PROMESSAS</p>
               <h2 className="serif mt-6 text-4xl leading-[.98] text-[#382319] sm:text-5xl">7 dias para reparar no que importa e 30 dias para transformar a relação.</h2>
               <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">O TuAmor existe para tirar o cuidado do campo da intenção e trazer para perto. Sem esperar uma crise. Sem precisar acertar tudo.</p>
-              <a href="#como-funciona" className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></a>
+              <a href="#casinha" onClick={(e) => goToSection(e, "casinha")} className="mt-8 inline-flex items-center gap-2 border-b border-[#b86a4b] pb-1 text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-how-it-works">Veja como a jornada funciona <ArrowRight className="h-4 w-4" /></a>
             </div>
             <div className="grid gap-0 border-t border-[#cdbba5] sm:grid-cols-3 sm:border-l">
               {[
@@ -252,7 +255,7 @@ export default function Landing() {
           </div>
         </section>
 
-        <div id="como-funciona" className="bg-[#f7f0e5] px-5 py-14 sm:px-10 sm:py-20">
+        <div id="casinha" className="bg-[#f7f0e5] px-5 py-14 sm:px-10 sm:py-20">
           <div className="mx-auto max-w-[1440px]">
             <ProgressDemo />
           </div>

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
 import { Logo } from "@/components/wordmark";
 import { setPageMetadata } from "@/lib/metadata";
+import { rememberSection, useScrolled } from "@/lib/section-nav";
 
 const assetUrl = (name: string) => `${import.meta.env.BASE_URL}${name}`;
 
@@ -27,6 +28,14 @@ const pull = "serif text-2xl leading-[1.15] sm:text-4xl";
 
 export default function NossoPorque() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [, navigate] = useLocation();
+  const scrolled = useScrolled();
+  const goHome = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    rememberSection(id);
+    navigate("/");
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -37,21 +46,21 @@ export default function NossoPorque() {
   }, []);
 
   const nav: Array<[string, string]> = [
-    ["Como funciona", `${import.meta.env.BASE_URL}#como-funciona`],
+    ["Como funciona", "#como-funciona"],
     ["Nosso porquê", "/nosso-porque"],
-    ["Um gesto por dia", `${import.meta.env.BASE_URL}#um-gesto`],
-    ["Lista de espera", `${import.meta.env.BASE_URL}#lista`],
+    ["Um gesto por dia", "#um-gesto"],
+    ["Lista de espera", "#lista"],
   ];
 
   return (
-    <div className="min-h-[100dvh] overflow-x-hidden bg-[#f7f0e5] text-[#382319]">
-      <header className="relative z-20 border-b border-[#d9cbb9]">
+    <div className="min-h-[100dvh] overflow-x-clip bg-[#f7f0e5] text-[#382319]">
+      <header id="site-header" className={`sticky top-0 z-40 border-b border-[#d9cbb9] bg-[#f7f0e5] transition-shadow duration-200 ${scrolled ? "shadow-[0_8px_24px_-16px_rgba(56,35,25,.35)]" : ""}`}>
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-10">
           <Link href="/" aria-label="TuAmor, início"><Logo size="md" /></Link>
           <nav className="hidden items-center gap-8 text-sm text-[#725d4c] md:flex">
             {nav.map(([label, href]) => href === "/nosso-porque"
               ? <Link key={href} href={href} className="font-semibold text-[#c6442e]" data-testid="link-nav-porque">{label}</Link>
-              : <a key={href} href={href} className="hover:text-[#c6442e]">{label}</a>)}
+              : <a key={href} href={`${import.meta.env.BASE_URL}${href}`} onClick={(e) => goHome(e, href.slice(1))} className="hover:text-[#c6442e]">{label}</a>)}
           </nav>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-[#d9cbb9] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen}>
             {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -61,7 +70,7 @@ export default function NossoPorque() {
           <nav className="grid gap-1 border-t border-[#d9cbb9] px-5 py-3 md:hidden">
             {nav.map(([label, href]) => href === "/nosso-porque"
               ? <Link key={href} href={href} onClick={() => setMenuOpen(false)} className="rounded-lg px-3 py-3 text-sm font-semibold text-[#b64d35]">{label}</Link>
-              : <a key={href} href={href} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
+              : <a key={href} href={`${import.meta.env.BASE_URL}${href}`} onClick={(e) => goHome(e, href.slice(1))} className="rounded-lg px-3 py-3 text-sm text-[#493629] hover:bg-[#eee2d2]">{label}</a>)}
           </nav>
         )}
       </header>
