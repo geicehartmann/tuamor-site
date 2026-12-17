@@ -3,7 +3,7 @@ import { Clock, User, Users, Wallet } from "lucide-react";
 const POINTS = [
   { Icon: User, title: "Só uma pessoa usa", text: "Você faz a sua parte. Seu par não precisa baixar nada." },
   { Icon: Clock, title: "5 minutos por dia", text: "Um gesto pequeno, que cabe na rotina real." },
-  { Icon: Wallet, title: "Cabe no bolso", text: "R$ 9,90 por mês, com 7 dias grátis para experimentar." },
+  { Icon: Wallet, title: "Cabe no bolso", text: "R$ 9,90 por mês ou R$ 99,00 por ano, com 7 dias grátis para experimentar." },
   { Icon: Users, title: "Para qualquer casal", text: "Em português, feito para a vida a dois no Brasil." },
 ];
 

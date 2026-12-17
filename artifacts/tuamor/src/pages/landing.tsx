@@ -13,6 +13,7 @@ import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
 import { AppPreview } from "@/components/app-preview";
 import { DifferenceStrip } from "@/components/difference-strip";
+import { PremiumPricing } from "@/components/premium-pricing";
 import { FAQ_PRICE, PLAN_FREE, PLAN_PREMIUM, PRICE_DISCLAIMER } from "@/lib/plans";
 import { goToSection, useInitialSectionScroll, useScrolled } from "@/lib/section-nav";
 
@@ -160,6 +161,9 @@ export default function Landing() {
               <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .27 }} className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
                 <a href="#lista" className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#a63f2b] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-landing-join">Quero acompanhar de perto <ArrowRight className="h-4 w-4" /></a>
                 <a href="#como-funciona" className="inline-flex h-12 items-center gap-2 text-sm font-semibold text-[#795f49] hover:text-[#c6442e]">Entender a ideia <ArrowDown className="h-4 w-4" /></a>
+              </motion.div>
+              <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .3 }} className="mt-4 flex flex-col sm:flex-row">
+                <Link href="/raio-x" className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-[#c9a98b] px-7 text-sm font-semibold text-[#a34c34] transition hover:bg-[#eee2d2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237] sm:w-auto" data-testid="link-landing-hero-raiox">Faça o Raio-X do casal em 1 minuto</Link>
               </motion.div>
               <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-xs text-[#806c59]">
                 <span className="flex items-center gap-2"><Check className="h-4 w-4 text-[#bd6845]" /> Sem nota, cobrança ou julgamento</span>
@@ -337,8 +341,7 @@ export default function Landing() {
                 <div className="relative flex w-full flex-col rounded-[2rem] border-2 border-[#d62e2b] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
                   <span className="absolute -top-3.5 right-6 rounded-full bg-[#d62e2b] px-4 py-1.5 text-[11px] font-semibold text-[#fff7eb] shadow-lg">{PLAN_PREMIUM.badge}</span>
                   <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a94f34]">{PLAN_PREMIUM.name}</p>
-                  <div className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b] sm:text-6xl" data-testid="text-price">{PLAN_PREMIUM.price}</span><span className="text-lg font-medium text-[#a94f34]">{PLAN_PREMIUM.period}</span></div>
-                  <p className="mt-2 text-sm text-[#9b8470]">{PLAN_PREMIUM.note}</p>
+                  <PremiumPricing />
                   <ul className="mt-8 flex-1 space-y-3 text-left text-sm text-[#604b3d]">
                     {PLAN_PREMIUM.items.map(text => <li key={text} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
                   </ul>

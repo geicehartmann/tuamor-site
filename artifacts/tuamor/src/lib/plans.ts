@@ -17,6 +17,12 @@ export const PLAN_PREMIUM = {
   price: "R$ 9,90",
   period: "/mês",
   note: "Menos de um café por semana.",
+  annual: {
+    price: "R$ 99,00",
+    period: "/ano",
+    note: "Equivale a R$ 8,25 por mês.",
+    badge: "Economize 17%",
+  },
   cta: "Quero meus 7 dias grátis",
   items: [
     "Raio-X do casal no primeiro dia e de novo a cada mês",
@@ -29,11 +35,11 @@ export const PLAN_PREMIUM = {
 };
 
 export const PRICE_DISCLAIMER =
-  "Experimente o Premium grátis por 7 dias. A partir do 8º dia, são R$ 9,90 por mês no cartão de crédito. Cancele antes disso e você não paga nada.";
+  "Experimente o Premium grátis por 7 dias, no plano mensal ou no anual. A partir do 8º dia, a cobrança é no cartão de crédito: R$ 9,90 por mês ou R$ 99,00 por ano. Cancele antes disso e você não paga nada.";
 
 /** Respostas de preço do FAQ, iguais nas duas páginas. */
 export const FAQ_PRICE: [string, string][] = [
-  ["Quanto vai custar?", "Tem o plano Gratuito e o Premium, de R$ 9,90 por mês. Você pode experimentar o Premium grátis por 7 dias. Menos de um café por semana."],
-  ["O que acontece depois dos 7 dias grátis?", "A partir do 8º dia, o Premium passa a custar R$ 9,90 por mês no cartão de crédito. Se não quiser continuar, é só cancelar antes e seguir no plano Gratuito, sem pagar nada."],
+  ["Quanto vai custar?", "Tem o plano Gratuito e o Premium. O Premium custa R$ 9,90 por mês ou R$ 99,00 por ano (equivale a R$ 8,25 por mês, uma economia de 17%). Nos dois você experimenta grátis por 7 dias."],
+  ["O que acontece depois dos 7 dias grátis?", "A partir do 8º dia, o Premium é cobrado no cartão de crédito: R$ 9,90 por mês no plano mensal ou R$ 99,00 por ano no plano anual. Se não quiser continuar, é só cancelar antes e seguir no plano Gratuito, sem pagar nada."],
   ["Posso cancelar quando quiser?", "Sim. Você cancela quando quiser, direto no app, e continua no plano Gratuito."],
 ];
