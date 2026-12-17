@@ -2,7 +2,7 @@ const KEY = "tuamor:ref";
 
 export const REFERRAL_FAQ: [string, string] = [
   "Como funciona a indicação?",
-  "Quando você entra na lista, ganha um link só seu. A cada 3 amigos que entrarem na lista por esse link, você ganha 1 mês de Premium grátis no lançamento, até 3 meses por ano. Depois disso, as indicações continuam contando, mas não dão mais meses. Quem entra pelo seu link ganha 14 dias de Premium grátis em vez de 7. Cada e-mail conta uma vez só, e não vale indicar a si mesmo.",
+  "Quando você entra na lista, ganha um link só seu. A cada 3 pessoas que entrarem na lista pelo seu link, você ganha 1 mês de Premium grátis no lançamento, até 3 meses por pessoa. Depois disso, as indicações continuam contando, mas não dão mais meses. Quem entrou pelo seu link ganha 14 dias de Premium grátis em vez de 7. Cada e-mail conta uma vez só, e não vale indicar a si mesmo.",
 ];
 
 /** Lê ?ref=CODIGO da URL e guarda na sessão, para o código não se perder ao navegar. */

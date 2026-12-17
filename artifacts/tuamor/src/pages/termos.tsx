@@ -27,8 +27,8 @@ export default function Termos() {
       <section>
         <h2>Programa de indicação (Vizinhança)</h2>
         <ul>
-          <li>Cada pessoa da lista recebe um link próprio para chamar amigos.</li>
-          <li>A cada 3 amigos que entrarem na lista pelo seu link, você ganha 1 mês de Premium grátis no lançamento, até 3 meses por pessoa.</li>
+          <li>Cada pessoa da lista recebe um link próprio para chamar pessoas.</li>
+          <li>A cada 3 pessoas que entrarem na lista pelo seu link, você ganha 1 mês de Premium grátis no lançamento, até 3 meses por pessoa.</li>
           <li>Quem entrou pelo seu link ganha 14 dias de Premium grátis no lançamento, em vez de 7.</li>
           <li>Cada e-mail conta uma vez só, e não vale indicar a si mesmo.</li>
           <li>Podemos recusar indicações feitas de forma abusiva ou com dados falsos.</li>

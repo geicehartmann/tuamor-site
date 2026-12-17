@@ -5,14 +5,27 @@ import { neighborhoodUrl, readyHouses, referralLink, referralMessage } from "@/l
 
 const house = (n: number) => `${import.meta.env.BASE_URL}assets/game/casinha-dia-${n}.png`;
 
-/** Casinha vazia: mesmo formato (telhado + corpo + porta), só contorno pontilhado e sem preenchimento. */
+/** Ninho de João-de-barro: cúpula de barro mais larga na base, entrada em arco na lateral, apoiado num galho. */
+function Branch({ dashed, dark }: { dashed: boolean; dark: boolean }) {
+  const color = dashed ? (dark ? "#e1d2c2" : "#6d5949") : "#7a4e32";
+  return (
+    <svg viewBox="0 0 411 40" className="-mt-1 h-3 w-full" fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeDasharray={dashed ? "3 20" : undefined} aria-hidden="true">
+      <path d="M12 20 C110 8 300 32 399 16" />
+      <path d="M300 24 L346 38" />
+    </svg>
+  );
+}
+
+/** Ninho vazio ("a construir"): o mesmo contorno do ninho, pontilhado e sem preenchimento. */
 function EmptyHouse({ size, dark }: { size: string; dark: boolean }) {
   return (
-    <svg viewBox="0 0 411 393" className={`${size} w-auto ${dark ? "text-[#e1d2c2]/75" : "text-[#6d5949]"}`} fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 20" aria-hidden="true" data-testid="house-empty">
-      <path d="M52 190 L205 62 L359 190" />
-      <path d="M86 168 V338 H324 V168" />
-      <path d="M170 338 V262 a35 35 0 0 1 70 0 V338" />
-    </svg>
+    <div className="flex flex-col items-center" data-testid="house-empty">
+      <svg viewBox="0 0 411 393" className={`${size} w-auto ${dark ? "text-[#e1d2c2]/80" : "text-[#6d5949]"}`} fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 20" aria-hidden="true">
+        <path d="M58 335 C30 120 135 46 212 46 C300 46 392 120 368 335" />
+        <path d="M104 322 V240 C104 150 218 150 218 240 V322" />
+      </svg>
+      <Branch dashed dark={dark} />
+    </div>
   );
 }
 
@@ -22,7 +35,10 @@ export function Houses({ ready, dark = false, size = "h-20" }: { ready: number; 
       {[0, 1, 2].map((i) => (
         <div key={i} className={`grid place-items-end rounded-2xl px-2 pb-2 pt-3 transition-all duration-500 ${dark ? "bg-white/5" : "bg-[#f0dfc6]"}`}>
           {i < ready ? (
-            <img src={house(7)} alt="" className={`${size} w-auto`} draggable={false} data-testid="house-ready" />
+            <div className="flex flex-col items-center" data-testid="house-ready">
+              <img src={house(7)} alt="" className={`${size} w-auto`} draggable={false} />
+              <Branch dashed={false} dark={dark} />
+            </div>
           ) : (
             <EmptyHouse size={size} dark={dark} />
           )}
@@ -63,7 +79,7 @@ export function Neighborhood({ code, dark = false, showLink = false }: { code: s
         <>
           <div className="mt-4"><Houses ready={ready} dark={dark} /></div>
           <p className="serif mt-3 text-center text-3xl" data-testid="text-neighborhood-progress">{ready} de 3</p>
-          <p className={`mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed ${muted}`}>A cada 3 casinhas novas perto da sua, você ganha 1 mês de Premium. Até 3 meses por ano.</p>
+          <p className={`mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed ${muted}`}>A cada 3 pessoas que entrarem na lista pelo seu link, você ganha 1 mês de Premium grátis. Até 3 meses por pessoa.</p>
           <p className={`mt-4 text-center text-sm font-semibold ${dark ? "text-[#fff8ed]" : "text-[#382319]"}`} data-testid="text-months-earned">Meses ganhos: {d?.monthsEarned ?? 0} de 3</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <a href={`https://wa.me/?text=${encodeURIComponent(referralMessage(link))}`} target="_blank" rel="noopener noreferrer" className={`${btnBase} bg-[#25a244] text-white hover:bg-[#1e8a39]`} data-testid="link-neighborhood-whatsapp"><MessageCircle className="h-4 w-4" aria-hidden="true" /> Chamar pelo WhatsApp</a>
