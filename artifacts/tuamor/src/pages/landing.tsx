@@ -225,6 +225,7 @@ export default function Landing() {
                 <span className="mono text-xs text-[#b16a49]">{number} / 03</span>
                 <h3 className="mt-7 text-2xl font-semibold tracking-[-.04em]">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#735e4c]">{text}</p>
+                {number === "01" && <Link href="/raio-x" className="mt-4 inline-flex min-h-11 items-center gap-2 border-b border-[#b86a4b] text-sm font-semibold text-[#a34c34] transition hover:gap-3" data-testid="link-landing-raiox">Fazer meu Raio-X agora <ArrowRight className="h-4 w-4" /></Link>}
               </article>)}
             </div>
           </div>

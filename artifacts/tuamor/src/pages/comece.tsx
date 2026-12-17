@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "wouter";
 import { ArrowRight, Check, Clock3, Clock, Heart, Pause, Play, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
@@ -173,7 +174,11 @@ export default function Comece() {
               5 minutos por dia, só você precisa fazer, sem o parceiro precisar baixar nada.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6, delay: .25 }} className="mt-9 flex flex-col items-center gap-3">
-              <a href="#lista" onClick={goToForm} className={CTA_PRIMARY} data-testid="button-comece-hero">Entrar na lista de espera <ArrowRight className="h-4 w-4" /></a>
+<div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+                              <a href="#lista" onClick={goToForm} className={CTA_PRIMARY} data-testid="button-comece-hero">Entrar na lista de espera <ArrowRight className="h-4 w-4" /></a>
+                <Link href="/raio-x" className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-[#c9a98b] px-7 text-sm font-semibold text-[#a34c34] transition hover:bg-[#eee2d2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237]" data-testid="button-comece-raiox">Fazer o Raio-X grátis</Link>
+              </div>
+              
               <p className="text-xs text-[#806c59]">7 dias de Premium grátis.</p>
             </motion.div>
           </div>
