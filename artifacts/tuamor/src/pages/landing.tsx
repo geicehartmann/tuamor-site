@@ -387,7 +387,6 @@ export default function Landing() {
           <div className="flex items-center gap-4"><a href="#topo" aria-label="Voltar ao início"><Logo size="sm" /></a><span className="text-xs text-[#806c59]">Cuidado em pequenos gestos.</span></div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#806c59]">
             <a href="#lista" className="hover:text-[#a94f34]">Lista de espera</a>
-            <Link href="/demanda" className="hover:text-[#a94f34]" data-testid="link-landing-demanda">Fundadores</Link>
           </div>
         </div>
       </footer>

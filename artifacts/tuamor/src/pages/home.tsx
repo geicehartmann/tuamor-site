@@ -345,7 +345,6 @@ export default function Home() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-[#806c59]">
             <a href="#metodo" className="hover:text-[#a94f34]">Como funciona</a>
             <a href="#duvidas" className="hover:text-[#a94f34]">Dúvidas</a>
-            <Link href="/demanda" className="hover:text-[#a94f34]" data-testid="link-demanda">Fundadores</Link>
           </div>
           <p className="max-w-3xl text-[11px] leading-relaxed text-[#806c59] md:col-span-2">TuAmor não substitui terapia. Em situação de violência, ligue <strong className="text-[#493629]">180</strong> — gratuito e sigiloso.</p>
         </div>

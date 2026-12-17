@@ -2,6 +2,7 @@ import { Router, type IRouter } from "express";
 import { desc, eq, gte, sql } from "drizzle-orm";
 import { db, leadsTable } from "@workspace/db";
 import { CreateLeadBody } from "@workspace/api-zod";
+import { requireAdmin } from "../middlewares/require-admin";
 
 const router: IRouter = Router();
 
@@ -18,7 +19,7 @@ function serializeLead(row: typeof leadsTable.$inferSelect) {
   };
 }
 
-router.get("/leads", async (req, res) => {
+router.get("/leads", requireAdmin, async (req, res) => {
   try {
     const rows = await db
       .select()
@@ -33,7 +34,7 @@ router.get("/leads", async (req, res) => {
   }
 });
 
-router.get("/leads/stats", async (req, res) => {
+router.get("/leads/stats", requireAdmin, async (req, res) => {
   try {
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
 

@@ -1,9 +1,10 @@
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ArrowLeft, RotateCw } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { useGetLeadStats, getGetLeadStatsQueryKey, useListLeads, getListLeadsQueryKey } from "@workspace/api-client-react";
+import { setAuthTokenGetter, useGetLeadStats, getGetLeadStatsQueryKey, useListLeads, getListLeadsQueryKey } from "@workspace/api-client-react";
 import { PILLARS } from "@/lib/brand";
 import { Logo } from "@/components/wordmark";
 
@@ -24,10 +25,83 @@ function Err({ onRetry }: { onRetry: () => void }) {
   );
 }
 
+const SESSION_KEY = "tuamor:admin-password";
+const getStoredPassword = () => sessionStorage.getItem(SESSION_KEY);
+setAuthTokenGetter(getStoredPassword);
+
+function useNoIndex() {
+  useEffect(() => {
+    const existing = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const meta = existing ?? document.createElement("meta");
+    const previous = existing?.content ?? null;
+    meta.name = "robots";
+    meta.content = "noindex, nofollow";
+    if (!existing) document.head.appendChild(meta);
+    const previousTitle = document.title;
+    document.title = "Acesso dos fundadores | TuAmor";
+    return () => {
+      if (existing && previous !== null) existing.content = previous;
+      else meta.remove();
+      document.title = previousTitle;
+    };
+  }, []);
+}
+
+function AccessGate({ onEnter }: { onEnter: () => void }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!password) return setError("Digite a senha.");
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}api/leads/stats`.replace("//", "/"), {
+        headers: { Authorization: `Bearer ${password}` },
+      });
+      if (res.ok) {
+        sessionStorage.setItem(SESSION_KEY, password);
+        onEnter();
+      } else if (res.status === 429) {
+        setError("Muitas tentativas. Tente de novo mais tarde.");
+      } else {
+        setError("Senha incorreta.");
+      }
+    } catch {
+      setError("Não foi possível verificar agora. Tente de novo.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="grain grid min-h-[100dvh] place-items-center bg-background px-5">
+      <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center" data-testid="form-admin-access">
+        <div className="flex justify-center"><Logo size="md" /></div>
+        <label htmlFor="admin-password" className="mt-8 block text-left text-sm font-medium">Senha dos fundadores</label>
+        <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-border bg-background px-4 text-[15px] outline-none focus:border-[#332017]" data-testid="input-admin-password" />
+        {error && <p role="alert" className="mt-3 text-left text-sm text-[#b8432b]" data-testid="text-admin-error">{error}</p>}
+        <button type="submit" disabled={busy} className="mt-5 h-12 w-full rounded-xl bg-[#332017] text-sm font-semibold text-[#FBF6EE] disabled:opacity-60" data-testid="button-admin-enter">{busy ? "Entrando..." : "Entrar"}</button>
+      </form>
+    </div>
+  );
+}
+
 export default function Demanda() {
+  useNoIndex();
+  const [authed, setAuthed] = useState(() => !!getStoredPassword());
+  if (!authed) return <AccessGate onEnter={() => setAuthed(true)} />;
+  return <DemandaPanel onLogout={() => { sessionStorage.removeItem(SESSION_KEY); setAuthed(false); }} />;
+}
+
+function DemandaPanel({ onLogout }: { onLogout: () => void }) {
   const stats = useGetLeadStats({ query: { queryKey: getGetLeadStatsQueryKey() } });
   const leads = useListLeads({ query: { queryKey: getListLeadsQueryKey() } });
   const s = stats.data;
+  const unauthorized = [stats.error, leads.error].some((e) => (e as { status?: number } | null)?.status === 401);
+  useEffect(() => { if (unauthorized) onLogout(); }, [unauthorized]);
   const maxStage = Math.max(1, ...(s?.byStage.map((b) => b.count) ?? [1]));
 
   const kpis = s
@@ -46,9 +120,12 @@ export default function Demanda() {
             <Logo size="sm" />
             <span className="mono text-xs text-muted-foreground uppercase tracking-widest">/ demanda</span>
           </div>
-          <Link href="/" className="text-sm inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground" data-testid="link-home">
-            <ArrowLeft className="w-4 h-4" /> Ver site
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link href="/" className="text-sm inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground" data-testid="link-home">
+              <ArrowLeft className="w-4 h-4" /> Ver site
+            </Link>
+            <button type="button" onClick={onLogout} className="text-sm text-muted-foreground hover:text-foreground" data-testid="button-admin-logout">Sair</button>
+          </div>
         </div>
       </header>
 
