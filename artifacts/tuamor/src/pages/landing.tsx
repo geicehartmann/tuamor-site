@@ -8,6 +8,8 @@ import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
+import { DifferenceStrip } from "@/components/difference-strip";
+import { FAQ_PRICE, PLAN_FREE, PLAN_PREMIUM, PRICE_DISCLAIMER } from "@/lib/plans";
 import { goToSection, useInitialSectionScroll, useScrolled } from "@/lib/section-nav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -71,39 +73,10 @@ const PILLAR_MEANINGS: Record<string, string> = {
   R: "Recomeço é abrir espaço para novas conversas e tentativas, com calma.",
 };
 
-const PLAN_FREE = {
-  name: "Gratuito",
-  price: "R$ 0",
-  cta: "Entrar na lista de espera",
-  items: [
-    "Raio-X do casal no primeiro dia",
-    "1 gesto a cada 3 dias",
-    "A casinha do João-de-barro cresce devagar",
-    "Mandar gestos para o seu amor pelo WhatsApp",
-  ],
-};
-const PLAN_PREMIUM = {
-  name: "Premium",
-  badge: "7 dias grátis",
-  price: "R$ 9,90",
-  cta: "Quero meus 7 dias grátis",
-  items: [
-    "Raio-X do casal no primeiro dia e de novo a cada mês, para comparar o antes e o depois",
-    "1 gesto novo todo dia, nas 6 dimensões T-U-A-M-O-R",
-    "Trocar o gesto do dia por outra sugestão",
-    "A casinha cresce todo dia até virar Lar",
-    "Jornada de 30 dias com as fases Faísca, Chama, Fogueira, Lareira e Lar",
-    "Mandar gestos para o seu amor pelo WhatsApp",
-    "Só uma pessoa do casal assina",
-  ],
-};
-const PRICE_DISCLAIMER = "Experimente o Premium grátis por 7 dias. A partir do 8º dia, são R$ 9,90 por mês no cartão de crédito. Cancele antes disso e você não paga nada.";
 const FAQ_ITEMS: [string, string][] = [
   ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
   ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
-  ["Quanto vai custar?", "Tem o plano Gratuito e o Premium, de R$ 9,90 por mês. Você pode experimentar o Premium grátis por 7 dias. Menos de um café por semana."],
-  ["O que acontece depois dos 7 dias grátis?", "A partir do 8º dia, o Premium passa a custar R$ 9,90 por mês no cartão de crédito. Se não quiser continuar, é só cancelar antes e seguir no plano Gratuito, sem pagar nada."],
-  ["Posso cancelar quando quiser?", "Sim. Você cancela quando quiser, direto no app, e continua no plano Gratuito."],
+  ...FAQ_PRICE,
   ["Serve para qualquer casal?", "Sim. O TuAmor é para qualquer casal, de qualquer formato, namorando ou casados há anos."],
   ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
 ];
@@ -228,6 +201,7 @@ export default function Landing() {
             <p className="landing-kicker mt-4 text-[#b05a3c]">POR QUE O TUAMOR EXISTE</p>
             <h2 className="serif mt-5 text-3xl leading-[1.05] text-[#382319] sm:text-5xl">O amor não acaba de uma vez. Ele esfria aos poucos.</h2>
             <p className="mt-6 text-base leading-relaxed text-[#6d5949] sm:text-lg">Em 2024, o Brasil teve mais de <strong className="font-bold text-[#c1472f]">428 mil</strong> divórcios. E muitos casais que continuam juntos já vivem uma solidão a dois.</p>
+            <p className="mt-2 text-xs text-[#806c59]">Fonte: IBGE, Estatísticas do Registro Civil 2024</p>
             <p className="mt-4 text-base leading-relaxed text-[#6d5949] sm:text-lg">A gente acredita que relações profundas se constroem com pequenos gestos, todos os dias. Como o João-de-barro, de barrinho em barrinho.</p>
             <Link href="/nosso-porque" className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a63f2b] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-landing-porque">Leia nosso porquê completo <ArrowRight className="h-4 w-4" /></Link>
           </div>
@@ -330,6 +304,8 @@ export default function Landing() {
           </div>
         </section>
 
+        <DifferenceStrip />
+
         <section id="preco" className="relative overflow-hidden border-y border-[#e7d3bf] bg-[#eee0cd] py-24 sm:py-32">
           <div className="absolute inset-x-0 top-0 flex h-1.5">{PILLARS.map(p => <span key={p.l} className="flex-1" style={{ background: p.color }} />)}</div>
           <div className="mx-auto max-w-5xl px-5 lg:px-10">
@@ -351,8 +327,8 @@ export default function Landing() {
                 <div className="relative flex w-full flex-col rounded-[2rem] border-2 border-[#d62e2b] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
                   <span className="absolute -top-3.5 right-6 rounded-full bg-[#d62e2b] px-4 py-1.5 text-[11px] font-semibold text-[#fff7eb] shadow-lg">{PLAN_PREMIUM.badge}</span>
                   <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a94f34]">{PLAN_PREMIUM.name}</p>
-                  <div className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b] sm:text-6xl" data-testid="text-price">{PLAN_PREMIUM.price}</span><span className="text-lg font-medium text-[#a94f34]">/mês</span></div>
-                  <p className="mt-2 text-sm text-[#9b8470]">Menos de um café por semana.</p>
+                  <div className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b] sm:text-6xl" data-testid="text-price">{PLAN_PREMIUM.price}</span><span className="text-lg font-medium text-[#a94f34]">{PLAN_PREMIUM.period}</span></div>
+                  <p className="mt-2 text-sm text-[#9b8470]">{PLAN_PREMIUM.note}</p>
                   <ul className="mt-8 flex-1 space-y-3 text-left text-sm text-[#604b3d]">
                     {PLAN_PREMIUM.items.map(text => <li key={text} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
                   </ul>

@@ -5,47 +5,17 @@ import { SiApple, SiGoogleplay } from "react-icons/si";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
+import { DifferenceStrip } from "@/components/difference-strip";
+import { FAQ_PRICE, PLAN_FREE, PLAN_PREMIUM, PRICE_DISCLAIMER } from "@/lib/plans";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
 
 /* ---------- Conteúdo editável ---------- */
 
-const PLANS = {
-  free: {
-    name: "Gratuito",
-    price: "R$ 0",
-    note: "Para conhecer o TuAmor",
-    items: [
-      "Raio-X da relação",
-      "Micro-ações nos 3 primeiros dias de cada semana",
-      "A casinha pausa no 3º dia",
-    ],
-  },
-  premium: {
-    name: "Premium",
-    badge: "7 dias grátis",
-    price: "R$ 9,90",
-    period: "/mês",
-    note: "Menos de um café por semana",
-    items: [
-      "Os 7 dias da semana, sem pausa",
-      "Casinha completa com a chama acesa",
-      "Termômetro de domingo e comparativo de 30 dias",
-      "Todas as dimensões do TuAmor",
-      "Pix ou cartão. Cancele quando quiser.",
-    ],
-    cta: "Começar meus 7 dias grátis",
-  },
-  disclaimer:
-    "Os 7 primeiros dias são Premium e grátis. A partir do 8º dia, você escolhe: assina por R$ 9,90/mês ou continua no plano Gratuito, com funções limitadas.",
-};
-
 const FAQ: [string, string][] = [
   ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
   ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
-  ["Quanto vai custar?", "Você começa com 7 dias de Premium grátis. Depois, escolhe entre o Premium por R$ 9,90 por mês (menos de um café por semana) ou o plano Gratuito, com funções limitadas: Raio-X da relação e micro-ações nos 3 primeiros dias de cada semana."],
-  ["O que acontece depois dos 7 dias grátis?", "Você escolhe: assina o Premium por R$ 9,90/mês ou continua no Gratuito, com funções limitadas."],
-  ["Posso cancelar quando quiser?", "Sim, em poucos toques, sem multa."],
+  ...FAQ_PRICE,
   ["E se meu par não quiser participar?", "Ele não precisa. O TuAmor foi feito para uma pessoa só começar, e a mudança aparece na relação."],
   ["Quanto tempo leva por dia?", "Cerca de 5 minutos."],
   ["É só para casais héteros?", "Não, o TuAmor é para qualquer casal."],
@@ -379,6 +349,8 @@ export default function Comece() {
           </div>
         </section>
 
+        <DifferenceStrip tone="sand" />
+
         {/* 9. OFERTA */}
         <section id="oferta" className="relative overflow-hidden bg-[#f7f0e5] py-20 sm:py-28">
           <div className="absolute inset-x-0 top-0 flex h-1.5">{PILLARS.map((p) => <span key={p.l} className="flex-1" style={{ background: p.color }} />)}</div>
@@ -390,28 +362,27 @@ export default function Comece() {
             <div className="mt-12 grid gap-6 md:grid-cols-2 md:items-stretch">
               <Reveal className="flex rounded-[2rem] border border-[#d9cbb9] bg-[#fbf5eb] p-8 sm:p-10">
                 <div className="flex w-full flex-col">
-                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#876d55]">{PLANS.free.name}</p>
-                  <p className="mt-4 text-5xl font-semibold tracking-[-.05em] text-[#382319]">{PLANS.free.price}</p>
-                  <p className="mt-2 text-sm text-[#806c59]">{PLANS.free.note}</p>
+                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#876d55]">{PLAN_FREE.name}</p>
+                  <p className="mt-4 text-5xl font-semibold tracking-[-.05em] text-[#382319]">{PLAN_FREE.price}</p>
                   <ul className="mt-8 space-y-3 text-sm text-[#604b3d]">
-                    {PLANS.free.items.map((t) => <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d9cbb9] text-[#5a4434]"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>)}
+                    {PLAN_FREE.items.map((t) => <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d9cbb9] text-[#5a4434]"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>)}
                   </ul>
                 </div>
               </Reveal>
               <Reveal delay={.1} className="relative flex rounded-[2rem] border-2 border-[#d62e2b] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.5)] sm:p-10">
-                <span className="absolute -top-3.5 right-6 rounded-full bg-[#d62e2b] px-4 py-1.5 text-[11px] font-semibold text-[#fff7eb] shadow-lg">{PLANS.premium.badge}</span>
+                <span className="absolute -top-3.5 right-6 rounded-full bg-[#d62e2b] px-4 py-1.5 text-[11px] font-semibold text-[#fff7eb] shadow-lg">{PLAN_PREMIUM.badge}</span>
                 <div className="flex w-full flex-col">
-                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a94f34]">{PLANS.premium.name}</p>
-                  <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b]">{PLANS.premium.price}</span><span className="text-lg font-medium text-[#a94f34]">{PLANS.premium.period}</span></p>
-                  <p className="mt-2 text-sm text-[#9b8470]">{PLANS.premium.note}</p>
+                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a94f34]">{PLAN_PREMIUM.name}</p>
+                  <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b]">{PLAN_PREMIUM.price}</span><span className="text-lg font-medium text-[#a94f34]">{PLAN_PREMIUM.period}</span></p>
+                  <p className="mt-2 text-sm text-[#9b8470]">{PLAN_PREMIUM.note}</p>
                   <ul className="mt-8 space-y-3 text-sm text-[#604b3d]">
-                    {PLANS.premium.items.map((t) => <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>)}
+                    {PLAN_PREMIUM.items.map((t) => <li key={t} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{t}</li>)}
                   </ul>
-                  <a href="#lista" onClick={goToForm} className="mt-9 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237]" data-testid="button-comece-premium">{PLANS.premium.cta} <ArrowRight className="h-4 w-4" /></a>
+                  <a href="#lista" onClick={goToForm} className="mt-9 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c75237]" data-testid="button-comece-premium">{"Começar meus 7 dias grátis"} <ArrowRight className="h-4 w-4" /></a>
                 </div>
               </Reveal>
             </div>
-            <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#6d5949]">{PLANS.disclaimer}</p>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#6d5949]">{PRICE_DISCLAIMER}</p>
           </div>
         </section>
 

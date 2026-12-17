@@ -119,7 +119,7 @@ function stageCopy(day: number) {
 }
 
 export default function ProgressDemo() {
-  const [day, setDay] = useState(0);
+  const [day, setDay] = useState(1);
   const [isAnimating, setIsAnimating] = useState(false);
   const [hasDeposited, setHasDeposited] = useState(false);
   const [flightKey, setFlightKey] = useState(0);
@@ -410,7 +410,7 @@ export default function ProgressDemo() {
   };
 
   const resetDemo = () => {
-    setDay(0);
+    setDay(1);
     setIsAnimating(false);
     setHasDeposited(false);
     setSkipBird(false);
@@ -493,7 +493,6 @@ export default function ProgressDemo() {
         @media(prefers-reduced-motion:reduce){.td-demo *,.td-demo *:before,.td-demo *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.td-demo .td-nest-image{animation-name:td-nest-fade!important;animation-duration:.48s!important}}
       `}</style>
       <header className="td-head">
-        <span className="td-preview-label">Prévia interativa · demonstração local</span>
         <p className="td-kicker" style={{ marginTop: "1.25rem" }}>Um gesto de cada vez</p>
         <h2 id="td-heading" className="td-heading">O cuidado também cria raízes.</h2>
          <p className="td-intro">A cada tarefa concluída, o João-de-Barro leva uma porção de barro e a casa cresce um pouco. No dia 7, ela fica completa, com a chama acesa.</p>
@@ -537,7 +536,7 @@ export default function ProgressDemo() {
                 <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m4 10 4 4 8-8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             )}
-             {day > 0 && !complete && !isAnimating && <button className="td-reset" type="button" onClick={resetDemo} data-testid="button-reset-demo">Zerar prévia</button>}
+             {day > 1 && !complete && !isAnimating && <button className="td-reset" type="button" onClick={resetDemo} data-testid="button-reset-demo">Zerar prévia</button>}
           </div>
           <p className="td-footnote">Esta é apenas uma demonstração neste navegador. O progresso não é salvo. Cuidar é uma prática, não uma garantia de resultado.</p>
         </div>
