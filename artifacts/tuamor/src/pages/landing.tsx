@@ -70,6 +70,43 @@ const PILLAR_MEANINGS: Record<string, string> = {
   R: "Recomeço é abrir espaço para novas conversas e tentativas, com calma.",
 };
 
+const PLAN_FREE = {
+  name: "Gratuito",
+  price: "R$ 0",
+  cta: "Entrar na lista de espera",
+  items: [
+    "Raio-X do casal no primeiro dia",
+    "1 gesto a cada 3 dias",
+    "A casinha do João-de-barro cresce devagar",
+    "Mandar gestos para o seu amor pelo WhatsApp",
+  ],
+};
+const PLAN_PREMIUM = {
+  name: "Premium",
+  badge: "7 dias grátis",
+  price: "R$ 9,90",
+  cta: "Quero meus 7 dias grátis",
+  items: [
+    "Raio-X do casal no primeiro dia e de novo a cada mês, para comparar o antes e o depois",
+    "1 gesto novo todo dia, nas 6 dimensões T-U-A-M-O-R",
+    "Trocar o gesto do dia por outra sugestão",
+    "A casinha cresce todo dia até virar Lar",
+    "Jornada de 30 dias com as fases Faísca, Chama, Fogueira, Lareira e Lar",
+    "Mandar gestos para o seu amor pelo WhatsApp",
+    "Só uma pessoa do casal assina",
+  ],
+};
+const PRICE_DISCLAIMER = "Experimente o Premium grátis por 7 dias. A partir do 8º dia, são R$ 9,90 por mês no cartão de crédito. Cancele antes disso e você não paga nada.";
+const FAQ_ITEMS: [string, string][] = [
+  ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
+  ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
+  ["Quanto vai custar?", "Tem o plano Gratuito e o Premium, de R$ 9,90 por mês. Você pode experimentar o Premium grátis por 7 dias. Menos de um café por semana."],
+  ["O que acontece depois dos 7 dias grátis?", "A partir do 8º dia, o Premium passa a custar R$ 9,90 por mês no cartão de crédito. Se não quiser continuar, é só cancelar antes e seguir no plano Gratuito, sem pagar nada."],
+  ["Posso cancelar quando quiser?", "Sim. Você cancela quando quiser, direto no app, e continua no plano Gratuito."],
+  ["Serve para qualquer casal?", "Sim. O TuAmor é para qualquer casal, de qualquer formato, namorando ou casados há anos."],
+  ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
+];
+
 export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -292,18 +329,35 @@ export default function Landing() {
 
         <section id="preco" className="relative overflow-hidden border-y border-[#e7d3bf] bg-[#eee0cd] py-24 sm:py-32">
           <div className="absolute inset-x-0 top-0 flex h-1.5">{PILLARS.map(p => <span key={p.l} className="flex-1" style={{ background: p.color }} />)}</div>
-          <div className="mx-auto max-w-3xl px-5 text-center lg:px-10">
-            <Reveal>
+          <div className="mx-auto max-w-5xl px-5 lg:px-10">
+            <Reveal className="text-center">
               <h2 className="mx-auto max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-.05em] text-[#382319] sm:text-5xl">Cuidado que cabe na rotina. E no bolso.</h2>
             </Reveal>
-            <Reveal delay={.1} className="relative mx-auto mt-12 max-w-md rounded-[2rem] border border-[#e0b999] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
-              <div className="flex items-baseline justify-center gap-2"><span className="text-6xl font-semibold tracking-[-.06em] text-[#b8432b] sm:text-7xl" data-testid="text-price">R$ 9,90</span><span className="text-lg font-medium text-[#a94f34]">/mês</span></div>
-              <p className="mt-3 text-sm text-[#9b8470]">Menos de um café por semana.</p>
-              <ul className="mx-auto mt-8 w-fit space-y-3 text-left text-sm text-[#604b3d]">
-                {["Comece grátis: Raio-X e primeira semana", "Pix ou cartão", "Cancele quando quiser"].map(text => <li key={text} className="flex items-center gap-3"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
-              </ul>
-              <a href="#lista" className="mt-9 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b]" data-testid="link-price-waitlist">Entrar na lista de espera <ArrowRight className="h-4 w-4" /></a>
-            </Reveal>
+            <div className="mt-12 grid gap-6 md:grid-cols-2 md:items-stretch">
+              <Reveal className="flex">
+                <div className="flex w-full flex-col rounded-[2rem] border border-[#d9cbb9] bg-[#fbf5eb] p-8 sm:p-10">
+                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#876d55]">{PLAN_FREE.name}</p>
+                  <p className="mt-4 text-5xl font-semibold tracking-[-.05em] text-[#382319]" data-testid="text-price-free">{PLAN_FREE.price}</p>
+                  <ul className="mt-8 flex-1 space-y-3 text-left text-sm text-[#604b3d]">
+                    {PLAN_FREE.items.map(text => <li key={text} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d9cbb9] text-[#5a4434]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
+                  </ul>
+                  <a href="#lista" className="mt-9 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-[#c9a98b] px-6 text-sm font-semibold text-[#a34c34] transition hover:bg-[#eee2d2]" data-testid="link-price-free-waitlist">{PLAN_FREE.cta} <ArrowRight className="h-4 w-4" /></a>
+                </div>
+              </Reveal>
+              <Reveal delay={.1} className="flex">
+                <div className="relative flex w-full flex-col rounded-[2rem] border-2 border-[#d62e2b] bg-gradient-to-b from-[#fff6e8] to-[#fbe7d0] p-8 shadow-[0_30px_70px_-30px_rgba(169,79,52,.45)] sm:p-10">
+                  <span className="absolute -top-3.5 right-6 rounded-full bg-[#d62e2b] px-4 py-1.5 text-[11px] font-semibold text-[#fff7eb] shadow-lg">{PLAN_PREMIUM.badge}</span>
+                  <p className="mono text-[10px] uppercase tracking-[.18em] text-[#a94f34]">{PLAN_PREMIUM.name}</p>
+                  <div className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-[-.05em] text-[#b8432b] sm:text-6xl" data-testid="text-price">{PLAN_PREMIUM.price}</span><span className="text-lg font-medium text-[#a94f34]">/mês</span></div>
+                  <p className="mt-2 text-sm text-[#9b8470]">Menos de um café por semana.</p>
+                  <ul className="mt-8 flex-1 space-y-3 text-left text-sm text-[#604b3d]">
+                    {PLAN_PREMIUM.items.map(text => <li key={text} className="flex items-start gap-3"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#d45534] text-[#fff7eb]"><Check className="h-3 w-3" strokeWidth={3} /></span>{text}</li>)}
+                  </ul>
+                  <a href="#lista" className="mt-9 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#d45534] px-6 text-sm font-semibold text-[#fff7eb] transition hover:bg-[#b8432b]" data-testid="link-price-waitlist">{PLAN_PREMIUM.cta} <ArrowRight className="h-4 w-4" /></a>
+                </div>
+              </Reveal>
+            </div>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#6d5949]" data-testid="text-price-disclaimer">{PRICE_DISCLAIMER}</p>
           </div>
         </section>
 
@@ -315,12 +369,7 @@ export default function Landing() {
               <p className="mt-4 max-w-sm leading-relaxed text-[#6b5849]">O TuAmor está em preparação. Veja o que já dá para contar.</p>
             </Reveal>
             <div className="divide-y divide-[#dfd2c1]">
-              {[
-                ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
-                ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
-                ["Quanto vai custar?", "A comunicação atual prevê R$ 9,90 por mês, com Raio-X e primeira semana para começar grátis. Menos de um café por semana."],
-                ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
-              ].map(([question, answer]) => <details key={question} className="faq-item group py-5">
+              {FAQ_ITEMS.map(([question, answer]) => <details key={question} className="faq-item group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-lg font-semibold text-[#382319] [&::-webkit-details-marker]:hidden" data-testid={`faq-${question.slice(0, 8).replaceAll(" ", "-")}`}>
                   {question}<span className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d7c6b2] text-[#a94f34]"><span className="text-xl font-normal leading-none">+</span></span>
                 </summary>
