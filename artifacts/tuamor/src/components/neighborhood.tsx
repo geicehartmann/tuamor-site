@@ -5,12 +5,27 @@ import { neighborhoodUrl, readyHouses, referralLink, referralMessage } from "@/l
 
 const house = (n: number) => `${import.meta.env.BASE_URL}assets/game/casinha-dia-${n}.png`;
 
+/** Casinha vazia: mesmo formato (telhado + corpo + porta), só contorno pontilhado e sem preenchimento. */
+function EmptyHouse({ size, dark }: { size: string; dark: boolean }) {
+  return (
+    <svg viewBox="0 0 411 393" className={`${size} w-auto ${dark ? "text-[#e1d2c2]/75" : "text-[#6d5949]"}`} fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 20" aria-hidden="true" data-testid="house-empty">
+      <path d="M52 190 L205 62 L359 190" />
+      <path d="M86 168 V338 H324 V168" />
+      <path d="M170 338 V262 a35 35 0 0 1 70 0 V338" />
+    </svg>
+  );
+}
+
 export function Houses({ ready, dark = false, size = "h-20" }: { ready: number; dark?: boolean; size?: string }) {
   return (
     <div className="flex items-end justify-center gap-3 sm:gap-5" role="img" aria-label={`${ready} de 3 casinhas prontas`}>
       {[0, 1, 2].map((i) => (
         <div key={i} className={`grid place-items-end rounded-2xl px-2 pb-2 pt-3 transition-all duration-500 ${dark ? "bg-white/5" : "bg-[#f0dfc6]"}`}>
-          <img src={house(i < ready ? 7 : 1)} alt="" className={`${size} w-auto transition-all duration-500 ${i < ready ? "" : "opacity-60 saturate-50"}`} draggable={false} />
+          {i < ready ? (
+            <img src={house(7)} alt="" className={`${size} w-auto`} draggable={false} data-testid="house-ready" />
+          ) : (
+            <EmptyHouse size={size} dark={dark} />
+          )}
         </div>
       ))}
     </div>

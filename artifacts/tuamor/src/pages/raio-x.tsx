@@ -1,3 +1,4 @@
+import { MiniFooter } from "@/components/legal-links";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Download, Loader2, MessageCircle, Share2 } from "lucide-react";
@@ -219,6 +220,7 @@ export default function RaioX() {
           </motion.section>
         )}
       </main>
+      <MiniFooter />
     </div>
   );
 }

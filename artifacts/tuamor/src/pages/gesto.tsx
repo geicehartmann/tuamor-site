@@ -1,3 +1,4 @@
+import { MiniFooter } from "@/components/legal-links";
 import { useEffect, useMemo } from "react";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
@@ -42,6 +43,7 @@ export default function Gesto() {
           <Link href="/" className={`${BTN} border border-[#c9a98b] text-[#a34c34] hover:bg-[#eee2d2]`} data-testid="link-gesto-home">Conhecer o TuAmor</Link>
         </div>
       </main>
+      <MiniFooter />
     </div>
   );
 }

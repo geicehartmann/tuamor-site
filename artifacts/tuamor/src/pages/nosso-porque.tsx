@@ -1,3 +1,4 @@
+import { LegalLinks } from "@/components/legal-links";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, Menu, X } from "lucide-react";
@@ -164,6 +165,7 @@ export default function NossoPorque() {
         <p className="mx-auto max-w-[720px] text-center text-[11px] leading-relaxed text-[#e1d2c2]/60">
           Fontes: IBGE, Estatísticas do Registro Civil 2024; Ipsos, pesquisa Love Life Satisfaction.
         </p>
+        <div className="mt-4 flex justify-center gap-6 text-xs text-[#e1d2c2]/70"><LegalLinks /></div>
       </footer>
     </div>
   );

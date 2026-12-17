@@ -6,6 +6,7 @@ import { SiApple, SiGoogleplay } from "react-icons/si";
 import { SendGestureButton } from "@/components/send-gesture";
 import { ReferralSection } from "@/components/referral-section";
 import { REFERRAL_FAQ } from "@/lib/referral";
+import { LegalLinks, MiniFooter } from "@/components/legal-links";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
@@ -378,6 +379,7 @@ export default function Landing() {
           <div className="flex items-center gap-4"><a href="#topo" aria-label="Voltar ao início"><Logo size="sm" /></a><span className="text-xs text-[#806c59]">Cuidado em pequenos gestos.</span></div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#806c59]">
             <a href="#lista" className="hover:text-[#a94f34]">Lista de espera</a>
+            <LegalLinks />
           </div>
         </div>
       </footer>

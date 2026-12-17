@@ -9,6 +9,8 @@ import Comece from '@/pages/comece';
 import Demanda from '@/pages/demanda';
 import Gesto from '@/pages/gesto';
 import Vizinhanca from '@/pages/vizinhanca';
+import Privacidade from '@/pages/privacidade';
+import Termos from '@/pages/termos';
 import RaioX from '@/pages/raio-x';
 import NossoPorque from '@/pages/nosso-porque';
 import {
@@ -32,6 +34,8 @@ function Router() {
         <Route path="/comece" component={Comece} />
         <Route path="/gesto" component={Gesto} />
         <Route path="/vizinhanca/:codigo" component={Vizinhanca} />
+        <Route path="/privacidade" component={Privacidade} />
+        <Route path="/termos" component={Termos} />
         <Route path="/raio-x" component={RaioX} />
         <Route path="/demanda" component={Demanda} />
         <Route path="/nosso-porque" component={NossoPorque} />

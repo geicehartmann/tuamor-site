@@ -6,6 +6,7 @@ import { SiApple, SiGoogleplay } from "react-icons/si";
 import { SendGestureButton } from "@/components/send-gesture";
 import { ReferralSection } from "@/components/referral-section";
 import { REFERRAL_FAQ } from "@/lib/referral";
+import { LegalLinks, MiniFooter } from "@/components/legal-links";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
@@ -472,7 +473,7 @@ export default function Comece() {
       <footer className="border-t border-[#d9cbb9] bg-[#f2e9dc] pb-24 md:pb-0">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <div className="flex items-center gap-4"><a href="#topo" aria-label="Voltar ao início"><Logo size="sm" /></a></div>
-          <p className="text-xs text-[#806c59]">TuAmor não substitui terapia. Em situação de violência, ligue 180, gratuito e sigiloso.</p>
+          <div className="flex flex-col gap-3 text-xs text-[#806c59] sm:items-end"><p>TuAmor não substitui terapia. Em situação de violência, ligue 180, gratuito e sigiloso.</p><div className="flex gap-6"><LegalLinks /></div></div>
         </div>
       </footer>
 

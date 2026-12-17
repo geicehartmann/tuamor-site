@@ -1,3 +1,4 @@
+import { MiniFooter } from "@/components/legal-links";
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowLeft } from "lucide-react";
@@ -17,6 +18,7 @@ export default function NotFound() {
         <h1 className="serif mt-3 text-4xl leading-[1.05] sm:text-5xl" data-testid="text-not-found">Essa casinha ainda não foi construída.</h1>
         <Link href="/" className="mt-9 inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#a63f2b] px-7 text-sm font-semibold text-[#fff8ed] transition hover:-translate-y-0.5 hover:bg-[#873321]" data-testid="link-not-found-home"><ArrowLeft className="h-4 w-4" /> Voltar ao início</Link>
       </div>
+      <MiniFooter />
     </div>
   );
 }

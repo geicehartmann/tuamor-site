@@ -22,6 +22,14 @@ const ROUTES: Record<string, Meta> = {
     title: 'Raio-X do casal | TuAmor',
     description: '6 perguntas, 1 minuto. Descubra em que fase está a casinha de vocês.',
   },
+  '/privacidade': {
+    title: 'Política de Privacidade | TuAmor',
+    description: 'Como o TuAmor cuida dos seus dados na lista de espera, conforme a LGPD.',
+  },
+  '/termos': {
+    title: 'Termos de Uso | TuAmor',
+    description: 'As regras de uso do TuAmor, da lista de espera, do Premium e das indicações.',
+  },
   '/gesto': {
     title: 'Você recebeu um gesto | TuAmor',
     description: 'Alguém quer cuidar de vocês hoje. Veja o gesto que chegou para você.',

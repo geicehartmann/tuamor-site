@@ -1,3 +1,4 @@
+import { MiniFooter } from "@/components/legal-links";
 import { useEffect } from "react";
 import { Link, useParams } from "wouter";
 import { Logo } from "@/components/wordmark";
@@ -23,6 +24,7 @@ export default function Vizinhanca() {
           <Neighborhood code={codigo.toUpperCase()} />
         </div>
       </main>
+      <MiniFooter />
     </div>
   );
 }
