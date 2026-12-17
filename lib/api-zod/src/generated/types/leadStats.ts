@@ -13,4 +13,5 @@ export interface LeadStats {
   willingToPayRate: number;
   last7DaysCount: number;
   byStage: StageCount[];
+  totalReferrals: number;
 }

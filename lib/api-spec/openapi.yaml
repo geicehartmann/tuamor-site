@@ -78,8 +78,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/LeadStats"
+  /indicacao/{codigo}:
+    get:
+      operationId: getReferral
+      tags: [leads]
+      summary: Get public referral progress
+      description: Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+      parameters:
+        - name: codigo
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Referral progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Referral"
+        "404":
+          description: Unknown referral code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
+    Referral:
+      type: object
+      properties:
+        firstName:
+          type: string
+        validReferrals:
+          type: integer
+        monthsEarned:
+          type: integer
+        remainingForNext:
+          type: integer
+      required:
+        - firstName
+        - validReferrals
+        - monthsEarned
+        - remainingForNext
     HealthStatus:
       type: object
       properties:
@@ -111,6 +152,10 @@ components:
         willingToPay:
           type: boolean
         source:
+          type: ["string", "null"]
+        referralCode:
+          type: ["string", "null"]
+        referredBy:
           type: ["string", "null"]
         createdAt:
           type: string
@@ -145,6 +190,9 @@ components:
         source:
           type: string
           maxLength: 60
+        referralCode:
+          type: string
+          maxLength: 20
       required:
         - name
         - email
@@ -157,10 +205,16 @@ components:
           type: boolean
         position:
           type: integer
+        referralCode:
+          type: string
+        trialDays:
+          type: integer
       required:
         - lead
         - alreadyRegistered
         - position
+        - referralCode
+        - trialDays
     StageCount:
       type: object
       properties:
@@ -186,7 +240,10 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/StageCount"
+        totalReferrals:
+          type: integer
       required:
+        - totalReferrals
         - totalLeads
         - willingToPayCount
         - willingToPayRate

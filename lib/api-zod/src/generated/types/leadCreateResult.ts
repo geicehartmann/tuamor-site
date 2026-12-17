@@ -11,4 +11,6 @@ export interface LeadCreateResult {
   lead: Lead;
   alreadyRegistered: boolean;
   position: number;
+  referralCode: string;
+  trialDays: number;
 }

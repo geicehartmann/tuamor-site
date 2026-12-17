@@ -3,6 +3,7 @@ import { desc, eq, gte, sql } from "drizzle-orm";
 import { db, leadsTable } from "@workspace/db";
 import { CreateLeadBody } from "@workspace/api-zod";
 import { requireAdmin } from "../middlewares/require-admin";
+import { assignCode, countValidReferrals, newCode, normalizeCode, progressFor } from "../lib/referral";
 
 const router: IRouter = Router();
 
@@ -15,6 +16,8 @@ function serializeLead(row: typeof leadsTable.$inferSelect) {
     relationshipStage: row.relationshipStage ?? null,
     willingToPay: row.willingToPay,
     source: row.source ?? null,
+    referralCode: row.referralCode ?? null,
+    referredBy: row.referredBy ?? null,
     createdAt: row.createdAt.toISOString(),
   };
 }
@@ -66,7 +69,13 @@ router.get("/leads/stats", requireAdmin, async (req, res) => {
     const willingToPayRate =
       totalLeads > 0 ? Math.round((willingToPayCount / totalLeads) * 1000) / 10 : 0;
 
+    const [refRow] = await db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(leadsTable)
+      .where(sql`${leadsTable.referredBy} is not null`);
+
     res.json({
+      totalReferrals: refRow?.n ?? 0,
       totalLeads,
       willingToPayCount,
       willingToPayRate,
@@ -104,6 +113,8 @@ router.post("/leads", async (req, res) => {
       .limit(1);
 
     if (existing) {
+      const code = existing.referralCode ?? (await assignCode(existing.id));
+      existing.referralCode = code;
       const [posRow] = await db
         .select({ position: sql<number>`count(*)::int` })
         .from(leadsTable)
@@ -113,21 +124,48 @@ router.post("/leads", async (req, res) => {
         lead: serializeLead(existing),
         alreadyRegistered: true,
         position: posRow?.position ?? 1,
+        referralCode: code,
+        trialDays: existing.referredBy ? 14 : 7,
       });
       return;
     }
 
-    const [created] = await db
-      .insert(leadsTable)
-      .values({
-        name: trimmedName,
-        email: normalizedEmail,
-        whatsapp: trimmedWhatsapp,
-        relationshipStage: trimmedStage,
-        willingToPay,
-        source: trimmedSource,
-      })
-      .returning();
+    // Indicação só vale para cadastro novo e para um código que existe.
+    // Quem já está na lista não pode ser "indicado" depois, e ninguém indica a si mesmo
+    // (o e-mail do indicador não pode ser o mesmo do novo cadastro).
+    let referredBy: string | null = null;
+    const refCode = normalizeCode(parsed.data.referralCode);
+    if (refCode) {
+      const [referrer] = await db
+        .select({ code: leadsTable.referralCode, email: leadsTable.email })
+        .from(leadsTable)
+        .where(eq(leadsTable.referralCode, refCode))
+        .limit(1);
+      if (referrer?.code && referrer.email !== normalizedEmail) referredBy = referrer.code;
+    }
+
+    let created: typeof leadsTable.$inferSelect | undefined;
+    for (let attempt = 0; attempt < 8 && !created; attempt++) {
+      try {
+        [created] = await db
+          .insert(leadsTable)
+          .values({
+            name: trimmedName,
+            email: normalizedEmail,
+            whatsapp: trimmedWhatsapp,
+            relationshipStage: trimmedStage,
+            willingToPay,
+            source: trimmedSource,
+            referralCode: newCode(),
+            referredBy,
+          })
+          .returning();
+      } catch (e) {
+        const msg = String((e as { message?: string; cause?: { message?: string } })?.cause?.message ?? (e as Error).message);
+        if (!msg.includes("referral_code")) throw e; // só repete se for colisão do código
+      }
+    }
+    if (!created) throw new Error("Não foi possível gerar o código de indicação.");
 
     const [countRow] = await db
       .select({ total: sql<number>`count(*)::int` })
@@ -137,10 +175,37 @@ router.post("/leads", async (req, res) => {
       lead: serializeLead(created),
       alreadyRegistered: false,
       position: countRow?.total ?? 1,
+      referralCode: created.referralCode,
+      trialDays: referredBy ? 14 : 7,
     });
   } catch (err) {
     req.log.error({ err }, "Failed to create lead");
     res.status(500).json({ error: "Não foi possível salvar seu cadastro agora." });
+  }
+});
+
+/** Público: só primeiro nome e contadores. Nunca e-mail, WhatsApp ou nomes dos indicados. */
+router.get("/indicacao/:codigo", async (req, res) => {
+  const code = normalizeCode(req.params.codigo);
+  if (!code) {
+    res.status(404).json({ error: "Indicação não encontrada." });
+    return;
+  }
+  try {
+    const [lead] = await db
+      .select({ name: leadsTable.name })
+      .from(leadsTable)
+      .where(eq(leadsTable.referralCode, code))
+      .limit(1);
+    if (!lead) {
+      res.status(404).json({ error: "Indicação não encontrada." });
+      return;
+    }
+    const valid = await countValidReferrals(code);
+    res.json({ firstName: lead.name.trim().split(/\s+/)[0] ?? "", ...progressFor(valid) });
+  } catch (err) {
+    req.log.error({ err }, "Failed to load referral");
+    res.status(500).json({ error: "Não foi possível carregar a indicação." });
   }
 });
 

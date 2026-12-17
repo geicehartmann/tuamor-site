@@ -5,6 +5,13 @@
  * API specification for Tuamor lead capture and demand measurement
  * OpenAPI spec version: 0.1.0
  */
+export interface Referral {
+  firstName: string;
+  validReferrals: number;
+  monthsEarned: number;
+  remainingForNext: number;
+}
+
 export interface HealthStatus {
   status: string;
 }
@@ -24,6 +31,10 @@ export interface Lead {
   willingToPay: boolean;
   /** @nullable */
   source: string | null;
+  /** @nullable */
+  referralCode?: string | null;
+  /** @nullable */
+  referredBy?: string | null;
   createdAt: string;
 }
 
@@ -41,12 +52,16 @@ export interface LeadInput {
   willingToPay?: boolean;
   /** @maxLength 60 */
   source?: string;
+  /** @maxLength 20 */
+  referralCode?: string;
 }
 
 export interface LeadCreateResult {
   lead: Lead;
   alreadyRegistered: boolean;
   position: number;
+  referralCode: string;
+  trialDays: number;
 }
 
 export interface StageCount {
@@ -60,5 +75,6 @@ export interface LeadStats {
   willingToPayRate: number;
   last7DaysCount: number;
   byStage: StageCount[];
+  totalReferrals: number;
 }
 

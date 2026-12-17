@@ -108,6 +108,7 @@ function DemandaPanel({ onLogout }: { onLogout: () => void }) {
     ? [
         { k: "Lista de espera", v: s.totalLeads.toLocaleString("pt-BR"), sub: "leads totais", c: PILLARS[0].color, id: "total" },
         { k: "Pagariam R$ 9,90", v: pct(s.willingToPayRate), sub: `${s.willingToPayCount} pessoas`, c: PILLARS[2].color, id: "wtp" },
+        { k: "Indicações", v: s.totalReferrals.toLocaleString("pt-BR"), sub: "entraram por link de amigo", c: PILLARS[4].color, id: "referrals" },
         { k: "Últimos 7 dias", v: `+${s.last7DaysCount}`, sub: s.totalLeads ? `${pct(s.last7DaysCount / s.totalLeads)} do total` : "sem dados", c: PILLARS[3].color, id: "7d" },
       ]
     : [];
@@ -140,7 +141,7 @@ function DemandaPanel({ onLogout }: { onLogout: () => void }) {
           ) : stats.isError || !s ? (
             <Err onRetry={() => stats.refetch()} />
           ) : (
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-4 gap-4">
               {kpis.map((k, i) => (
                 <motion.div key={k.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="relative rounded-2xl bg-card border border-border p-6 overflow-hidden">
                   <span className="absolute left-0 top-0 bottom-0 w-1" style={{ background: k.c }} />

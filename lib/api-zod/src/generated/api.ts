@@ -29,6 +29,8 @@ export const ListLeadsResponseItem = zod.object({
   "relationshipStage": zod.string().nullable(),
   "willingToPay": zod.boolean(),
   "source": zod.string().nullable(),
+  "referralCode": zod.string().nullish(),
+  "referredBy": zod.string().nullish(),
   "createdAt": zod.coerce.date()
 })
 export const ListLeadsResponse = zod.array(ListLeadsResponseItem)
@@ -47,6 +49,8 @@ export const createLeadBodyRelationshipStageMax = 60;
 
 export const createLeadBodySourceMax = 60;
 
+export const createLeadBodyReferralCodeMax = 20;
+
 
 
 export const CreateLeadBody = zod.object({
@@ -55,7 +59,8 @@ export const CreateLeadBody = zod.object({
   "whatsapp": zod.string().max(createLeadBodyWhatsappMax).optional(),
   "relationshipStage": zod.string().max(createLeadBodyRelationshipStageMax).optional(),
   "willingToPay": zod.boolean().optional(),
-  "source": zod.string().max(createLeadBodySourceMax).optional()
+  "source": zod.string().max(createLeadBodySourceMax).optional(),
+  "referralCode": zod.string().max(createLeadBodyReferralCodeMax).optional()
 })
 
 export const CreateLeadResponse = zod.object({
@@ -67,10 +72,14 @@ export const CreateLeadResponse = zod.object({
   "relationshipStage": zod.string().nullable(),
   "willingToPay": zod.boolean(),
   "source": zod.string().nullable(),
+  "referralCode": zod.string().nullish(),
+  "referredBy": zod.string().nullish(),
   "createdAt": zod.coerce.date()
 }),
   "alreadyRegistered": zod.boolean(),
-  "position": zod.int()
+  "position": zod.int(),
+  "referralCode": zod.string(),
+  "trialDays": zod.int()
 })
 
 
@@ -86,7 +95,24 @@ export const GetLeadStatsResponse = zod.object({
   "byStage": zod.array(zod.object({
   "stage": zod.string(),
   "count": zod.int()
-}))
+})),
+  "totalReferrals": zod.int()
+})
+
+
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export const GetReferralParams = zod.object({
+  "codigo": zod.coerce.string()
+})
+
+export const GetReferralResponse = zod.object({
+  "firstName": zod.string(),
+  "validReferrals": zod.int(),
+  "monthsEarned": zod.int(),
+  "remainingForNext": zod.int()
 })
 
 

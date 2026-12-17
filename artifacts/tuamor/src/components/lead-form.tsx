@@ -5,6 +5,9 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCreateLead, getGetLeadStatsQueryKey, getListLeadsQueryKey } from "@workspace/api-client-react";
 import type { LeadCreateResult } from "@workspace/api-client-react";
 import { STAGES, PILLARS } from "@/lib/brand";
+import { Neighborhood } from "@/components/neighborhood";
+import { getRefCode } from "@/lib/referral";
+import { useGetReferral, getGetReferralQueryKey } from "@workspace/api-client-react";
 
 export function LeadForm({ source, dark = false }: { source: string; dark?: boolean }) {
   const qc = useQueryClient();
@@ -16,6 +19,8 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
   const [pay, setPay] = useState(true);
   const [err, setErr] = useState("");
   const [result, setResult] = useState<LeadCreateResult | null>(null);
+  const [refCode] = useState(() => getRefCode());
+  const inviter = useGetReferral(refCode ?? "", { query: { queryKey: getGetReferralQueryKey(refCode ?? ""), enabled: !!refCode, retry: false } });
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +36,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
           relationshipStage: stage || undefined,
           willingToPay: pay,
           source,
+          referralCode: refCode ?? undefined,
         },
       },
       {
@@ -84,9 +90,16 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             <p className={`mt-2 text-[15px] ${dark ? "text-white/65" : "text-muted-foreground"}`}>
               {result.lead.name.split(" ")[0]}, avisamos em {result.lead.email} quando o seu Raio-X abrir.
             </p>
+            {result.lead.referredBy && <p className={`mt-3 text-sm font-semibold ${dark ? "text-[#e99e52]" : "text-[#a94f34]"}`} data-testid="text-trial-14">Você entrou por uma indicação e ganhou 14 dias de Premium grátis no lançamento.</p>}
+            <div className={`mt-6 border-t pt-6 ${dark ? "border-white/10" : "border-border"}`}><Neighborhood code={result.referralCode} dark={dark} showLink /></div>
           </motion.div>
         ) : (
           <motion.form key="f" onSubmit={submit} exit={{ opacity: 0, y: -8 }} className="space-y-3" data-testid={`form-lead-${source}`}>
+            {inviter.data && (
+              <p className={`rounded-xl px-4 py-3 text-sm leading-relaxed ${dark ? "bg-[#e99e52]/15 text-[#fff8ed]" : "bg-[#fbe3d0] text-[#6d3a26]"}`} data-testid="text-invited-by">
+                <strong>{inviter.data.firstName} te convidou.</strong> Entrando pela indicação, você ganha 14 dias de Premium grátis no lançamento.
+              </p>
+            )}
             <div className="grid sm:grid-cols-2 gap-3">
               <input className={base} placeholder="Seu nome" value={name} onChange={(e) => setName(e.target.value)} data-testid="input-name" />
               <input className={base} type="email" placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} data-testid="input-email" />

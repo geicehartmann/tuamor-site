@@ -17,5 +17,9 @@ export interface Lead {
   willingToPay: boolean;
   /** @nullable */
   source: string | null;
+  /** @nullable */
+  referralCode?: string | null;
+  /** @nullable */
+  referredBy?: string | null;
   createdAt: Date;
 }

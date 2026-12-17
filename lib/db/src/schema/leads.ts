@@ -10,6 +10,8 @@ export const leadsTable = pgTable("leads", {
   relationshipStage: text("relationship_stage"),
   willingToPay: boolean("willing_to_pay").notNull().default(true),
   source: text("source"),
+  referralCode: text("referral_code").unique(),
+  referredBy: text("referred_by"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

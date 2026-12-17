@@ -20,4 +20,6 @@ export interface LeadInput {
   willingToPay?: boolean;
   /** @maxLength 60 */
   source?: string;
+  /** @maxLength 20 */
+  referralCode?: string;
 }

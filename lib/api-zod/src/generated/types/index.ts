@@ -12,4 +12,5 @@ export * from './lead';
 export * from './leadCreateResult';
 export * from './leadInput';
 export * from './leadStats';
+export * from './referral';
 export * from './stageCount';

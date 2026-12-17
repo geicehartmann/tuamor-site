@@ -4,6 +4,8 @@ import { ArrowDown, ArrowRight, Check, Clock3, Heart, Menu, Pause, Play, Refresh
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
 import { SendGestureButton } from "@/components/send-gesture";
+import { ReferralSection } from "@/components/referral-section";
+import { REFERRAL_FAQ } from "@/lib/referral";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
@@ -79,6 +81,7 @@ const FAQ_ITEMS: [string, string][] = [
   ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
   ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
   ...FAQ_PRICE,
+  REFERRAL_FAQ,
   ["Serve para qualquer casal?", "Sim. O TuAmor é para qualquer casal, de qualquer formato, namorando ou casados há anos."],
   ["O TuAmor substitui terapia?", "Não. O TuAmor é uma ferramenta de apoio para o cuidado cotidiano e não substitui terapia. Em situação de violência, ligue 180 — gratuito e sigiloso."],
 ];
@@ -346,6 +349,8 @@ export default function Landing() {
             <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-[#6d5949]" data-testid="text-price-disclaimer">{PRICE_DISCLAIMER}</p>
           </div>
         </section>
+
+        <ReferralSection onCta={(e) => goToSection(e, "lista")} />
 
         <section id="duvidas" className="py-20 sm:py-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[.7fr_1fr] lg:gap-24 lg:px-10">

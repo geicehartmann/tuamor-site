@@ -30,7 +30,8 @@ import type {
   Lead,
   LeadCreateResult,
   LeadInput,
-  LeadStats
+  LeadStats,
+  Referral
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -486,6 +487,120 @@ export function useGetLeadStats<TData = Awaited<ReturnType<typeof getLeadStats>>
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getGetLeadStatsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetReferralUrl = (codigo: string,) => {
+
+
+
+
+  return `/api/indicacao/${codigo}`
+}
+
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export const getReferral = async (codigo: string, options?: Parameters<typeof customFetch>[1]): Promise<Referral> => {
+
+  return customFetch<Referral>(getGetReferralUrl(codigo),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetReferralQueryKey = (codigo: string,) => {
+    return [
+    `/api/indicacao/${codigo}`
+    ] as const;
+    }
+
+
+export const getGetReferralQueryOptions = <TData = Awaited<ReturnType<typeof getReferral>>, TError = ErrorType<ErrorResponse>>(codigo: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetReferralQueryKey(codigo);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getReferral>>> = ({ signal }) => getReferral(codigo, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: codigo !== null && codigo !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetReferralQueryResult = NonNullable<Awaited<ReturnType<typeof getReferral>>>
+export type GetReferralQueryError = ErrorType<ErrorResponse>
+
+
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export function useGetReferral<TData = Awaited<ReturnType<typeof getReferral>>, TError = ErrorType<ErrorResponse>>(
+ codigo: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getReferral>>,
+          TError,
+          Awaited<ReturnType<typeof getReferral>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export function useGetReferral<TData = Awaited<ReturnType<typeof getReferral>>, TError = ErrorType<ErrorResponse>>(
+ codigo: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getReferral>>,
+          TError,
+          Awaited<ReturnType<typeof getReferral>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export function useGetReferral<TData = Awaited<ReturnType<typeof getReferral>>, TError = ErrorType<ErrorResponse>>(
+ codigo: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Public. Returns only the first name and referral counters for a referral code. Never returns contact data or names of referred people.
+ * @summary Get public referral progress
+ */
+export function useGetReferral<TData = Awaited<ReturnType<typeof getReferral>>, TError = ErrorType<ErrorResponse>>(
+ codigo: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getReferral>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetReferralQueryOptions(codigo,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

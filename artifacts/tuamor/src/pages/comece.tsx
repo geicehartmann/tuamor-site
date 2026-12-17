@@ -4,6 +4,8 @@ import { ArrowRight, Check, Clock3, Clock, Heart, Pause, Play, ShieldCheck } fro
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
 import { SendGestureButton } from "@/components/send-gesture";
+import { ReferralSection } from "@/components/referral-section";
+import { REFERRAL_FAQ } from "@/lib/referral";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
@@ -19,6 +21,7 @@ const FAQ: [string, string][] = [
   ["O que é o TuAmor?", "Uma jornada de micro-ações diárias para ajudar você a cuidar da relação com mais intenção, organizada em seis dimensões e uma reflexão de 30 dias."],
   ["Preciso fazer as ações junto com meu par?", "As ações são propostas para você praticar. Seu percurso é pessoal; compartilhar o que registrou fica a seu critério."],
   ...FAQ_PRICE,
+  REFERRAL_FAQ,
   ["E se meu par não quiser participar?", "Ele não precisa. O TuAmor foi feito para uma pessoa só começar, e a mudança aparece na relação."],
   ["Quanto tempo leva por dia?", "Cerca de 5 minutos."],
   ["É só para casais héteros?", "Não, o TuAmor é para qualquer casal."],
@@ -436,6 +439,8 @@ export default function Comece() {
             ))}
           </div>
         </section>
+
+        <ReferralSection onCta={goToForm} />
 
         {/* 12. DÚVIDAS */}
         <section className="bg-[#f7f0e5] py-20 sm:py-28">
