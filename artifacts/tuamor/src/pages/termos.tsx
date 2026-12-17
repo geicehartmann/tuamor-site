@@ -1,4 +1,4 @@
-import { LegalPage, CONTACT } from "@/components/legal-page";
+import { LegalPage, ContactLink } from "@/components/legal-page";
 
 export default function Termos() {
   return (
@@ -28,8 +28,8 @@ export default function Termos() {
         <h2>Programa de indicação (Vizinhança)</h2>
         <ul>
           <li>Cada pessoa da lista recebe um link próprio para chamar amigos.</li>
-          <li>A cada 3 amigos que fizerem o primeiro gesto, você ganha 1 mês de Premium grátis, até 3 meses por pessoa.</li>
-          <li>Quem entra pelo link de um amigo ganha 14 dias de Premium grátis no lançamento, em vez de 7.</li>
+          <li>A cada 3 amigos que entrarem na lista pelo seu link, você ganha 1 mês de Premium grátis no lançamento, até 3 meses por pessoa.</li>
+          <li>Quem entrou pelo seu link ganha 14 dias de Premium grátis no lançamento, em vez de 7.</li>
           <li>Cada e-mail conta uma vez só, e não vale indicar a si mesmo.</li>
           <li>Podemos recusar indicações feitas de forma abusiva ou com dados falsos.</li>
         </ul>
@@ -48,7 +48,7 @@ export default function Termos() {
       </section>
       <section>
         <h2>Mudanças e contato</h2>
-        <p>Podemos atualizar estes termos antes e depois do lançamento. Quando isso acontecer, mudamos a data no topo desta página. Dúvidas: <strong data-testid="text-contact">{CONTACT}</strong>.</p>
+        <p>Podemos atualizar estes termos antes e depois do lançamento. Quando isso acontecer, mudamos a data no topo desta página. Dúvidas: <ContactLink />.</p>
       </section>
     </LegalPage>
   );

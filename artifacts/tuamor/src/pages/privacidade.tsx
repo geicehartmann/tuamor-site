@@ -1,4 +1,4 @@
-import { LegalPage, CONTACT } from "@/components/legal-page";
+import { LegalPage, ContactLink } from "@/components/legal-page";
 
 export default function Privacidade() {
   return (
@@ -54,7 +54,7 @@ export default function Privacidade() {
           <li>exclusão dos seus dados;</li>
           <li>saber com quem compartilhamos seus dados (hoje, com ninguém para fins de marketing).</li>
         </ul>
-        <p>Para fazer qualquer pedido, escreva para <strong data-testid="text-contact">{CONTACT}</strong>, usando o mesmo e-mail com que você entrou na lista. Respondemos em até 15 dias.</p>
+        <p>Para fazer qualquer pedido, escreva para <ContactLink />, usando o mesmo e-mail com que você entrou na lista. Respondemos em até 15 dias.</p>
       </section>
       <section>
         <h2>Mudanças nesta política</h2>

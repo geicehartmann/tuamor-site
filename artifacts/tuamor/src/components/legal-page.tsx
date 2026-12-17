@@ -5,7 +5,11 @@ import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
 import { MiniFooter } from "@/components/legal-links";
 
-export const CONTACT = "[EMAIL DE CONTATO]";
+export const CONTACT = "contato@tuamor.com.br";
+
+export function ContactLink() {
+  return <a href={`mailto:${CONTACT}`} className="font-semibold text-[#a34c34] underline underline-offset-2" data-testid="link-contact">{CONTACT}</a>;
+}
 
 export function LegalPage({ title, description, updated, children }: { title: string; description: string; updated: string; children: React.ReactNode }) {
   useEffect(() => {
