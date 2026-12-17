@@ -5,6 +5,7 @@ import { SiApple, SiGoogleplay } from "react-icons/si";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
+import { AppPreview } from "@/components/app-preview";
 import { DifferenceStrip } from "@/components/difference-strip";
 import { FAQ_PRICE, PLAN_FREE, PLAN_PREMIUM, PRICE_DISCLAIMER } from "@/lib/plans";
 import { PILLARS } from "@/lib/brand";
@@ -265,6 +266,8 @@ export default function Comece() {
             </div>
           </div>
         </div>
+
+        <AppPreview onCta={goToForm} />
 
         {/* 7. T-U-A-M-O-R */}
         <section className="relative overflow-hidden py-20 sm:py-28">

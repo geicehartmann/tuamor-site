@@ -8,6 +8,7 @@ import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
 import { setPageMetadata } from "@/lib/metadata";
+import { AppPreview } from "@/components/app-preview";
 import { DifferenceStrip } from "@/components/difference-strip";
 import { FAQ_PRICE, PLAN_FREE, PLAN_PREMIUM, PRICE_DISCLAIMER } from "@/lib/plans";
 import { goToSection, useInitialSectionScroll, useScrolled } from "@/lib/section-nav";
@@ -234,6 +235,8 @@ export default function Landing() {
             <ProgressDemo />
           </div>
         </div>
+
+        <AppPreview onCta={(e) => goToSection(e, "lista")} />
 
         <section id="um-gesto" className="relative overflow-hidden py-20 sm:py-28">
           <div className="mx-auto grid max-w-[1440px] items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1fr] lg:gap-24">
