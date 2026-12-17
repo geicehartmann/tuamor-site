@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ArrowRight, Check, Clock3, Clock, Heart, Pause, Play, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { SiApple, SiGoogleplay } from "react-icons/si";
+import { SendGestureButton } from "@/components/send-gesture";
 import { LeadForm } from "@/components/lead-form";
 import ProgressDemo from "@/components/progress-demo";
 import { Logo } from "@/components/wordmark";
@@ -208,6 +209,7 @@ export default function Comece() {
                     {paused ? <Play className="h-3 w-3" aria-hidden="true" /> : <Pause className="h-3 w-3" aria-hidden="true" />}
                     {paused ? "Retomar frases" : "Pausar frases"}
                   </button>
+                  <div className="mt-3"><SendGestureButton action={featured.phrase} /></div>
                 </div>
                 <p className="mono relative z-10 mt-7 pb-3 text-[9px] tracking-[.15em] text-[#876d55]">PEQUENO NÃO É POUCO</p>
               </div>
@@ -296,6 +298,7 @@ export default function Comece() {
                   <h3 className="serif mt-6 text-4xl leading-[1.02] text-[#e99e52] sm:text-5xl">{pillar.name}</h3>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#e3d0bc]/75 sm:text-base">{PILLAR_MEANINGS[pillar.l]}</p>
                   <p className="serif mt-5 max-w-xl text-4xl leading-[1.04] sm:text-5xl" aria-live="polite">{actions[actionIndex % actions.length]}</p>
+                  <SendGestureButton dark action={actions[actionIndex % actions.length]} className="mt-6" />
                 </div>
                 <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
                   <span className="flex items-center gap-3 text-xs text-[#e3d0bc]/70"><Heart className="h-4 w-4 text-[#e99e52]" aria-hidden="true" /> Pequena o bastante para caber na vida real.</span>

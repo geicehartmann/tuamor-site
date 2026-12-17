@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Download, Loader2, MessageCircle, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { SendGestureButton } from "@/components/send-gesture";
 import { LeadForm } from "@/components/lead-form";
 import { Logo } from "@/components/wordmark";
 import { PILLARS } from "@/lib/brand";
@@ -182,6 +183,7 @@ export default function RaioX() {
                 <p className="mono text-[10px] uppercase tracking-[.16em] text-[#e5a36d]">Onde um gesto faz diferença</p>
                 <p className="serif mt-3 text-3xl text-[#e99e52]" data-testid="text-raiox-weakest">{PILLARS[lo].l} · {PILLARS[lo].name}</p>
                 <p className="mt-3 text-sm leading-relaxed text-[#e3d0bc]">Que tal começar por aqui hoje: {microActionFor(lo)}</p>
+                <SendGestureButton dark action={microActionFor(lo)} className="mt-4" />
               </div>
             </div>
 

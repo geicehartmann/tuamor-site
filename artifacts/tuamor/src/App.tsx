@@ -7,6 +7,7 @@ import NotFound from '@/pages/not-found';
 import Home from '@/pages/landing';
 import Comece from '@/pages/comece';
 import Demanda from '@/pages/demanda';
+import Gesto from '@/pages/gesto';
 import RaioX from '@/pages/raio-x';
 import NossoPorque from '@/pages/nosso-porque';
 import {
@@ -28,6 +29,7 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/site">{() => <Redirect to="/" />}</Route>
         <Route path="/comece" component={Comece} />
+        <Route path="/gesto" component={Gesto} />
         <Route path="/raio-x" component={RaioX} />
         <Route path="/demanda" component={Demanda} />
         <Route path="/nosso-porque" component={NossoPorque} />
