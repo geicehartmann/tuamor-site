@@ -5,6 +5,7 @@ import { ArrowLeft, RotateCw } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { setAuthTokenGetter, useGetLeadStats, getGetLeadStatsQueryKey, useListLeads, getListLeadsQueryKey } from "@workspace/api-client-react";
+import { IS_NETLIFY } from "@/lib/deploy";
 import { PILLARS } from "@/lib/brand";
 import { Logo } from "@/components/wordmark";
 
@@ -89,8 +90,21 @@ function AccessGate({ onEnter }: { onEnter: () => void }) {
   );
 }
 
+function NetlifyNotice() {
+  return (
+    <div className="grain grid min-h-[100dvh] place-items-center bg-background px-5">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center">
+        <div className="flex justify-center"><Logo size="md" /></div>
+        <p className="mt-8 font-semibold">Painel dos fundadores</p>
+        <p className="mt-3 text-sm text-muted-foreground">Nesta versão do site, as inscrições ficam no painel da Netlify, em Forms, formulário "lista-de-espera".</p>
+      </div>
+    </div>
+  );
+}
+
 export default function Demanda() {
   useNoIndex();
+  if (IS_NETLIFY) return <NetlifyNotice />;
   const [authed, setAuthed] = useState(() => !!getStoredPassword());
   if (!authed) return <AccessGate onEnter={() => setAuthed(true)} />;
   return <DemandaPanel onLogout={() => { sessionStorage.removeItem(SESSION_KEY); setAuthed(false); }} />;

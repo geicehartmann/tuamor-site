@@ -1,0 +1,17 @@
+# Publicação do site TuAmor (artifacts/tuamor) na Netlify. Não afeta o Replit.
+[build]
+  base = "/"
+  command = "pnpm install --frozen-lockfile && pnpm --filter @workspace/tuamor run build"
+  publish = "artifacts/tuamor/dist/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+  VITE_DEPLOY_TARGET = "netlify"
+  # Exigidos pelo vite.config.ts; na Netlify o site fica na raiz.
+  BASE_PATH = "/"
+  PORT = "3000"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

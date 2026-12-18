@@ -7,6 +7,7 @@ import type { LeadCreateResult } from "@workspace/api-client-react";
 import { STAGES, PILLARS } from "@/lib/brand";
 import { Neighborhood } from "@/components/neighborhood";
 import { getRefCode } from "@/lib/referral";
+import { IS_NETLIFY, submitToNetlifyForms } from "@/lib/deploy";
 import { useGetReferral, getGetReferralQueryKey } from "@workspace/api-client-react";
 
 export function LeadForm({ source, dark = false }: { source: string; dark?: boolean }) {
@@ -19,14 +20,27 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
   const [pay, setPay] = useState(true);
   const [err, setErr] = useState("");
   const [result, setResult] = useState<LeadCreateResult | null>(null);
+  const [honeypot, setHoneypot] = useState("");
+  const [sending, setSending] = useState(false);
   const [refCode] = useState(() => getRefCode());
-  const inviter = useGetReferral(refCode ?? "", { query: { queryKey: getGetReferralQueryKey(refCode ?? ""), enabled: !!refCode, retry: false } });
+  const inviter = useGetReferral(refCode ?? "", { query: { queryKey: getGetReferralQueryKey(refCode ?? ""), enabled: !!refCode && !IS_NETLIFY, retry: false } });
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setErr("");
     if (name.trim().length < 2) return setErr("Como podemos te chamar?");
     if (!/^\S+@\S+\.\S+$/.test(email)) return setErr("Esse e-mail parece incompleto.");
+    if (IS_NETLIFY) {
+      setSending(true);
+      submitToNetlifyForms({ name: name.trim(), email: email.trim(), whatsapp: whatsapp.trim(), stage, pay, source, refCode, honeypot })
+        .then(() => setResult({
+          lead: { name: name.trim(), email: email.trim(), referredBy: refCode ?? undefined } as LeadCreateResult["lead"],
+          alreadyRegistered: false, position: 0, referralCode: "", trialDays: refCode ? 14 : 7,
+        }))
+        .catch(() => setErr("Algo falhou do nosso lado. Tente de novo."))
+        .finally(() => setSending(false));
+      return;
+    }
     create.mutate(
       {
         data: {
@@ -84,14 +98,16 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             <p className={`mono text-xs uppercase tracking-widest ${dark ? "text-white/50" : "text-muted-foreground"}`}>
               {result.alreadyRegistered ? "Você já estava na lista" : "Lugar garantido"}
             </p>
-            <p className="mt-2 text-3xl font-bold tracking-tight">
-              Você é o nº <span data-testid="text-position">{result.position.toLocaleString("pt-BR")}</span>
-            </p>
+            {!IS_NETLIFY && (
+              <p className="mt-2 text-3xl font-bold tracking-tight">
+                Você é o nº <span data-testid="text-position">{result.position.toLocaleString("pt-BR")}</span>
+              </p>
+            )}
             <p className={`mt-2 text-[15px] ${dark ? "text-white/65" : "text-muted-foreground"}`}>
               {result.lead.name.split(" ")[0]}, avisamos em {result.lead.email} quando o seu Raio-X abrir.
             </p>
             {result.lead.referredBy && <p className={`mt-3 text-sm font-semibold ${dark ? "text-[#e99e52]" : "text-[#a94f34]"}`} data-testid="text-trial-14">Você entrou por uma indicação e ganhou 14 dias de Premium grátis no lançamento.</p>}
-            <div className={`mt-6 border-t pt-6 ${dark ? "border-white/10" : "border-border"}`}><Neighborhood code={result.referralCode} dark={dark} showLink /></div>
+            {!IS_NETLIFY && <div className={`mt-6 border-t pt-6 ${dark ? "border-white/10" : "border-border"}`}><Neighborhood code={result.referralCode} dark={dark} showLink /></div>}
           </motion.div>
         ) : (
           <motion.form key="f" onSubmit={submit} exit={{ opacity: 0, y: -8 }} className="space-y-3" data-testid={`form-lead-${source}`}>
@@ -113,6 +129,11 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
                 ))}
               </select>
             </div>
+            {IS_NETLIFY && (
+              <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }}>
+                <label>Não preencha este campo <input name="bot-field" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setPay(!pay)}
@@ -128,11 +149,11 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             </button>
             <button
               type="submit"
-              disabled={create.isPending}
+              disabled={create.isPending || sending}
               className={`group w-full h-12 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-70 ${dark ? "bg-[#D81E28] hover:bg-[#c01821] text-[#FFFBF4] shadow-[0_8px_24px_-6px_rgba(216,30,40,0.55)]" : "bg-[#332017] hover:bg-[#472d21] text-[#FBF6EE]"}`}
               data-testid="button-submit-lead"
             >
-              {create.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Entrar na lista <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>}
+              {create.isPending || sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Entrar na lista <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" /></>}
             </button>
             {err && <p className="text-sm text-[#D81E28]" data-testid="text-form-error">{err}</p>}
           </motion.form>

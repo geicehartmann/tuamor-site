@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { useGetReferral, getGetReferralQueryKey } from "@workspace/api-client-react";
+import { IS_NETLIFY } from "@/lib/deploy";
 import { neighborhoodUrl, readyHouses, referralLink, referralMessage } from "@/lib/referral";
 
 const house = (n: number) => `${import.meta.env.BASE_URL}assets/game/casinha-dia-${n}.png`;
@@ -50,7 +51,7 @@ export function Houses({ ready, dark = false, size = "h-20" }: { ready: number; 
 
 /** Tela "Sua vizinhança". Usada na confirmação do cadastro e na página /vizinhanca/:codigo. */
 export function Neighborhood({ code, dark = false, showLink = false }: { code: string; dark?: boolean; showLink?: boolean }) {
-  const q = useGetReferral(code, { query: { queryKey: getGetReferralQueryKey(code), retry: false } });
+  const q = useGetReferral(code, { query: { queryKey: getGetReferralQueryKey(code), retry: false, enabled: !IS_NETLIFY } });
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const d = q.data;
@@ -69,6 +70,15 @@ export function Neighborhood({ code, dark = false, showLink = false }: { code: s
       setCopyError(true);
     }
   };
+
+  if (IS_NETLIFY) {
+    return (
+      <div data-testid="neighborhood">
+        <p className={`mono text-[10px] uppercase tracking-[.18em] ${dark ? "text-[#e5a36d]" : "text-[#a94f34]"}`}>Sua vizinhança</p>
+        <p className={`mt-3 text-sm ${muted}`}>A contagem da vizinhança ainda não está disponível nesta versão do site.</p>
+      </div>
+    );
+  }
 
   return (
     <div data-testid="neighborhood">
