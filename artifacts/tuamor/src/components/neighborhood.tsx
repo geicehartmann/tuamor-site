@@ -71,15 +71,6 @@ export function Neighborhood({ code, dark = false, showLink = false }: { code: s
     }
   };
 
-  if (IS_NETLIFY) {
-    return (
-      <div data-testid="neighborhood">
-        <p className={`mono text-[10px] uppercase tracking-[.18em] ${dark ? "text-[#e5a36d]" : "text-[#a94f34]"}`}>Sua vizinhança</p>
-        <p className={`mt-3 text-sm ${muted}`}>A contagem da vizinhança ainda não está disponível nesta versão do site.</p>
-      </div>
-    );
-  }
-
   return (
     <div data-testid="neighborhood">
       <p className={`mono text-[10px] uppercase tracking-[.18em] ${dark ? "text-[#e5a36d]" : "text-[#a94f34]"}`}>Sua vizinhança</p>

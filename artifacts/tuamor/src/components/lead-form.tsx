@@ -7,7 +7,7 @@ import type { LeadCreateResult } from "@workspace/api-client-react";
 import { STAGES, PILLARS } from "@/lib/brand";
 import { Neighborhood } from "@/components/neighborhood";
 import { getRefCode } from "@/lib/referral";
-import { IS_NETLIFY, submitToNetlifyForms } from "@/lib/deploy";
+import { IS_NETLIFY, makeLocalCode, submitToNetlifyForms } from "@/lib/deploy";
 import { useGetReferral, getGetReferralQueryKey } from "@workspace/api-client-react";
 
 export function LeadForm({ source, dark = false }: { source: string; dark?: boolean }) {
@@ -35,7 +35,7 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
       submitToNetlifyForms({ name: name.trim(), email: email.trim(), whatsapp: whatsapp.trim(), stage, pay, source, refCode, honeypot })
         .then(() => setResult({
           lead: { name: name.trim(), email: email.trim(), referredBy: refCode ?? undefined } as LeadCreateResult["lead"],
-          alreadyRegistered: false, position: 0, referralCode: "", trialDays: refCode ? 14 : 7,
+          alreadyRegistered: false, position: 0, referralCode: makeLocalCode(), trialDays: refCode ? 14 : 7,
         }))
         .catch(() => setErr("Algo falhou do nosso lado. Tente de novo."))
         .finally(() => setSending(false));
@@ -98,16 +98,14 @@ export function LeadForm({ source, dark = false }: { source: string; dark?: bool
             <p className={`mono text-xs uppercase tracking-widest ${dark ? "text-white/50" : "text-muted-foreground"}`}>
               {result.alreadyRegistered ? "Você já estava na lista" : "Lugar garantido"}
             </p>
-            {!IS_NETLIFY && (
-              <p className="mt-2 text-3xl font-bold tracking-tight">
-                Você é o nº <span data-testid="text-position">{result.position.toLocaleString("pt-BR")}</span>
-              </p>
-            )}
+            <p className="mt-2 text-3xl font-bold tracking-tight">
+              Você é o nº <span data-testid="text-position">{result.position.toLocaleString("pt-BR")}</span>
+            </p>
             <p className={`mt-2 text-[15px] ${dark ? "text-white/65" : "text-muted-foreground"}`}>
               {result.lead.name.split(" ")[0]}, avisamos em {result.lead.email} quando o seu Raio-X abrir.
             </p>
             {result.lead.referredBy && <p className={`mt-3 text-sm font-semibold ${dark ? "text-[#e99e52]" : "text-[#a94f34]"}`} data-testid="text-trial-14">Você entrou por uma indicação e ganhou 14 dias de Premium grátis no lançamento.</p>}
-            {!IS_NETLIFY && <div className={`mt-6 border-t pt-6 ${dark ? "border-white/10" : "border-border"}`}><Neighborhood code={result.referralCode} dark={dark} showLink /></div>}
+            <div className={`mt-6 border-t pt-6 ${dark ? "border-white/10" : "border-border"}`}><Neighborhood code={result.referralCode} dark={dark} showLink /></div>
           </motion.div>
         ) : (
           <motion.form key="f" onSubmit={submit} exit={{ opacity: 0, y: -8 }} className="space-y-3" data-testid={`form-lead-${source}`}>

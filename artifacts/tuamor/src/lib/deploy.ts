@@ -34,3 +34,10 @@ export async function submitToNetlifyForms(l: NetlifyLead) {
   });
   if (!res.ok) throw new Error(`netlify-forms ${res.status}`);
 }
+
+/** Código de convite gerado no navegador (só visual; na Netlify não há contagem de indicações). */
+export function makeLocalCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => chars[b % chars.length]).join("");
+}
