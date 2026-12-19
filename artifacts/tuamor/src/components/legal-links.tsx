@@ -7,6 +7,7 @@ export function LegalLinks({ className = "" }: { className?: string }) {
     <>
       <Link href="/privacidade" className={`${link} ${className}`} data-testid="link-footer-privacidade">Privacidade</Link>
       <Link href="/termos" className={`${link} ${className}`} data-testid="link-footer-termos">Termos de Uso</Link>
+      <span className={className} data-testid="text-footer-copyright">© 2026 TuAmor. Todos os direitos reservados.</span>
     </>
   );
 }

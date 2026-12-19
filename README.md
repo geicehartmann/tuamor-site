@@ -1,5 +1,9 @@
 # Tuamor
 
+> **© 2026 Victor Hugo Pereira Hartmann e Geice Cristina Correa Hartmann. Todos os direitos reservados.**
+> Código público apenas para avaliação acadêmica. É proibido copiar, modificar, distribuir ou usar comercialmente este projeto, a marca TuAmor ou o mascote João-de-barro sem autorização por escrito. Veja [LICENSE](LICENSE).
+
+
 Workspace da landing page Tuamor e do serviço que recebe inscrições para a lista de espera.
 
 ## Estrutura
