@@ -13,6 +13,7 @@ import Privacidade from '@/pages/privacidade';
 import Termos from '@/pages/termos';
 import RaioX from '@/pages/raio-x';
 import NossoPorque from '@/pages/nosso-porque';
+import Video from '@/pages/video';
 import {
   Redirect,
   Route,
@@ -39,6 +40,7 @@ function Router() {
         <Route path="/raio-x" component={RaioX} />
         <Route path="/demanda" component={Demanda} />
         <Route path="/nosso-porque" component={NossoPorque} />
+        <Route path="/video" component={Video} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

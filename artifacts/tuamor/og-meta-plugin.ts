@@ -30,6 +30,10 @@ const ROUTES: Record<string, Meta> = {
     title: 'Termos de Uso | TuAmor',
     description: 'As regras de uso do TuAmor, da lista de espera, do Premium e das indicações.',
   },
+  '/video': {
+    title: 'Conheça o TuAmor em vídeo | TuAmor',
+    description: 'O João-de-barro conta como o TuAmor ajuda casais a cuidar da relação, um gesto de cada vez.',
+  },
   '/gesto': {
     title: 'Você recebeu um gesto | TuAmor',
     description: 'Alguém quer cuidar de vocês hoje. Veja o gesto que chegou para você.',
